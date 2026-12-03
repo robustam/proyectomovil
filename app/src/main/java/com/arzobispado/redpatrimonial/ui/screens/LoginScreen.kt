@@ -1,5 +1,10 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import com.arzobispado.redpatrimonial.ui.components.SelectorIdioma
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.arzobispado.redpatrimonial.util.comoTexto
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -28,15 +33,11 @@ import com.arzobispado.redpatrimonial.navigation.AppScreens
 import com.arzobispado.redpatrimonial.navigation.irAlInicio
 import com.arzobispado.redpatrimonial.ui.components.Paleta
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 
 /** Pantalla de inicio de sesión. Conectada a AuthViewModel (ms-usuarios). */
 @Composable
 fun LoginScreen(navController: NavHostController, authVM: AuthViewModel) {
-    var correo by remember { mutableStateOf("") }
+    var correo by rememberSaveable { mutableStateOf("") }
     var clave by remember { mutableStateOf("") }
     var claveVisible by remember { mutableStateOf(false) }
     val cargando by authVM.cargando.collectAsState()
@@ -56,10 +57,10 @@ fun LoginScreen(navController: NavHostController, authVM: AuthViewModel) {
             verticalArrangement = Arrangement.Center
         ) {
             Spacer(Modifier.height(24.dp))
-            Icon(Icons.Default.AccountBalance, contentDescription = "Logo Red Patrimonial", modifier = Modifier.size(64.dp), tint = Paleta.Celeste)
+            Icon(Icons.Default.AccountBalance, contentDescription = stringResource(R.string.login_logo), modifier = Modifier.size(64.dp), tint = Paleta.Celeste)
             Spacer(Modifier.height(12.dp))
-            Text("Red Patrimonial", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text("Arzobispado de Santiago", fontSize = 14.sp, color = Paleta.Celeste)
+            Text(stringResource(R.string.app_titulo), fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(stringResource(R.string.app_subtitulo), fontSize = 14.sp, color = Paleta.Celeste)
             Spacer(Modifier.height(28.dp))
 
             Card(
@@ -69,14 +70,14 @@ fun LoginScreen(navController: NavHostController, authVM: AuthViewModel) {
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("¡Bienvenido!", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Paleta.Texto)
-                    Text("Inicia sesión para gestionar tus rutas y pases", fontSize = 12.sp, color = Paleta.TextoSuave, textAlign = TextAlign.Center)
+                    Text(stringResource(R.string.login_bienvenido), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Paleta.Texto)
+                    Text(stringResource(R.string.login_subtitulo), fontSize = 12.sp, color = Paleta.TextoSuave, textAlign = TextAlign.Center)
                     Spacer(Modifier.height(20.dp))
 
                     OutlinedTextField(
                         value = correo,
                         onValueChange = { correo = it },
-                        label = { Text("Correo electrónico") },
+                        label = { Text(stringResource(R.string.campo_correo)) },
                         leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
@@ -87,13 +88,13 @@ fun LoginScreen(navController: NavHostController, authVM: AuthViewModel) {
                     OutlinedTextField(
                         value = clave,
                         onValueChange = { clave = it },
-                        label = { Text("Contraseña") },
+                        label = { Text(stringResource(R.string.campo_clave)) },
                         leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
                         trailingIcon = {
                             IconButton(onClick = { claveVisible = !claveVisible }) {
                                 Icon(
                                     if (claveVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                    contentDescription = "Mostrar u ocultar contraseña"
+                                    contentDescription = stringResource(R.string.campo_clave_mostrar)
                                 )
                             }
                         },
@@ -107,11 +108,11 @@ fun LoginScreen(navController: NavHostController, authVM: AuthViewModel) {
                         onClick = { navController.navigate(AppScreens.RecuperarClave.route) },
                         modifier = Modifier.align(Alignment.End)
                     ) {
-                        Text("¿Olvidaste tu contraseña?", fontSize = 12.sp, color = Paleta.Azul)
+                        Text(stringResource(R.string.login_olvido), fontSize = 12.sp, color = Paleta.Azul)
                     }
 
                     if (mensaje != null) {
-                        Text(mensaje ?: "", color = Paleta.Rojo, fontSize = 13.sp, textAlign = TextAlign.Center)
+                        Text(mensaje?.comoTexto().orEmpty(), color = Paleta.Rojo, fontSize = 13.sp, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(8.dp))
                     }
 
@@ -129,11 +130,11 @@ fun LoginScreen(navController: NavHostController, authVM: AuthViewModel) {
                         if (cargando) {
                             CircularProgressIndicator(color = Color.White, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
                         } else {
-                            Text("Iniciar sesión", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.comun_iniciar_sesion), fontSize = 16.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                     Spacer(Modifier.height(12.dp))
-                    Text("o continúa como", fontSize = 12.sp, color = Paleta.TextoSuave)
+                    Text(stringResource(R.string.login_o_continua), fontSize = 12.sp, color = Paleta.TextoSuave)
                     Spacer(Modifier.height(8.dp))
                     OutlinedButton(
                         onClick = {
@@ -147,36 +148,20 @@ fun LoginScreen(navController: NavHostController, authVM: AuthViewModel) {
                     ) {
                         Icon(Icons.AutoMirrored.Filled.DirectionsWalk, contentDescription = null, tint = Paleta.TextoMedio)
                         Spacer(Modifier.width(6.dp))
-                        Text("Explorar como invitado", color = Paleta.TextoMedio)
+                        Text(stringResource(R.string.login_invitado), color = Paleta.TextoMedio)
                     }
                     Spacer(Modifier.height(8.dp))
                     TextButton(onClick = {
                         authVM.limpiarMensaje()
                         navController.navigate(AppScreens.Register.route)
                     }) {
-                        Text("¿No tienes cuenta? Regístrate aquí", fontSize = 13.sp, color = Paleta.Azul, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.login_registrate), fontSize = 13.sp, color = Paleta.Azul, fontWeight = FontWeight.Bold)
                     }
                 }
             }
 
-            Spacer(Modifier.height(16.dp))
-            // Ayuda para la demostración: cuentas de prueba ficticias
-            Surface(color = Color.White.copy(alpha = 0.12f), shape = RoundedCornerShape(12.dp)) {
-                Column(Modifier.padding(12.dp)) {
-                    Text("Cuentas de prueba (clave: demo123)", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    Text("turista@demo.cl · profesor@demo.cl · guia@demo.cl\nencargado@demo.cl · admin@demo.cl",
-                        color = Paleta.Celeste, fontSize = 11.sp)
-                }
-            }
         }
+        // Selector de idioma (ES / EN) en la esquina superior
+        Box(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(8.dp)) { SelectorIdioma() }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Login", showBackground = true, showSystemUi = true)
-@Composable
-private fun LoginScreenPreview() {
-    val vm = rememberViewModelsPrueba()
-    VistaPrevia { LoginScreen(rememberNavController(), vm.auth) }
 }

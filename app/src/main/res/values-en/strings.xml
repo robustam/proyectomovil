@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts in ENGLISH. Every key must also exist in values/strings.xml -->
+<resources>
+    <string name="app_name">Heritage Network</string>
+
+    <!-- admin -->
+    <string name="admin_asignar_templo">Assign site</string>
+    <string name="admin_avisos">Active notices</string>
+    <string name="admin_estado_ahora">Opening status now</string>
+    <string name="admin_eventos">Upcoming events</string>
+    <string name="admin_indicadores">Network indicators</string>
+    <string name="admin_nodos">Sites in the network</string>
+    <string name="admin_por_comuna">Sites by district</string>
+    <string name="admin_por_comuna_ayuda">Helps measure whether the network reaches beyond downtown Santiago.</string>
+    <string name="admin_templo">Site: %1$s</string>
+    <string name="admin_usuarios">Users and site permissions</string>
+
+    <!-- app -->
+    <string name="app_subtitulo">Archdiocese of Santiago</string>
+    <string name="app_titulo">Heritage Network</string>
+
+    <!-- aviso -->
+    <string name="aviso_apertura_especial">Special opening</string>
+    <string name="aviso_celebracion">Celebration</string>
+    <string name="aviso_cierre_temporal">Temporary closure</string>
+    <string name="aviso_conservacion">Conservation</string>
+    <string name="aviso_horarios">Opening hours</string>
+
+    <!-- avisos -->
+    <string name="avisos_en_vivo">Live</string>
+    <string name="avisos_enviar_reporte">Send report</string>
+    <string name="avisos_motivo_inapropiado">Inappropriate content</string>
+    <string name="avisos_motivo_incorrecta">Incorrect information</string>
+    <string name="avisos_motivo_vencido">Expired notice</string>
+    <string name="avisos_publicar">Post notice</string>
+    <string name="avisos_reportar">Report</string>
+    <string name="avisos_reportar_titulo">Report notice</string>
+    <string name="avisos_retirar">Withdraw</string>
+    <string name="avisos_titulo">Network notices</string>
+    <string name="avisos_vacio">No active notices in this category</string>
+    <string name="avisos_vigente_hasta">Valid until %1$s</string>
+
+    <!-- bloque -->
+    <string name="bloque_disponible">available</string>
+    <string name="bloque_ocupado">booked (accepted tour)</string>
+
+    <!-- campo -->
+    <string name="campo_clave">Password</string>
+    <string name="campo_clave_minimo">Password (min. %1$d characters)</string>
+    <string name="campo_clave_mostrar">Show or hide password</string>
+    <string name="campo_confirmar_clave">Confirm password</string>
+    <string name="campo_correo">Email</string>
+    <string name="campo_fecha">Date</string>
+    <string name="campo_fecha_no_valida">invalid date</string>
+    <string name="campo_formato_fecha">Format YYYY-MM-DD</string>
+    <string name="campo_formato_fecha_ayuda">Format YYYY-MM-DD · %1$s</string>
+    <string name="campo_formato_hora">Format HH:MM</string>
+    <string name="campo_hora_inicio">Start time</string>
+    <string name="campo_nombre">Full name</string>
+
+    <!-- comun -->
+    <string name="comun_actualizar">Refresh</string>
+    <string name="comun_atras">Back</string>
+    <string name="comun_borrar">Clear</string>
+    <string name="comun_cancelar">Cancel</string>
+    <string name="comun_dialogo_invitado_titulo">Feature for registered users</string>
+    <string name="comun_eliminar">Delete</string>
+    <string name="comun_enviar">Send</string>
+    <string name="comun_favorito">Favorite</string>
+    <string name="comun_guardar">Save</string>
+    <string name="comun_iniciar_sesion">Sign in</string>
+    <string name="comun_mas">More</string>
+    <string name="comun_menos">Less</string>
+    <string name="comun_quitar">Remove</string>
+    <string name="comun_sin_conexion_banner">No connection to the server. Check that the microservices are running</string>
+    <string name="comun_sin_templo">You have no site assigned</string>
+    <string name="comun_subir">Move up</string>
+    <string name="comun_todos">All</string>
+    <string name="comun_volver">Back</string>
+
+    <!-- crear -->
+    <string name="crear_ruta_agregar">Add places</string>
+    <string name="crear_ruta_descripcion">Description (optional)</string>
+    <string name="crear_ruta_guardar">Save route</string>
+    <string name="crear_ruta_invitado">You can build the route as a guest, but you must sign in to save it.</string>
+    <string name="crear_ruta_mas_tiempo">More time</string>
+    <string name="crear_ruta_menos_tiempo">Less time</string>
+    <string name="crear_ruta_nombre">Route name</string>
+    <string name="crear_ruta_orden">Tour order</string>
+    <string name="crear_ruta_resumen">Your route summary</string>
+    <string name="crear_ruta_resumen_datos">📍 %1$d places · 📏 %2$.1f km · ⏱️ %3$s</string>
+    <string name="crear_ruta_tiempo_visita">Visit time:</string>
+    <string name="crear_ruta_titulo_profesor">New learning route</string>
+    <string name="crear_ruta_traslados">Walking time: %1$s · Difficulty: %2$s</string>
+
+    <!-- dia -->
+    <string name="dia_domingo">Sunday</string>
+    <string name="dia_jueves">Thursday</string>
+    <string name="dia_lunes">Monday</string>
+    <string name="dia_martes">Tuesday</string>
+    <string name="dia_miercoles">Wednesday</string>
+    <string name="dia_sabado">Saturday</string>
+    <string name="dia_viernes">Friday</string>
+
+    <!-- dificultad -->
+    <string name="dificultad_alta">Hard (transport needed)</string>
+    <string name="dificultad_baja">Easy</string>
+    <string name="dificultad_media">Moderate</string>
+
+    <!-- disp -->
+    <string name="disp_agregar">Add slot</string>
+    <string name="disp_desde">From (HH:MM)</string>
+    <string name="disp_hasta">To (HH:MM)</string>
+    <string name="disp_nuevo">New available slot</string>
+    <string name="disp_registrados">Registered slots (%1$d)</string>
+    <string name="disp_titulo">My availability</string>
+    <string name="disp_vacio">You have not registered any available slots yet</string>
+
+    <!-- duracion -->
+    <string name="duracion_h_min">%1$d h %2$d min</string>
+    <string name="duracion_min">%1$d min</string>
+
+    <!-- editar -->
+    <string name="editar_agregar_galeria">Add to gallery</string>
+    <string name="editar_agregar_recurso">Add resource</string>
+    <string name="editar_anio">Year built</string>
+    <string name="editar_datos">Record details</string>
+    <string name="editar_direccion">Address</string>
+    <string name="editar_estilo">Architectural style</string>
+    <string name="editar_galeria">Multimedia gallery (%1$d)</string>
+    <string name="editar_guardar">Save changes</string>
+    <string name="editar_nombre">Official name</string>
+    <string name="editar_principal">main</string>
+    <string name="editar_resena">Historical overview</string>
+    <string name="editar_titulo">Edit record</string>
+    <string name="editar_titulo_recurso">Title (e.g. High altar)</string>
+    <string name="editar_url">Resource URL (optional)</string>
+    <string name="editar_url_ayuda">https:// address of the image, audio guide or video</string>
+
+    <!-- encargado -->
+    <string name="encargado_aviso_det">Shown immediately on the map and in Notices</string>
+    <string name="encargado_cambiar_estado">Change status in real time</string>
+    <string name="encargado_cargando">Loading site information…</string>
+    <string name="encargado_editar_ficha">Edit record and gallery</string>
+    <string name="encargado_editar_ficha_det">History, details and multimedia</string>
+    <string name="encargado_estado_ahora">Status now: </string>
+    <string name="encargado_gestion">Site management</string>
+    <string name="encargado_horarios_det">Special openings, closures or services</string>
+    <string name="encargado_horarios_especiales">Special schedules</string>
+    <string name="encargado_mis_avisos">My active notices</string>
+    <string name="encargado_publicar_evento">Publish a cultural or liturgical event</string>
+    <string name="encargado_publicar_evento_det">Concerts, masses, exhibitions, workshops</string>
+    <string name="encargado_sin_templo">You have no site assigned. Ask the network administrator to assign one.</string>
+    <string name="encargado_solicitudes">Guided visit requests</string>
+    <string name="encargado_solicitudes_pendientes">Pending requests</string>
+    <string name="encargado_subtitulo">Manager: %1$s</string>
+    <string name="encargado_titulo">My site</string>
+    <string name="encargado_ver_ficha">View public record</string>
+    <string name="encargado_ver_ficha_det">How visitors see your site</string>
+
+    <!-- enfoque -->
+    <string name="enfoque_aprendizaje">Learning route</string>
+    <string name="enfoque_comunitario">Community</string>
+    <string name="enfoque_historico">Historical</string>
+    <string name="enfoque_pedagogico">Educational / School</string>
+    <string name="enfoque_personalizada">Custom</string>
+
+    <!-- error -->
+    <string name="error_inesperado">An unexpected error occurred</string>
+    <string name="error_sesion_vencida">Your session has expired. Please sign in again</string>
+    <string name="error_sin_conexion">Could not connect to the server. Check your connection and try again</string>
+
+    <!-- escanear -->
+    <string name="escanear_abrir_camara">Open camera</string>
+    <string name="escanear_codigo_manual">Or type the ticket code (PAS-…)</string>
+    <string name="escanear_detalle">Once scanned, the entry is recorded as attendance.</string>
+    <string name="escanear_instruccion">Scan the visitor QR code</string>
+    <string name="escanear_prompt">Point the camera at the QR code</string>
+    <string name="escanear_sin_permiso">You must allow camera access to scan.</string>
+    <string name="escanear_titulo">Entry control</string>
+    <string name="escanear_ultimo">Last code read: %1$s</string>
+    <string name="escanear_validar">Validate code</string>
+
+    <!-- estado -->
+    <string name="estado_abierto">Open</string>
+    <string name="estado_cerrado">Closed</string>
+    <string name="estado_en_celebracion">Service in progress</string>
+
+    <!-- evento -->
+    <string name="evento_concierto">Concert</string>
+    <string name="evento_exposicion">Exhibition</string>
+    <string name="evento_misa">Mass</string>
+    <string name="evento_taller">Workshop</string>
+    <string name="evento_visita_guiada">Guided tour</string>
+
+    <!-- eventos -->
+    <string name="eventos_cancelado">Cancelled</string>
+    <string name="eventos_confirmar_reserva">Confirm booking</string>
+    <string name="eventos_cuantas_personas">How many people will attend?</string>
+    <string name="eventos_cupos">%1$d of %2$d places available</string>
+    <string name="eventos_entrada_libre">Free entry, no booking</string>
+    <string name="eventos_horario">%1$s - %2$s</string>
+    <string name="eventos_login">You must sign in to book places or register for heritage events.</string>
+    <string name="eventos_requiere_inscripcion">Registration required</string>
+    <string name="eventos_reservar">Book a place</string>
+    <string name="eventos_titulo">Cultural and liturgical events</string>
+    <string name="eventos_vacio">No scheduled events</string>
+
+    <!-- explorar -->
+    <string name="explorar_abiertos">Open now</string>
+    <string name="explorar_placeholder">Name, district or style…</string>
+    <string name="explorar_titulo">Explore heritage</string>
+    <string name="explorar_todas_comunas">All districts</string>
+    <string name="explorar_vacio">No places match the filters</string>
+
+    <!-- ficha -->
+    <string name="ficha_agendar_visita">Book a visit with my class</string>
+    <string name="ficha_agregar_ruta">Add to my route</string>
+    <string name="ficha_cargando">Loading record…</string>
+    <string name="ficha_construccion">Built: %1$d</string>
+    <string name="ficha_galeria_fotos">Photo gallery</string>
+    <string name="ficha_horario_especial">Special schedule %1$s %2$s-%3$s: %4$s. %5$s</string>
+    <string name="ficha_horario_item">• %1$s, %2$s-%3$s: %4$s (%5$s)</string>
+    <string name="ficha_horarios_excepcionales">Special schedules</string>
+    <string name="ficha_ir_agenda">Go to the agenda to register</string>
+    <string name="ficha_login_favoritos">You must sign in to save favorites.</string>
+    <string name="ficha_quitar_ruta">Remove from my route</string>
+    <string name="ficha_sin_eventos">No upcoming events at this place</string>
+    <string name="ficha_sin_horario">No opening hours recorded</string>
+    <string name="ficha_sin_recursos">No multimedia resources</string>
+    <string name="ficha_sin_resena">No history recorded.</string>
+    <string name="ficha_tab_eventos">Events (%1$d)</string>
+    <string name="ficha_tab_galeria">Gallery</string>
+    <string name="ficha_tab_historia">History</string>
+    <string name="ficha_tab_horarios">Hours</string>
+    <string name="ficha_titulo">Heritage record</string>
+    <string name="ficha_ver_mi_ruta">View my route (%1$d places)</string>
+
+    <!-- guia -->
+    <string name="guia_aceptar">Accept</string>
+    <string name="guia_bloques">Available slots</string>
+    <string name="guia_calificacion">Average rating</string>
+    <string name="guia_como_resulto">How did the tour go?</string>
+    <string name="guia_estado_disponible">Status: available for tours</string>
+    <string name="guia_estado_pausa">Status: paused</string>
+    <string name="guia_generico">guide</string>
+    <string name="guia_motivo">Reason / alternative date</string>
+    <string name="guia_proximos">Upcoming assigned tours (%1$d)</string>
+    <string name="guia_reagendar">Reschedule</string>
+    <string name="guia_realizados">Tours completed</string>
+    <string name="guia_realizados_titulo">Completed tours (%1$d)</string>
+    <string name="guia_registrar_disponibilidad">Register my availability</string>
+    <string name="guia_registrar_finalizacion">Record completion</string>
+    <string name="guia_sin_pendientes">You have no pending tours</string>
+    <string name="guia_solicitar_reagendar">Request rescheduling</string>
+    <string name="guia_subtitulo">Accredited volunteer guide panel</string>
+
+    <!-- hace -->
+    <string name="hace_dias">%1$d d ago</string>
+    <string name="hace_horas">%1$d h ago</string>
+    <string name="hace_min">%1$d min ago</string>
+    <string name="hace_recien">Just now</string>
+
+    <!-- horario -->
+    <string name="horario_estado">Status during the slot</string>
+    <string name="horario_motivo">Reason (e.g. heritage day)</string>
+    <string name="horario_nuevo">New special slot</string>
+    <string name="horario_proximos">Upcoming special schedules</string>
+    <string name="horario_publicar">Publish schedule</string>
+    <string name="horario_vacio">No special schedules planned</string>
+
+    <!-- idioma -->
+    <string name="idioma_cambiar">Change language</string>
+    <string name="idioma_espanol">Español (Spanish)</string>
+    <string name="idioma_ingles">English</string>
+
+    <!-- inscripcion -->
+    <string name="inscripcion_asistio">Attended</string>
+    <string name="inscripcion_cancelada">Cancelled</string>
+    <string name="inscripcion_confirmada">Confirmed</string>
+
+    <!-- login -->
+    <string name="login_bienvenido">Welcome!</string>
+    <string name="login_invitado">Explore as a guest</string>
+    <string name="login_logo">Heritage Network logo</string>
+    <string name="login_o_continua">or continue as</string>
+    <string name="login_olvido">Forgot your password?</string>
+    <string name="login_registrate">No account? Sign up here</string>
+    <string name="login_subtitulo">Sign in to manage your routes and passes</string>
+
+    <!-- mapa -->
+    <string name="mapa_agenda">Cultural agenda (%1$d)</string>
+    <string name="mapa_avisos">Live notices (%1$d)</string>
+    <string name="mapa_buscar">Search church, museum or district…</string>
+    <string name="mapa_cargando">Loading the heritage network…</string>
+    <string name="mapa_esquematico_pie">Schematic map of the network</string>
+    <string name="mapa_hola">Hi, %1$s</string>
+    <string name="mapa_ingresar">Sign in</string>
+    <string name="mapa_lugares">Places in the network (%1$d)</string>
+    <string name="mapa_modo_invitado">Guest mode</string>
+    <string name="mapa_rutas">Heritage routes</string>
+    <string name="mapa_sin_lugares">No places found. Tap Refresh to try again</string>
+    <string name="mapa_ver_agenda">View schedule</string>
+    <string name="mapa_ver_ficha">View details</string>
+
+    <!-- menu -->
+    <string name="menu_avisos">Notices</string>
+    <string name="menu_buscar">Search</string>
+    <string name="menu_entrada">Entry</string>
+    <string name="menu_mapa">Map</string>
+    <string name="menu_mi_panel">My panel</string>
+    <string name="menu_panel">Panel</string>
+    <string name="menu_perfil">Profile</string>
+    <string name="menu_rutas">Routes</string>
+    <string name="menu_salidas">Trips</string>
+
+    <!-- msg -->
+    <string name="msg_asistencia_registrada">Attendance recorded</string>
+    <string name="msg_aviso_publicado">Notice published: it is now visible across the network</string>
+    <string name="msg_aviso_reportado">Thank you, we will review the notice</string>
+    <string name="msg_aviso_retirado">Notice withdrawn</string>
+    <string name="msg_bloque_eliminado">Slot deleted</string>
+    <string name="msg_cuenta_creada">Account created! Welcome to the Heritage Network</string>
+    <string name="msg_disponibilidad_registrada">Availability recorded</string>
+    <string name="msg_estado_actualizado">Status updated</string>
+    <string name="msg_evento_cancelado">Event cancelled</string>
+    <string name="msg_evento_publicado">Event published on the network</string>
+    <string name="msg_ficha_actualizada">Site record updated</string>
+    <string name="msg_gracias_evaluar">Thank you for rating the trip!</string>
+    <string name="msg_guia_disponible">You now appear available for tours</string>
+    <string name="msg_guia_pausa">You are now paused</string>
+    <string name="msg_horario_eliminado">Schedule deleted</string>
+    <string name="msg_horario_publicado">Special schedule published</string>
+    <string name="msg_inscripcion_cancelada">Registration cancelled</string>
+    <string name="msg_reagendar_informado">We notified that you need to reschedule</string>
+    <string name="msg_recorrido_aceptado">Tour accepted</string>
+    <string name="msg_recorrido_completado">Tour completed! Thank you for visiting the network</string>
+    <string name="msg_recorrido_finalizado">Tour recorded as completed</string>
+    <string name="msg_recuperar_simulado">If the email exists, you will receive instructions (email delivery is not yet enabled on the server)</string>
+    <string name="msg_recurso_agregado">Resource added to the gallery</string>
+    <string name="msg_recurso_eliminado">Resource deleted</string>
+    <string name="msg_ruta_eliminada">Route deleted</string>
+    <string name="msg_ruta_guardada">Route saved</string>
+    <string name="msg_solicitud_enviada">Request sent. The site and the guide must confirm it</string>
+    <string name="msg_templo_asignado">Site assigned. The site manager must sign in again</string>
+    <string name="msg_visita_confirmada">Visit confirmed</string>
+    <string name="msg_visita_rechazada">Visit rejected</string>
+
+    <!-- nueva -->
+    <string name="nueva_salida_cantidad">Number of students</string>
+    <string name="nueva_salida_codigos">Curriculum codes defined by the network.</string>
+    <string name="nueva_salida_colegio">School or institution</string>
+    <string name="nueva_salida_crear_ruta">Create your own learning route</string>
+    <string name="nueva_salida_curso">Class (e.g. Grade 8 A)</string>
+    <string name="nueva_salida_disponible">Available</string>
+    <string name="nueva_salida_enviar">Send request</string>
+    <string name="nueva_salida_fecha_hora">Visit date and time</string>
+    <string name="nueva_salida_grupo">%1$s · %2$s (%3$d students)</string>
+    <string name="nueva_salida_guia">Guide suggested by the network</string>
+    <string name="nueva_salida_institucion">School and class</string>
+    <string name="nueva_salida_notas">Special notes for the guide</string>
+    <string name="nueva_salida_notas_ayuda">E.g. accessibility requirements</string>
+    <string name="nueva_salida_objetivos">Learning objectives</string>
+    <string name="nueva_salida_paso1">Class and date</string>
+    <string name="nueva_salida_paso2">Route and objectives</string>
+    <string name="nueva_salida_paso3">Guide and confirmation</string>
+    <string name="nueva_salida_paso_de">Step %1$d of %2$d: %3$s</string>
+    <string name="nueva_salida_resumen">Visit summary</string>
+    <string name="nueva_salida_ruta">Selected route</string>
+    <string name="nueva_salida_ruta_info">%1$d sites · %2$s · %3$s</string>
+    <string name="nueva_salida_sig_guia">Next: assign guide</string>
+    <string name="nueva_salida_sig_ruta">Next: route</string>
+    <string name="nueva_salida_sin_guia">No guide (self-guided visit)</string>
+    <string name="nueva_salida_titulo">New school trip</string>
+
+    <!-- perfil -->
+    <string name="perfil_cerrar_sesion">Sign out</string>
+    <string name="perfil_conectado">Connected to the microservices</string>
+    <string name="perfil_configuracion">Settings</string>
+    <string name="perfil_crear_cuenta">Create a new account</string>
+    <string name="perfil_gestionar_templo">Manage my site</string>
+    <string name="perfil_idioma">App language</string>
+    <string name="perfil_invitado">You are browsing as a guest</string>
+    <string name="perfil_invitado_detalle">Create an account to book places and save routes and favorites.</string>
+    <string name="perfil_mis_entradas">My tickets and QR codes (%1$d)</string>
+    <string name="perfil_mis_favoritos">My favorites (%1$d)</string>
+    <string name="perfil_mis_rutas">My saved routes (%1$d)</string>
+    <string name="perfil_mis_salidas">My school trips</string>
+    <string name="perfil_panel_admin">Administration panel</string>
+    <string name="perfil_panel_guia">Guide panel and availability</string>
+    <string name="perfil_servidor">Server: %1$s (ports 8081-8085)</string>
+    <string name="perfil_sin_conexion">No connection to the server</string>
+    <string name="perfil_sin_entradas">You have not booked any events yet.</string>
+    <string name="perfil_sin_favoritos">Tap the heart on a record to save it here.</string>
+    <string name="perfil_titulo">My profile</string>
+
+    <!-- publicar -->
+    <string name="publicar_aviso_campo_titulo">Notice title</string>
+    <string name="publicar_aviso_categoria">Notice category</string>
+    <string name="publicar_aviso_detalle">Details of the event or public notice</string>
+    <string name="publicar_aviso_detalle_ejemplo">Notice details</string>
+    <string name="publicar_aviso_expiracion">Notice expiry</string>
+    <string name="publicar_aviso_horas">%1$d hours</string>
+    <string name="publicar_aviso_publicar">Publish now</string>
+    <string name="publicar_aviso_semana">1 week</string>
+    <string name="publicar_aviso_titulo">Post a notice to the network</string>
+    <string name="publicar_aviso_vista_previa">Preview</string>
+    <string name="publicar_evento_campo_titulo">Event title</string>
+    <string name="publicar_evento_categoria">Category</string>
+    <string name="publicar_evento_cupo">Maximum capacity (0 = unlimited)</string>
+    <string name="publicar_evento_descripcion">Description</string>
+    <string name="publicar_evento_fin">End (HH:MM)</string>
+    <string name="publicar_evento_inicio">Start (HH:MM)</string>
+    <string name="publicar_evento_proximos">Upcoming events at your site (%1$d)</string>
+    <string name="publicar_evento_requiere">Requires booking (QR)</string>
+    <string name="publicar_evento_titulo">Publish event</string>
+
+    <!-- qr -->
+    <string name="qr_descripcion">QR code %1$s</string>
+
+    <!-- recuperar -->
+    <string name="recuperar_enviado">Check your inbox. If the email is registered, you will receive instructions.</string>
+    <string name="recuperar_enviar">Send link</string>
+    <string name="recuperar_instrucciones">Enter the email you signed up with and we will send you a link to create a new password.</string>
+    <string name="recuperar_titulo">Recover password</string>
+    <string name="recuperar_volver">Back to sign in</string>
+
+    <!-- recurso -->
+    <string name="recurso_audio">Audio guide</string>
+    <string name="recurso_imagen">Image</string>
+    <string name="recurso_video">Video</string>
+
+    <!-- registro -->
+    <string name="registro_completar">Complete sign-up</string>
+    <string name="registro_datos">PERSONAL DETAILS</string>
+    <string name="registro_nota_encargados">Site managers are enabled by the network administrator.</string>
+    <string name="registro_perfil">CHOOSE YOUR PROFILE</string>
+    <string name="registro_perfil_guia_det">Accompany groups and lead tours</string>
+    <string name="registro_perfil_profesor_det">Organize school trips with your classes</string>
+    <string name="registro_perfil_turista">Visitor / Tourist</string>
+    <string name="registro_perfil_turista_det">Explore churches, audio guides and routes</string>
+    <string name="registro_subtitulo">Join the Heritage Network</string>
+    <string name="registro_terminos">I accept the Terms and Privacy Policy</string>
+    <string name="registro_titulo">Create account</string>
+    <string name="registro_ya_tienes">Already have an account? Sign in</string>
+
+    <!-- rol -->
+    <string name="rol_admin">Administrator</string>
+    <string name="rol_encargado">Site manager</string>
+    <string name="rol_guia">Volunteer guide</string>
+    <string name="rol_profesor">Teacher / School coordinator</string>
+    <string name="rol_turista">Tourist / Visitor</string>
+
+    <!-- ruta -->
+    <string name="ruta_cargando">Loading route…</string>
+    <string name="ruta_dificultad">Difficulty</string>
+    <string name="ruta_distancia">Distance</string>
+    <string name="ruta_en_curso">Tour in progress · stop %1$d of %2$d</string>
+    <string name="ruta_ficha">Details</string>
+    <string name="ruta_finalizar">Finish tour</string>
+    <string name="ruta_iniciar">Start tour</string>
+    <string name="ruta_km">%1$.1f km</string>
+    <string name="ruta_min_visita">%1$d min visit</string>
+    <string name="ruta_nota_gps">The tour moves forward stop by stop. GPS navigation is not included in this version.</string>
+    <string name="ruta_paradas">Stops</string>
+    <string name="ruta_planificar_salida">Plan a school trip with this route</string>
+    <string name="ruta_salir">Exit</string>
+    <string name="ruta_siguiente">Next stop</string>
+    <string name="ruta_tiempo_sugerido">Suggested time: %1$d min. %2$s</string>
+    <string name="ruta_tiempo_total">Total time</string>
+    <string name="ruta_titulo">Route</string>
+    <string name="ruta_visitada">Visited</string>
+
+    <!-- rutas -->
+    <string name="rutas_crear_mi_ruta">Create my route</string>
+    <string name="rutas_login">Sign in to save your own routes</string>
+    <string name="rutas_mias">My custom routes</string>
+    <string name="rutas_recomendadas">Recommended routes</string>
+    <string name="rutas_resumen">📏 %1$.1f km · %2$d stops · %3$s</string>
+    <string name="rutas_vacio">You have not created routes yet. Tap \"Create my route\" and choose the churches you want to visit.</string>
+    <string name="rutas_ver_recorrido">View tour</string>
+
+    <!-- salida -->
+    <string name="salida_aceptada">Accepted</string>
+    <string name="salida_confirmada">Confirmed</string>
+    <string name="salida_finalizada">Completed</string>
+    <string name="salida_pendiente">Pending</string>
+    <string name="salida_reagendar">Asks to reschedule</string>
+    <string name="salida_rechazada">Rejected</string>
+    <string name="salida_sin_guia">No guide</string>
+
+    <!-- salidas -->
+    <string name="salidas_cierre">Tour wrap-up: %1$s</string>
+    <string name="salidas_comentario">Educational comment</string>
+    <string name="salidas_comentario_guia">Guide comment: %1$s</string>
+    <string name="salidas_curso_estudiantes">%1$s · %2$d students</string>
+    <string name="salidas_evaluar">Rate trip</string>
+    <string name="salidas_fecha_hora">%1$s · %2$s</string>
+    <string name="salidas_guia">Guide: %1$s</string>
+    <string name="salidas_notas">Notes: %1$s</string>
+    <string name="salidas_nueva">New trip</string>
+    <string name="salidas_sin_asignar">not assigned</string>
+    <string name="salidas_titulo">School trips</string>
+    <string name="salidas_tu_evaluacion">Your rating: %1$s</string>
+    <string name="salidas_vacio">You have not planned any trips yet. Tap \"New trip\" to organize a visit with your class.</string>
+
+    <!-- solicitudes -->
+    <string name="solicitudes_confirmar">Confirm visit</string>
+    <string name="solicitudes_rechazar">Reject</string>
+    <string name="solicitudes_titulo">Visit requests</string>
+    <string name="solicitudes_vacio">There are no group visit requests for your site</string>
+
+    <!-- ticket -->
+    <string name="ticket_cancelada">Booking cancelled</string>
+    <string name="ticket_cancelar">Cancel booking</string>
+    <string name="ticket_confirmada">Booking confirmed!</string>
+    <string name="ticket_hora">%1$s</string>
+    <string name="ticket_id">ID: %1$s</string>
+    <string name="ticket_mis_entradas">View my tickets</string>
+    <string name="ticket_mostrar">Show this code at the entrance</string>
+    <string name="ticket_titulo">Ticket confirmation</string>
+    <string name="ticket_vacio">No ticket to show</string>
+
+    <!-- tipo -->
+    <string name="tipo_archivo">Archive</string>
+    <string name="tipo_colegio">School</string>
+    <string name="tipo_museo">Museum</string>
+    <string name="tipo_templo">Church</string>
+
+    <!-- val -->
+    <string name="val_cantidad_estudiantes">The number of students must be between 1 and 200</string>
+    <string name="val_cantidad_personas">Indicate how many people will attend</string>
+    <string name="val_categoria_evento">Select a category</string>
+    <string name="val_clave_largo">The password must have at least 8 characters</string>
+    <string name="val_claves_distintas">Passwords do not match</string>
+    <string name="val_colegio">Enter the school name</string>
+    <string name="val_completa_correo_clave">Enter your email and password</string>
+    <string name="val_correo_invalido">The email format is not valid</string>
+    <string name="val_correo_valido">Enter a valid email</string>
+    <string name="val_cupo_numero">The capacity must be a number</string>
+    <string name="val_curso">Enter the class</string>
+    <string name="val_describe_aviso">Describe the notice</string>
+    <string name="val_dos_lugares">Choose at least 2 places for the route</string>
+    <string name="val_fecha_formato">The date must use the format YYYY-MM-DD</string>
+    <string name="val_fecha_no_pasada">The date cannot be in the past</string>
+    <string name="val_fecha_pasada_horario">Schedules cannot be registered for past dates</string>
+    <string name="val_fin_antes_inicio">The end time must be after the start time</string>
+    <string name="val_hora_formato">The time must use the format HH:MM</string>
+    <string name="val_horas_formato">Times must use the format HH:MM</string>
+    <string name="val_inicia_sesion_rutas">Sign in to save your routes</string>
+    <string name="val_nombre_completo">Enter your full name</string>
+    <string name="val_nombre_ruta">Give your route a name</string>
+    <string name="val_selecciona_objetivo">Select at least one learning objective</string>
+    <string name="val_selecciona_ruta">Select a route</string>
+    <string name="val_titulo_aviso">Enter the notice title</string>
+    <string name="val_titulo_aviso_largo">The title cannot exceed 100 characters</string>
+    <string name="val_titulo_evento">Enter the event title</string>
+
+    <!-- plurales -->
+    <plurals name="personas">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+    <plurals name="resultados">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
+    <plurals name="pendientes_confirmar">
+        <item quantity="one">%1$d awaiting confirmation</item>
+        <item quantity="other">%1$d awaiting confirmation</item>
+    </plurals>
+</resources>

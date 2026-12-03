@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.arzobispado.redpatrimonial.R
 import android.graphics.Bitmap
 import android.graphics.Color as ColorAndroid
 import androidx.compose.foundation.Image
@@ -22,7 +24,7 @@ fun QrImagen(contenido: String, modifier: Modifier = Modifier) {
     val imagen = remember(contenido) { generarQr(contenido, 512).asImageBitmap() }
     Image(
         bitmap = imagen,
-        contentDescription = "Código QR $contenido",
+        contentDescription = stringResource(R.string.qr_descripcion, contenido),
         // Fondo blanco: los lectores de QR necesitan contraste (negro sobre blanco).
         modifier = modifier.background(Color.White)
     )

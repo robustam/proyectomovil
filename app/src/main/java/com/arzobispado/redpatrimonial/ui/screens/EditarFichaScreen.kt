@@ -1,5 +1,8 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -17,16 +20,11 @@ import androidx.navigation.NavHostController
 import com.arzobispado.redpatrimonial.ui.components.*
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.NodoViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 
 /**
  * CU13: modificar ficha y galería multimedia.
- * Los recursos se registran con un título y una URL de prueba; la cámara
- * se integrará cuando se vean los recursos del teléfono en clases.
+ * Los recursos se registran con un título y una dirección https:// (imagen, audioguía o video).
  */
 @Composable
 fun EditarFichaScreen(navController: NavHostController, authVM: AuthViewModel, nodoVM: NodoViewModel) {
@@ -34,18 +32,18 @@ fun EditarFichaScreen(navController: NavHostController, authVM: AuthViewModel, n
     val nodos by nodoVM.nodos.collectAsState()
     val nodo = nodos.firstOrNull { it.idNodo == usuario?.idNodoAsignado }
 
-    var nombre by remember(nodo?.idNodo) { mutableStateOf(nodo?.nombreOficial ?: "") }
-    var direccion by remember(nodo?.idNodo) { mutableStateOf(nodo?.direccion ?: "") }
-    var resena by remember(nodo?.idNodo) { mutableStateOf(nodo?.resenaHistorica ?: "") }
-    var estilo by remember(nodo?.idNodo) { mutableStateOf(nodo?.estiloArquitectonico ?: "") }
-    var anio by remember(nodo?.idNodo) { mutableStateOf(nodo?.anioConstruccion?.toString() ?: "") }
-    var tipoRecurso by remember { mutableStateOf("IMAGEN") }
-    var tituloRecurso by remember { mutableStateOf("") }
-    var urlRecurso by remember { mutableStateOf("") }
+    var nombre by rememberSaveable(nodo?.idNodo) { mutableStateOf(nodo?.nombreOficial ?: "") }
+    var direccion by rememberSaveable(nodo?.idNodo) { mutableStateOf(nodo?.direccion ?: "") }
+    var resena by rememberSaveable(nodo?.idNodo) { mutableStateOf(nodo?.resenaHistorica ?: "") }
+    var estilo by rememberSaveable(nodo?.idNodo) { mutableStateOf(nodo?.estiloArquitectonico ?: "") }
+    var anio by rememberSaveable(nodo?.idNodo) { mutableStateOf(nodo?.anioConstruccion?.toString() ?: "") }
+    var tipoRecurso by rememberSaveable { mutableStateOf("IMAGEN") }
+    var tituloRecurso by rememberSaveable { mutableStateOf("") }
+    var urlRecurso by rememberSaveable { mutableStateOf("") }
 
-    Pantalla(titulo = "Editar ficha", subtitulo = nodo?.nombreOficial, onVolver = { navController.popBackStack() }, viewModels = listOf(nodoVM)) {
+    Pantalla(titulo = stringResource(R.string.editar_titulo), subtitulo = nodo?.nombreOficial, onVolver = { navController.popBackStack() }, viewModels = listOf(nodoVM)) {
         if (nodo == null) {
-            MensajeVacio("No tienes un templo asignado")
+            MensajeVacio(stringResource(R.string.comun_sin_templo))
         } else {
             Column(
                 Modifier
@@ -53,13 +51,13 @@ fun EditarFichaScreen(navController: NavHostController, authVM: AuthViewModel, n
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                TituloSeccion("Datos de la ficha")
-                CampoFormulario(nombre, { nombre = it }, "Nombre oficial", icono = Icons.Default.Church)
-                CampoFormulario(direccion, { direccion = it }, "Dirección", icono = Icons.Default.LocationOn)
-                CampoFormulario(estilo, { estilo = it }, "Estilo arquitectónico")
-                CampoFormulario(anio, { anio = it.filter(Char::isDigit).take(4) }, "Año de construcción", teclado = KeyboardType.Number)
-                CampoFormulario(resena, { resena = it }, "Reseña histórica", lineas = 5)
-                BotonPrincipal("Guardar cambios", icono = Icons.Default.Save, onClick = {
+                TituloSeccion(stringResource(R.string.editar_datos))
+                CampoFormulario(nombre, { nombre = it }, stringResource(R.string.editar_nombre), icono = Icons.Default.Church)
+                CampoFormulario(direccion, { direccion = it }, stringResource(R.string.editar_direccion), icono = Icons.Default.LocationOn)
+                CampoFormulario(estilo, { estilo = it }, stringResource(R.string.editar_estilo))
+                CampoFormulario(anio, { anio = it.filter(Char::isDigit).take(4) }, stringResource(R.string.editar_anio), teclado = KeyboardType.Number)
+                CampoFormulario(resena, { resena = it }, stringResource(R.string.editar_resena), lineas = 5)
+                BotonPrincipal(stringResource(R.string.editar_guardar), icono = Icons.Default.Save, onClick = {
                     if (nombre.isBlank() || direccion.isBlank()) {
                         nodoVM.actualizarFicha(nodo, nodo.nombreOficial, nodo.direccion, resena, estilo, anio.toIntOrNull()) {}
                     } else {
@@ -67,7 +65,7 @@ fun EditarFichaScreen(navController: NavHostController, authVM: AuthViewModel, n
                     }
                 })
 
-                TituloSeccion("Galería multimedia (${nodo.recursos.size})", Modifier.padding(top = 8.dp))
+                TituloSeccion(stringResource(R.string.editar_galeria, nodo.recursos.size), Modifier.padding(top = 8.dp))
                 nodo.recursos.forEach { r ->
                     Tarjeta {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -75,21 +73,21 @@ fun EditarFichaScreen(navController: NavHostController, authVM: AuthViewModel, n
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(r.titulo, fontWeight = FontWeight.Bold)
-                                Text("${r.tipoRecurso}${if (r.esPrincipal) " · principal" else ""}", fontSize = 12.sp, color = Paleta.TextoSuave)
+                                Text(nombreTipoRecurso(r.tipoRecurso) + if (r.esPrincipal) " · ${stringResource(R.string.editar_principal)}" else "", fontSize = 12.sp, color = Paleta.TextoSuave)
                             }
                             IconButton(onClick = { nodoVM.eliminarRecurso(nodo.idNodo, r.idRecurso) }) {
-                                Icon(Icons.Default.Delete, contentDescription = "Eliminar", tint = Paleta.TextoSuave)
+                                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.comun_eliminar), tint = Paleta.TextoSuave)
                             }
                         }
                     }
                 }
                 Tarjeta {
-                    Text("Agregar recurso", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.editar_agregar_recurso), fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(6.dp))
-                    SelectorOpciones(listOf("IMAGEN", "AUDIO", "VIDEO"), tipoRecurso, { it.lowercase().replaceFirstChar { c -> c.uppercase() } }, { tipoRecurso = it })
+                    SelectorOpciones(listOf("IMAGEN", "AUDIO", "VIDEO"), tipoRecurso, { nombreTipoRecurso(it) }, { tipoRecurso = it })
                     Spacer(Modifier.height(6.dp))
-                    CampoFormulario(tituloRecurso, { tituloRecurso = it }, "Título (ej: Altar mayor)")
-                    CampoFormulario(urlRecurso, { urlRecurso = it }, "URL del recurso (opcional)", ayuda = "Se usa una URL de prueba si la dejas vacía")
+                    CampoFormulario(tituloRecurso, { tituloRecurso = it }, stringResource(R.string.editar_titulo_recurso))
+                    CampoFormulario(urlRecurso, { urlRecurso = it }, stringResource(R.string.editar_url), ayuda = stringResource(R.string.editar_url_ayuda))
                     Spacer(Modifier.height(6.dp))
                     OutlinedButton(
                         onClick = {
@@ -104,19 +102,10 @@ fun EditarFichaScreen(navController: NavHostController, authVM: AuthViewModel, n
                     ) {
                         Icon(Icons.Default.AddPhotoAlternate, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
-                        Text("Agregar a la galería")
+                        Text(stringResource(R.string.editar_agregar_galeria))
                     }
                 }
             }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Editar ficha", showBackground = true, showSystemUi = true)
-@Composable
-private fun EditarFichaScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.ENCARGADO)
-    VistaPrevia { EditarFichaScreen(rememberNavController(), vm.auth, vm.nodo) }
 }

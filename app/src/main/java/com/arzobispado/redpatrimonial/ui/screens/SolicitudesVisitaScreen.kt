@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -14,10 +16,6 @@ import com.arzobispado.redpatrimonial.data.model.EstadosSalida
 import com.arzobispado.redpatrimonial.ui.components.*
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.SalidaViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 
 /** CU10 / CU15: el encargado confirma o rechaza las visitas grupales que pasan por su templo. */
@@ -28,7 +26,7 @@ fun SolicitudesVisitaScreen(navController: NavHostController, authVM: AuthViewMo
     val idNodo = usuario?.idNodoAsignado
     LaunchedEffect(idNodo) { idNodo?.let { salidaVM.cargarDeNodo(it) } }
 
-    Pantalla(titulo = "Solicitudes de visita", onVolver = { navController.popBackStack() }, viewModels = listOf(salidaVM)) {
+    Pantalla(titulo = stringResource(R.string.solicitudes_titulo), onVolver = { navController.popBackStack() }, viewModels = listOf(salidaVM)) {
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             items(solicitudes, key = { it.idSalida }) { s ->
                 TarjetaSalida(s) {
@@ -38,27 +36,16 @@ fun SolicitudesVisitaScreen(navController: NavHostController, authVM: AuthViewMo
                                 onClick = { salidaVM.responderSolicitud(s, confirmar = true, idNodo = idNodo) },
                                 colors = ButtonDefaults.buttonColors(containerColor = Paleta.Verde),
                                 modifier = Modifier.weight(1f)
-                            ) { Text("Confirmar visita") }
+                            ) { Text(stringResource(R.string.solicitudes_confirmar)) }
                             OutlinedButton(
                                 onClick = { salidaVM.responderSolicitud(s, confirmar = false, idNodo = idNodo) },
                                 modifier = Modifier.weight(1f)
-                            ) { Text("Rechazar", color = Paleta.Rojo) }
+                            ) { Text(stringResource(R.string.solicitudes_rechazar), color = Paleta.Rojo) }
                         }
                     }
                 }
             }
-            if (solicitudes.isEmpty()) item { MensajeVacio("No hay solicitudes de visitas grupales para tu templo", Icons.Default.Groups) }
+            if (solicitudes.isEmpty()) item { MensajeVacio(stringResource(R.string.solicitudes_vacio), Icons.Default.Groups) }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Solicitudes de visita", showBackground = true, showSystemUi = true)
-@Composable
-private fun SolicitudesVisitaScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.ENCARGADO) {
-        usuario?.idNodoAsignado?.let { salida.cargarDeNodo(it) }
-    }
-    VistaPrevia { SolicitudesVisitaScreen(rememberNavController(), vm.auth, vm.salida) }
 }

@@ -1,5 +1,9 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.arzobispado.redpatrimonial.util.comoTexto
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -29,30 +33,26 @@ import com.arzobispado.redpatrimonial.data.model.Roles
 import com.arzobispado.redpatrimonial.navigation.irAlInicio
 import com.arzobispado.redpatrimonial.ui.components.Paleta
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 
 private data class OpcionPerfil(val rol: String, val titulo: String, val detalle: String, val icono: ImageVector)
 
 /** Registro con selección de perfil (Visitante, Profesor o Guía), como en la maqueta. */
 @Composable
 fun RegisterScreen(navController: NavHostController, authVM: AuthViewModel) {
-    var nombre by remember { mutableStateOf("") }
-    var correo by remember { mutableStateOf("") }
+    var nombre by rememberSaveable { mutableStateOf("") }
+    var correo by rememberSaveable { mutableStateOf("") }
     var clave by remember { mutableStateOf("") }
     var confirmar by remember { mutableStateOf("") }
     var claveVisible by remember { mutableStateOf(false) }
-    var rol by remember { mutableStateOf(Roles.TURISTA) }
-    var aceptaTerminos by remember { mutableStateOf(false) }
+    var rol by rememberSaveable { mutableStateOf(Roles.TURISTA) }
+    var aceptaTerminos by rememberSaveable { mutableStateOf(false) }
     val cargando by authVM.cargando.collectAsState()
     val mensaje by authVM.mensaje.collectAsState()
 
     val perfiles = listOf(
-        OpcionPerfil(Roles.TURISTA, "Visitante / Turista", "Explora templos, audioguías y rutas", Icons.Default.Map),
-        OpcionPerfil(Roles.PROFESOR, "Profesor / Encargado escolar", "Organiza salidas pedagógicas con cursos", Icons.Default.School),
-        OpcionPerfil(Roles.GUIA, "Guía voluntario", "Acompaña grupos y realiza recorridos", Icons.Default.Badge)
+        OpcionPerfil(Roles.TURISTA, stringResource(R.string.registro_perfil_turista), stringResource(R.string.registro_perfil_turista_det), Icons.Default.Map),
+        OpcionPerfil(Roles.PROFESOR, stringResource(R.string.rol_profesor), stringResource(R.string.registro_perfil_profesor_det), Icons.Default.School),
+        OpcionPerfil(Roles.GUIA, stringResource(R.string.rol_guia), stringResource(R.string.registro_perfil_guia_det), Icons.Default.Badge)
     )
 
     Box(
@@ -72,11 +72,11 @@ fun RegisterScreen(navController: NavHostController, authVM: AuthViewModel) {
                     authVM.limpiarMensaje()
                     navController.popBackStack()
                 }) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver", tint = Color.White)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.comun_volver), tint = Color.White)
                 }
             }
-            Text("Crear cuenta", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text("Únete a la Red Patrimonial", fontSize = 14.sp, color = Paleta.Celeste)
+            Text(stringResource(R.string.registro_titulo), fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(stringResource(R.string.registro_subtitulo), fontSize = 14.sp, color = Paleta.Celeste)
             Spacer(Modifier.height(20.dp))
 
             Card(
@@ -85,34 +85,34 @@ fun RegisterScreen(navController: NavHostController, authVM: AuthViewModel) {
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(Modifier.padding(20.dp)) {
-                    Text("DATOS PERSONALES", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Paleta.TextoSuave)
+                    Text(stringResource(R.string.registro_datos), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Paleta.TextoSuave)
                     Spacer(Modifier.height(8.dp))
-                    OutlinedTextField(nombre, { nombre = it }, label = { Text("Nombre completo") },
+                    OutlinedTextField(nombre, { nombre = it }, label = { Text(stringResource(R.string.campo_nombre)) },
                         leadingIcon = { Icon(Icons.Default.Person, null) }, singleLine = true,
                         modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp))
                     Spacer(Modifier.height(10.dp))
-                    OutlinedTextField(correo, { correo = it }, label = { Text("Correo electrónico") },
+                    OutlinedTextField(correo, { correo = it }, label = { Text(stringResource(R.string.campo_correo)) },
                         leadingIcon = { Icon(Icons.Default.Email, null) }, singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                         modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp))
                     Spacer(Modifier.height(10.dp))
-                    OutlinedTextField(clave, { clave = it }, label = { Text("Contraseña (mín. 6 caracteres)") },
+                    OutlinedTextField(clave, { clave = it }, label = { Text(stringResource(R.string.campo_clave_minimo, AuthViewModel.LARGO_MINIMO_CLAVE)) },
                         leadingIcon = { Icon(Icons.Default.Lock, null) },
                         trailingIcon = {
                             IconButton(onClick = { claveVisible = !claveVisible }) {
-                                Icon(if (claveVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff, null)
+                                Icon(if (claveVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff, stringResource(R.string.campo_clave_mostrar))
                             }
                         },
                         visualTransformation = if (claveVisible) VisualTransformation.None else PasswordVisualTransformation(),
                         singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp))
                     Spacer(Modifier.height(10.dp))
-                    OutlinedTextField(confirmar, { confirmar = it }, label = { Text("Confirmar contraseña") },
+                    OutlinedTextField(confirmar, { confirmar = it }, label = { Text(stringResource(R.string.campo_confirmar_clave)) },
                         leadingIcon = { Icon(Icons.Default.Lock, null) },
                         visualTransformation = PasswordVisualTransformation(),
                         singleLine = true, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp))
 
                     Spacer(Modifier.height(18.dp))
-                    Text("SELECCIONA TU PERFIL", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Paleta.TextoSuave)
+                    Text(stringResource(R.string.registro_perfil), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Paleta.TextoSuave)
                     Spacer(Modifier.height(8.dp))
                     perfiles.forEach { p ->
                         val elegido = rol == p.rol
@@ -135,16 +135,16 @@ fun RegisterScreen(navController: NavHostController, authVM: AuthViewModel) {
                             }
                         }
                     }
-                    Text("Los encargados de templo son habilitados por el administrador de la red.",
+                    Text(stringResource(R.string.registro_nota_encargados),
                         fontSize = 11.sp, color = Paleta.TextoSuave, modifier = Modifier.padding(top = 4.dp))
 
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = aceptaTerminos, onCheckedChange = { aceptaTerminos = it })
-                        Text("Acepto los Términos y Políticas de Privacidad", fontSize = 12.sp, color = Paleta.TextoMedio)
+                        Text(stringResource(R.string.registro_terminos), fontSize = 12.sp, color = Paleta.TextoMedio)
                     }
 
                     if (mensaje != null) {
-                        Text(mensaje ?: "", color = Paleta.Rojo, fontSize = 13.sp, textAlign = TextAlign.Center,
+                        Text(mensaje?.comoTexto().orEmpty(), color = Paleta.Rojo, fontSize = 13.sp, textAlign = TextAlign.Center,
                             modifier = Modifier.fillMaxWidth())
                         Spacer(Modifier.height(8.dp))
                     }
@@ -160,22 +160,13 @@ fun RegisterScreen(navController: NavHostController, authVM: AuthViewModel) {
                         shape = RoundedCornerShape(12.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Paleta.Azul)
                     ) {
-                        Text("Completar registro", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        Text(stringResource(R.string.registro_completar), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     }
                     TextButton(onClick = { navController.popBackStack() }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                        Text("¿Ya tienes cuenta? Inicia sesión", color = Paleta.Azul, fontSize = 13.sp)
+                        Text(stringResource(R.string.registro_ya_tienes), color = Paleta.Azul, fontSize = 13.sp)
                     }
                 }
             }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Registro", showBackground = true, showSystemUi = true)
-@Composable
-private fun RegisterScreenPreview() {
-    val vm = rememberViewModelsPrueba()
-    VistaPrevia { RegisterScreen(rememberNavController(), vm.auth) }
 }

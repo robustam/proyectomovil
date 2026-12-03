@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.viewmodel
 
+import com.arzobispado.redpatrimonial.R
+import com.arzobispado.redpatrimonial.util.texto
 import com.arzobispado.redpatrimonial.data.model.*
 import com.arzobispado.redpatrimonial.data.repository.AppContainer
 import com.arzobispado.redpatrimonial.data.repository.NodoRepository
@@ -83,46 +85,46 @@ class NodoViewModel(
     // ----- Acciones del encargado de templo -----
 
     fun cambiarEstado(idNodo: Long, estado: String) =
-        ejecutar(mensajeExito = "Estado actualizado: ${EstadosApertura.nombreVisible(estado)}") {
+        ejecutar(exito = texto(R.string.msg_estado_actualizado)) {
             refrescar(repo.cambiarEstado(idNodo, estado))
         }
 
     fun agregarHorario(idNodo: Long, fecha: String, inicio: String, fin: String, estado: String, motivo: String, alGuardar: () -> Unit) {
         val error = when {
-            !Formatos.esFechaValida(fecha) -> "La fecha debe tener formato AAAA-MM-DD"
-            LocalDate.parse(fecha).isBefore(LocalDate.now()) -> "No se pueden registrar horarios en fechas pasadas"
-            !Formatos.esHoraValida(inicio) || !Formatos.esHoraValida(fin) -> "Las horas deben tener formato HH:MM"
-            fin <= inicio -> "La hora de término debe ser posterior a la de inicio"
+            !Formatos.esFechaValida(fecha) -> R.string.val_fecha_formato
+            LocalDate.parse(fecha).isBefore(LocalDate.now()) -> R.string.val_fecha_pasada_horario
+            !Formatos.esHoraValida(inicio) || !Formatos.esHoraValida(fin) -> R.string.val_horas_formato
+            fin <= inicio -> R.string.val_fin_antes_inicio
             else -> null
         }
         if (error != null) {
-            _mensaje.value = error
+            avisar(error)
             return
         }
-        ejecutar(mensajeExito = "Horario excepcional publicado", alTerminar = alGuardar) {
+        ejecutar(exito = texto(R.string.msg_horario_publicado), alTerminar = alGuardar) {
             repo.agregarHorario(idNodo, HorarioExcepcionalRequest(fecha, inicio, fin, estado, motivo.trim()))
             refrescar(repo.buscar(idNodo))
         }
     }
 
-    fun eliminarHorario(idNodo: Long, idHorario: Long) = ejecutar(mensajeExito = "Horario eliminado") {
-        repo.eliminarHorario(idNodo, idHorario)
+    fun eliminarHorario(idNodo: Long, idHorario: Long) = ejecutar(exito = texto(R.string.msg_horario_eliminado)) {
+        repo.eliminarHorario(idHorario)
         refrescar(repo.buscar(idNodo))
     }
 
     fun actualizarFicha(nodo: NodoPatrimonial, nombre: String, direccion: String, resena: String, estilo: String, anio: Int?, alGuardar: () -> Unit) =
-        ejecutar(mensajeExito = "Ficha actualizada", alTerminar = alGuardar) {
+        ejecutar(exito = texto(R.string.msg_ficha_actualizada), alTerminar = alGuardar) {
             val req = NodoRequest(nombre, direccion, nodo.comuna, nodo.tipoNodo, nodo.latitud, nodo.longitud, resena, estilo, anio)
             refrescar(repo.actualizar(nodo.idNodo, req))
         }
 
-    fun agregarRecurso(idNodo: Long, tipo: String, titulo: String, url: String) = ejecutar(mensajeExito = "Recurso agregado a la galería") {
-        repo.agregarRecurso(idNodo, RecursoRequest(tipo, titulo, url))
+    fun agregarRecurso(idNodo: Long, tipo: String, titulo: String, url: String) = ejecutar(exito = texto(R.string.msg_recurso_agregado)) {
+        repo.agregarRecurso(idNodo, RecursoRequest(tipo, titulo.trim(), url.trim()))
         refrescar(repo.buscar(idNodo))
     }
 
-    fun eliminarRecurso(idNodo: Long, idRecurso: Long) = ejecutar(mensajeExito = "Recurso eliminado") {
-        repo.eliminarRecurso(idNodo, idRecurso)
+    fun eliminarRecurso(idNodo: Long, idRecurso: Long) = ejecutar(exito = texto(R.string.msg_recurso_eliminado)) {
+        repo.eliminarRecurso(idRecurso)
         refrescar(repo.buscar(idNodo))
     }
 

@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.viewmodel
 
+import com.arzobispado.redpatrimonial.R
+import com.arzobispado.redpatrimonial.util.texto
 import com.arzobispado.redpatrimonial.data.model.*
 import com.arzobispado.redpatrimonial.data.repository.AppContainer
 import com.arzobispado.redpatrimonial.data.repository.AvisoRepository
@@ -47,16 +49,16 @@ class AvisoViewModel(
         horasVigencia: Int, alPublicar: () -> Unit
     ) {
         val error = when {
-            titulo.isBlank() -> "Ingresa el título del aviso"
-            titulo.length > 100 -> "El título no puede superar 100 caracteres"
-            mensaje.isBlank() -> "Describe el aviso"
+            titulo.isBlank() -> R.string.val_titulo_aviso
+            titulo.length > 100 -> R.string.val_titulo_aviso_largo
+            mensaje.isBlank() -> R.string.val_describe_aviso
             else -> null
         }
         if (error != null) {
-            _mensaje.value = error
+            avisar(error)
             return
         }
-        ejecutar(mensajeExito = "Aviso publicado: ya es visible en toda la red", alTerminar = alPublicar) {
+        ejecutar(exito = texto(R.string.msg_aviso_publicado), alTerminar = alPublicar) {
             repo.publicar(
                 AvisoRequest(nodo.idNodo, nodo.nombreOficial, usuario.idUsuario, categoria, titulo.trim(),
                     mensaje.trim(), horasVigencia, nodo.latitud, nodo.longitud)
@@ -65,12 +67,12 @@ class AvisoViewModel(
         }
     }
 
-    fun retirar(aviso: Aviso) = ejecutar(mensajeExito = "Aviso retirado") {
+    fun retirar(aviso: Aviso) = ejecutar(exito = texto(R.string.msg_aviso_retirado)) {
         repo.retirar(aviso.idAviso)
         ponerAvisos(repo.listar())
     }
 
-    fun reportar(aviso: Aviso, usuario: Usuario, motivo: String) = ejecutar(mensajeExito = "Gracias, revisaremos el aviso") {
+    fun reportar(aviso: Aviso, usuario: Usuario, motivo: String) = ejecutar(exito = texto(R.string.msg_aviso_reportado)) {
         repo.reportar(aviso.idAviso, usuario.idUsuario, motivo)
     }
 }

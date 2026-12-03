@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.RedPatrimonialApp" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Tema AppCompat (requerido por AppCompatActivity para cambiar el idioma dentro de la app).
+         Los colores reales los define Compose en ui/theme/Theme.kt -->
+    <style name="Theme.RedPatrimonialApp" parent="Theme.AppCompat.Light.NoActionBar" />
 </resources>

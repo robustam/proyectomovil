@@ -1,5 +1,8 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,10 +24,6 @@ import com.arzobispado.redpatrimonial.ui.components.*
 import com.arzobispado.redpatrimonial.util.Formatos
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.SalidaViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 
 /** Salidas pedagógicas del profesor con su estado de confirmación (CU07, CU10). */
@@ -36,7 +35,7 @@ fun SalidasScreen(navController: NavHostController, authVM: AuthViewModel, salid
     LaunchedEffect(usuario?.idUsuario) { usuario?.let { salidaVM.cargarDeProfesor(it.idUsuario) } }
 
     Pantalla(
-        titulo = "Salidas pedagógicas",
+        titulo = stringResource(R.string.salidas_titulo),
         subtitulo = usuario?.nombreCompleto,
         viewModels = listOf(salidaVM, authVM),
         fab = {
@@ -44,7 +43,7 @@ fun SalidasScreen(navController: NavHostController, authVM: AuthViewModel, salid
                 onClick = { navController.navigate(AppScreens.NuevaSalida.route) },
                 containerColor = Paleta.Azul, contentColor = Color.White,
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Nueva salida", fontWeight = FontWeight.Bold) }
+                text = { Text(stringResource(R.string.salidas_nueva), fontWeight = FontWeight.Bold) }
             )
         }
     ) {
@@ -58,24 +57,24 @@ fun SalidasScreen(navController: NavHostController, authVM: AuthViewModel, salid
                         Button(onClick = { aEvaluar = s }, colors = ButtonDefaults.buttonColors(containerColor = Paleta.Azul)) {
                             Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Evaluar salida")
+                            Text(stringResource(R.string.salidas_evaluar))
                         }
                     }
-                    s.calificacion?.let { Text("Tu evaluación: ${"★".repeat(it)}", color = Paleta.Ambar, fontSize = 13.sp) }
+                    s.calificacion?.let { Text(stringResource(R.string.salidas_tu_evaluacion, "★".repeat(it)), color = Paleta.Ambar, fontSize = 13.sp) }
                 }
             }
             if (salidas.isEmpty()) item {
-                MensajeVacio("Aún no planificas salidas. Toca \"Nueva salida\" para organizar una visita con tu curso.", Icons.Default.School)
+                MensajeVacio(stringResource(R.string.salidas_vacio), Icons.Default.School)
             }
         }
     }
 
     aEvaluar?.let { s ->
-        var nota by remember { mutableIntStateOf(5) }
-        var comentario by remember { mutableStateOf("") }
+        var nota by rememberSaveable { mutableIntStateOf(5) }
+        var comentario by rememberSaveable { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { aEvaluar = null },
-            title = { Text("Evaluar salida") },
+            title = { Text(stringResource(R.string.salidas_evaluar)) },
             text = {
                 Column {
                     Text("${s.curso} · ${s.nombreRuta}", color = Paleta.TextoSuave, fontSize = 13.sp)
@@ -86,11 +85,11 @@ fun SalidasScreen(navController: NavHostController, authVM: AuthViewModel, salid
                             }
                         }
                     }
-                    CampoFormulario(comentario, { comentario = it }, "Comentario pedagógico", lineas = 3)
+                    CampoFormulario(comentario, { comentario = it }, stringResource(R.string.salidas_comentario), lineas = 3)
                 }
             },
-            confirmButton = { TextButton(onClick = { salidaVM.evaluar(s, nota, comentario); aEvaluar = null }) { Text("Enviar") } },
-            dismissButton = { TextButton(onClick = { aEvaluar = null }) { Text("Cancelar") } }
+            confirmButton = { TextButton(onClick = { salidaVM.evaluar(s, nota, comentario); aEvaluar = null }) { Text(stringResource(R.string.comun_enviar)) } },
+            dismissButton = { TextButton(onClick = { aEvaluar = null }) { Text(stringResource(R.string.comun_cancelar)) } }
         )
     }
 }
@@ -101,40 +100,29 @@ fun TarjetaSalida(s: SalidaPedagogica, acciones: @Composable ColumnScope.() -> U
     Tarjeta {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("${s.colegio}", fontSize = 12.sp, color = Paleta.TextoSuave)
-                Text("${s.curso} · ${s.cantidadAlumnos} estudiantes", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Paleta.Texto)
+                Text(s.colegio, fontSize = 12.sp, color = Paleta.TextoSuave)
+                Text(stringResource(R.string.salidas_curso_estudiantes, s.curso, s.cantidadAlumnos), fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Paleta.Texto)
             }
             EtiquetaSalida(s.estadoSalida)
         }
         Spacer(Modifier.height(6.dp))
-        FilaDato(Icons.Default.CalendarMonth, "${Formatos.fechaLarga(s.fechaProgramada)} · ${s.horaInicio} hrs")
-        FilaDato(Icons.Default.Explore, "${s.nombreRuta} (${Formatos.duracion(s.tiempoRutaMin)})")
+        FilaDato(Icons.Default.CalendarMonth, stringResource(R.string.salidas_fecha_hora, Formatos.fechaLarga(s.fechaProgramada), Formatos.hora(s.horaInicio)))
+        FilaDato(Icons.Default.Explore, "${s.nombreRuta} (${textoDuracion(s.tiempoRutaMin)})")
         if (s.nodosRuta.isNotEmpty()) Text(s.nodosRuta.joinToString(" → "), fontSize = 12.sp, color = Paleta.TextoSuave)
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
             Icon(Icons.Default.Badge, contentDescription = null, tint = Paleta.Azul, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
-            Text("Guía: ${s.nombreGuia ?: "sin asignar"}", fontSize = 13.sp, color = Paleta.TextoMedio, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.salidas_guia, s.nombreGuia ?: stringResource(R.string.salidas_sin_asignar)), fontSize = 13.sp, color = Paleta.TextoMedio, modifier = Modifier.weight(1f))
             EtiquetaSalida(s.estadoAsignacion)
         }
         if (s.objetivos.isNotEmpty()) {
             Spacer(Modifier.height(4.dp))
             s.objetivos.forEach { Text("• $it", fontSize = 12.sp, color = Paleta.TextoMedio) }
         }
-        if (s.notasGuia.isNotBlank()) Text("Notas: ${s.notasGuia}", fontSize = 12.sp, color = Paleta.TextoSuave)
-        if (s.comentarioGuia.isNotBlank()) Text("Comentario del guía: ${s.comentarioGuia}", fontSize = 12.sp, color = Paleta.Ambar)
-        if (s.comentarioFinal.isNotBlank()) Text("Cierre del recorrido: ${s.comentarioFinal}", fontSize = 12.sp, color = Paleta.Verde)
+        if (s.notasGuia.isNotBlank()) Text(stringResource(R.string.salidas_notas, s.notasGuia), fontSize = 12.sp, color = Paleta.TextoSuave)
+        if (s.comentarioGuia.isNotBlank()) Text(stringResource(R.string.salidas_comentario_guia, s.comentarioGuia), fontSize = 12.sp, color = Paleta.Ambar)
+        if (s.comentarioFinal.isNotBlank()) Text(stringResource(R.string.salidas_cierre, s.comentarioFinal), fontSize = 12.sp, color = Paleta.Verde)
         Spacer(Modifier.height(6.dp))
         acciones()
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Salidas del profesor", showBackground = true, showSystemUi = true)
-@Composable
-private fun SalidasScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.PROFESOR) {
-        usuario?.let { salida.cargarDeProfesor(it.idUsuario) }
-    }
-    VistaPrevia { SalidasScreen(rememberNavController(), vm.auth, vm.salida) }
 }

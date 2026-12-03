@@ -6,10 +6,14 @@ import retrofit2.http.*
 /** Endpoints de ms-usuarios (puerto 8081). */
 interface UsuarioApi {
     @POST("api/auth/login")
-    suspend fun login(@Body req: LoginRequest): Usuario
+    suspend fun login(@Body req: LoginRequest): Sesion
 
     @POST("api/auth/registro")
-    suspend fun registrar(@Body req: RegistroRequest): Usuario
+    suspend fun registrar(@Body req: RegistroRequest): Sesion
+
+    /** Al abrir la app con una sesión guardada: datos actuales del usuario y token renovado. */
+    @GET("api/auth/yo")
+    suspend fun yo(): Sesion
 
     @GET("api/usuarios")
     suspend fun listar(): List<Usuario>
@@ -53,6 +57,9 @@ interface EventoApi {
     @GET("api/eventos")
     suspend fun listar(@Query("idNodo") idNodo: Long? = null): List<Evento>
 
+    @GET("api/categorias-evento")
+    suspend fun categorias(): List<CategoriaEvento>
+
     @POST("api/eventos")
     suspend fun crear(@Body req: EventoRequest): Evento
 
@@ -68,8 +75,11 @@ interface EventoApi {
     @PUT("api/inscripciones/{id}/cancelar")
     suspend fun cancelarInscripcion(@Path("id") id: Long): Inscripcion
 
-    /** Control de entrada: marca la asistencia con el código QR escaneado (ruta del microservicio ms-eventos). */
-    @PUT("api/eventos/inscripciones/codigo/{codigo}/validar")
+    /**
+     * Control de entrada: marca la asistencia con el código QR escaneado.
+     * Corregido: antes apuntaba a api/eventos/inscripciones/... que no existe en ms-eventos (404).
+     */
+    @PUT("api/inscripciones/codigo/{codigo}/validar")
     suspend fun validarCodigo(@Path("codigo") codigo: String): Inscripcion
 }
 

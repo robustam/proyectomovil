@@ -3,62 +3,36 @@ package com.arzobispado.redpatrimonial.util
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
-/** Utilidades para mostrar fechas y textos en español. */
+/**
+ * Fechas en el idioma de la app ("sáb 24 oct" / "Sat 24 Oct") y validaciones de formato.
+ * Los textos con palabras (Hace 12 min, nombres de tipos, días...) están en ui/components/Etiquetas.kt.
+ */
 object Formatos {
-    private val locale: Locale = Locale.forLanguageTag("es-CL")
-    private val diaMes = DateTimeFormatter.ofPattern("EEE d MMM", locale)
-    private val diaMesLargo = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", locale)
-    private val hora = DateTimeFormatter.ofPattern("HH:mm", locale)
+    private fun formato(patron: String): DateTimeFormatter = DateTimeFormatter.ofPattern(patron, Idioma.actual())
+
+    private fun patronLargo(): String = if (Idioma.codigoActual() == Idioma.INGLES) "EEEE, MMMM d" else "EEEE d 'de' MMMM"
 
     /** "2026-10-24T19:00" -> "sáb 24 oct · 19:00" */
     fun fechaHora(iso: String): String = try {
         val f = LocalDateTime.parse(iso)
-        "${f.format(diaMes)} · ${f.format(hora)}"
+        "${f.format(formato("EEE d MMM"))} · ${f.format(formato("HH:mm"))}"
     } catch (e: Exception) { iso }
 
-    /** "2026-10-24" -> "sábado 24 de octubre" */
+    /** "2026-10-24" -> "sábado 24 de octubre" / "Saturday, October 24" */
     fun fechaLarga(iso: String): String = try {
-        LocalDate.parse(iso.take(10)).format(diaMesLargo)
+        LocalDate.parse(iso.take(10)).format(formato(patronLargo()))
     } catch (e: Exception) { iso }
 
     /** "2026-10-24" -> "sáb 24 oct" */
     fun fechaCorta(iso: String): String = try {
-        LocalDate.parse(iso.take(10)).format(diaMes)
+        LocalDate.parse(iso.take(10)).format(formato("EEE d MMM"))
     } catch (e: Exception) { iso }
 
-    fun soloHora(iso: String): String = try { LocalDateTime.parse(iso).format(hora) } catch (e: Exception) { iso }
+    fun soloHora(iso: String): String = try { LocalDateTime.parse(iso).format(formato("HH:mm")) } catch (e: Exception) { iso }
 
-    fun hace(minutos: Long): String = when {
-        minutos < 1 -> "Recién"
-        minutos < 60 -> "Hace $minutos min"
-        minutos < 60 * 24 -> "Hace ${minutos / 60} h"
-        else -> "Hace ${minutos / (60 * 24)} d"
-    }
-
-    fun duracion(minutos: Int): String =
-        if (minutos < 60) "$minutos min" else "${minutos / 60} h ${minutos % 60} min"
-
-    fun dia(diaSemana: Int): String =
-        listOf("Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo").getOrElse(diaSemana - 1) { "?" }
-
-    fun tipoNodo(tipo: String) = when (tipo) {
-        "TEMPLO" -> "Templo"
-        "MUSEO" -> "Museo"
-        "COLEGIO" -> "Colegio"
-        "ARCHIVO" -> "Archivo"
-        else -> tipo
-    }
-
-    fun categoriaEvento(c: String) = when (c) {
-        "MISA" -> "Misa"
-        "CONCIERTO" -> "Concierto"
-        "EXPOSICION" -> "Exposición"
-        "VISITA_GUIADA" -> "Visita guiada"
-        "TALLER" -> "Taller"
-        else -> c
-    }
+    /** Hora del backend "10:00:00" o "10:00" -> "10:00". */
+    fun hora(texto: String): String = texto.take(5)
 
     /** Valida fecha AAAA-MM-DD. */
     fun esFechaValida(texto: String): Boolean = try { LocalDate.parse(texto); true } catch (e: Exception) { false }

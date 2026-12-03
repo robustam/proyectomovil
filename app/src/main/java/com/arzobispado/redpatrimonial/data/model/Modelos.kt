@@ -15,15 +15,6 @@ object Roles {
     const val GUIA = "GUIA"
     const val ENCARGADO = "ENCARGADO"
     const val ADMIN = "ADMIN"
-
-    fun nombreVisible(rol: String) = when (rol) {
-        TURISTA -> "Turista / Visitante"
-        PROFESOR -> "Profesor / Encargado escolar"
-        GUIA -> "Guía voluntario"
-        ENCARGADO -> "Encargado de templo"
-        ADMIN -> "Administrador"
-        else -> rol
-    }
 }
 
 data class Usuario(
@@ -37,6 +28,15 @@ data class Usuario(
 )
 
 data class LoginRequest(val email: String, val password: String)
+
+/** Respuesta de login/registro: token JWT que se envía en "Authorization: Bearer ...". */
+data class Sesion(
+    val token: String,
+    val tipo: String = "Bearer",
+    /** Instante ISO-8601 (UTC) en que vence el token. */
+    val expiraEn: String,
+    val usuario: Usuario
+)
 
 data class RegistroRequest(
     val nombreCompleto: String,
@@ -55,13 +55,6 @@ object EstadosApertura {
     const val CERRADO = "CERRADO"
     const val EN_CELEBRACION = "EN_CELEBRACION"
     val TODOS = listOf(ABIERTO, CERRADO, EN_CELEBRACION)
-
-    fun nombreVisible(estado: String) = when (estado) {
-        ABIERTO -> "Abierto"
-        CERRADO -> "Cerrado"
-        EN_CELEBRACION -> "En celebración"
-        else -> estado
-    }
 }
 
 data class NodoPatrimonial(
@@ -171,6 +164,9 @@ data class EventoRequest(
 
 data class InscripcionRequest(val idUsuario: Long, val cantidadPersonas: Int)
 
+/** Categorías de eventos (GET /api/categorias-evento). */
+data class CategoriaEvento(val id: Long, val nombre: String, val descripcion: String = "")
+
 /** Ticket con código QR. */
 data class Inscripcion(
     val idInscripcion: Long,
@@ -259,17 +255,6 @@ object EstadosSalida {
     const val SIN_GUIA = "SIN_GUIA"
     const val ACEPTADA = "ACEPTADA"
     const val REAGENDAR = "REAGENDAR"
-
-    fun nombreVisible(estado: String) = when (estado) {
-        PENDIENTE -> "Pendiente"
-        CONFIRMADA -> "Confirmada"
-        RECHAZADA -> "Rechazada"
-        FINALIZADA -> "Finalizada"
-        SIN_GUIA -> "Sin guía"
-        ACEPTADA -> "Aceptada"
-        REAGENDAR -> "Pide reagendar"
-        else -> estado
-    }
 }
 
 data class SalidaPedagogica(
@@ -324,15 +309,6 @@ object CategoriasAviso {
     const val HORARIOS = "HORARIOS"
     const val CONSERVACION = "CONSERVACION"
     val TODAS = listOf(CIERRE_TEMPORAL, APERTURA_ESPECIAL, CELEBRACION, HORARIOS, CONSERVACION)
-
-    fun nombreVisible(c: String) = when (c) {
-        CIERRE_TEMPORAL -> "Cierre temporal"
-        APERTURA_ESPECIAL -> "Apertura especial"
-        CELEBRACION -> "Celebración"
-        HORARIOS -> "Horarios"
-        CONSERVACION -> "Conservación"
-        else -> c
-    }
 
     fun icono(c: String) = when (c) {
         CIERRE_TEMPORAL -> "⚠️"

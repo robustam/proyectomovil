@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.viewmodel
 
+import com.arzobispado.redpatrimonial.R
+import com.arzobispado.redpatrimonial.util.texto
 import com.arzobispado.redpatrimonial.data.model.*
 import com.arzobispado.redpatrimonial.data.repository.AppContainer
 import com.arzobispado.redpatrimonial.data.repository.RutaRepository
@@ -70,7 +72,7 @@ class SalidaViewModel(
     fun siguientePaso() {
         val error = validarPaso(_paso.value, _formulario.value)
         if (error != null) {
-            _mensaje.value = error
+            avisar(error)
             return
         }
         if (_paso.value == 2) {
@@ -86,7 +88,7 @@ class SalidaViewModel(
 
     fun enviar(profesor: Usuario, alEnviar: () -> Unit) {
         val f = _formulario.value
-        ejecutar(mensajeExito = "Solicitud enviada. El templo y el guía deben confirmarla", alTerminar = alEnviar) {
+        ejecutar(exito = texto(R.string.msg_solicitud_enviada), alTerminar = alEnviar) {
             repo.crearSalida(
                 SalidaRequest(
                     idProfesor = profesor.idUsuario, nombreProfesor = profesor.nombreCompleto,
@@ -102,32 +104,32 @@ class SalidaViewModel(
     // ----- Encargado de templo -----
 
     fun responderSolicitud(salida: SalidaPedagogica, confirmar: Boolean, idNodo: Long) =
-        ejecutar(mensajeExito = if (confirmar) "Visita confirmada" else "Visita rechazada") {
+        ejecutar(exito = texto(if (confirmar) R.string.msg_visita_confirmada else R.string.msg_visita_rechazada)) {
             repo.cambiarEstadoSalida(salida.idSalida, if (confirmar) EstadosSalida.CONFIRMADA else EstadosSalida.RECHAZADA)
             _salidas.value = repo.salidas(idNodo = idNodo)
         }
 
     // ----- Evaluación del docente -----
 
-    fun evaluar(salida: SalidaPedagogica, nota: Int, comentario: String) = ejecutar(mensajeExito = "¡Gracias por evaluar la salida!") {
+    fun evaluar(salida: SalidaPedagogica, nota: Int, comentario: String) = ejecutar(exito = texto(R.string.msg_gracias_evaluar)) {
         repo.evaluar(salida.idSalida, nota, comentario)
         _salidas.value = repo.salidas(idProfesor = salida.idProfesor)
     }
 
     companion object {
-        fun validarPaso(paso: Int, f: FormularioSalida): String? = when (paso) {
+        fun validarPaso(paso: Int, f: FormularioSalida): Int? = when (paso) {
             1 -> when {
-                f.colegio.isBlank() -> "Ingresa el nombre del colegio"
-                f.curso.isBlank() -> "Ingresa el curso"
-                (f.cantidadAlumnos.toIntOrNull() ?: 0) !in 1..200 -> "La cantidad de estudiantes debe estar entre 1 y 200"
-                !Formatos.esFechaValida(f.fecha) -> "La fecha debe tener formato AAAA-MM-DD"
-                LocalDate.parse(f.fecha).isBefore(LocalDate.now()) -> "La fecha no puede ser pasada"
-                !Formatos.esHoraValida(f.hora) -> "La hora debe tener formato HH:MM"
+                f.colegio.isBlank() -> R.string.val_colegio
+                f.curso.isBlank() -> R.string.val_curso
+                (f.cantidadAlumnos.toIntOrNull() ?: 0) !in 1..200 -> R.string.val_cantidad_estudiantes
+                !Formatos.esFechaValida(f.fecha) -> R.string.val_fecha_formato
+                LocalDate.parse(f.fecha).isBefore(LocalDate.now()) -> R.string.val_fecha_no_pasada
+                !Formatos.esHoraValida(f.hora) -> R.string.val_hora_formato
                 else -> null
             }
             2 -> when {
-                f.idRuta == null -> "Selecciona una ruta"
-                f.objetivos.isEmpty() -> "Selecciona al menos un objetivo pedagógico"
+                f.idRuta == null -> R.string.val_selecciona_ruta
+                f.objetivos.isEmpty() -> R.string.val_selecciona_objetivo
                 else -> null
             }
             else -> null

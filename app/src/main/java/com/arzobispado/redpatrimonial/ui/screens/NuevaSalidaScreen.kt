@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -24,10 +26,6 @@ import com.arzobispado.redpatrimonial.util.Formatos
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.RutaViewModel
 import com.arzobispado.redpatrimonial.viewmodel.SalidaViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 
 /**
@@ -52,11 +50,13 @@ fun NuevaSalidaScreen(navController: NavHostController, authVM: AuthViewModel, s
         }
     }
 
-    val titulos = listOf("Curso y fecha", "Ruta y objetivos", "Guía y confirmación")
+    val titulos = listOf(
+        stringResource(R.string.nueva_salida_paso1), stringResource(R.string.nueva_salida_paso2), stringResource(R.string.nueva_salida_paso3)
+    )
 
     Pantalla(
-        titulo = "Nueva salida pedagógica",
-        subtitulo = "Paso $paso de 3: ${titulos[paso - 1]}",
+        titulo = stringResource(R.string.nueva_salida_titulo),
+        subtitulo = stringResource(R.string.nueva_salida_paso_de, paso, 3, titulos[paso - 1]),
         onVolver = { if (paso > 1) salidaVM.pasoAnterior() else navController.popBackStack() },
         viewModels = listOf(salidaVM)
     ) {
@@ -70,18 +70,18 @@ fun NuevaSalidaScreen(navController: NavHostController, authVM: AuthViewModel, s
         ) {
             when (paso) {
                 1 -> {
-                    TituloSeccion("Institución y curso")
-                    CampoFormulario(f.colegio, { salidaVM.actualizar(f.copy(colegio = it)) }, "Colegio o institución", icono = Icons.Default.School)
-                    CampoFormulario(f.curso, { salidaVM.actualizar(f.copy(curso = it)) }, "Curso (ej: 8° Básico A)", icono = Icons.Default.Groups)
+                    TituloSeccion(stringResource(R.string.nueva_salida_institucion))
+                    CampoFormulario(f.colegio, { salidaVM.actualizar(f.copy(colegio = it)) }, stringResource(R.string.nueva_salida_colegio), icono = Icons.Default.School)
+                    CampoFormulario(f.curso, { salidaVM.actualizar(f.copy(curso = it)) }, stringResource(R.string.nueva_salida_curso), icono = Icons.Default.Groups)
                     CampoFormulario(f.cantidadAlumnos, { salidaVM.actualizar(f.copy(cantidadAlumnos = it.filter(Char::isDigit))) },
-                        "Cantidad de estudiantes", icono = Icons.Default.Person, teclado = KeyboardType.Number)
-                    TituloSeccion("Fecha y hora de la visita")
-                    CampoFormulario(f.fecha, { salidaVM.actualizar(f.copy(fecha = it)) }, "Fecha", icono = Icons.Default.CalendarMonth,
-                        ayuda = "Formato AAAA-MM-DD · ${if (Formatos.esFechaValida(f.fecha)) Formatos.fechaLarga(f.fecha) else "fecha no válida"}")
-                    CampoFormulario(f.hora, { salidaVM.actualizar(f.copy(hora = it)) }, "Hora de inicio", icono = Icons.Default.Schedule, ayuda = "Formato HH:MM")
+                        stringResource(R.string.nueva_salida_cantidad), icono = Icons.Default.Person, teclado = KeyboardType.Number)
+                    TituloSeccion(stringResource(R.string.nueva_salida_fecha_hora))
+                    CampoFormulario(f.fecha, { salidaVM.actualizar(f.copy(fecha = it)) }, stringResource(R.string.campo_fecha), icono = Icons.Default.CalendarMonth,
+                        ayuda = stringResource(R.string.campo_formato_fecha_ayuda, if (Formatos.esFechaValida(f.fecha)) Formatos.fechaLarga(f.fecha) else stringResource(R.string.campo_fecha_no_valida)))
+                    CampoFormulario(f.hora, { salidaVM.actualizar(f.copy(hora = it)) }, stringResource(R.string.campo_hora_inicio), icono = Icons.Default.Schedule, ayuda = stringResource(R.string.campo_formato_hora))
                 }
                 2 -> {
-                    TituloSeccion("Ruta seleccionada")
+                    TituloSeccion(stringResource(R.string.nueva_salida_ruta))
                     rutas.forEach { r ->
                         val elegida = f.idRuta == r.idRuta
                         OutlinedCard(
@@ -94,7 +94,7 @@ fun NuevaSalidaScreen(navController: NavHostController, authVM: AuthViewModel, s
                                 RadioButton(selected = elegida, onClick = { salidaVM.actualizar(f.copy(idRuta = r.idRuta)) })
                                 Column(Modifier.weight(1f)) {
                                     Text(r.nombreRuta, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                                    Text("${r.paradas.size} templos · ${Formatos.duracion(r.tiempoEstimadoMin)} · ${r.enfoque}", fontSize = 12.sp, color = Paleta.TextoSuave)
+                                    Text(stringResource(R.string.nueva_salida_ruta_info, r.paradas.size, textoDuracion(r.tiempoEstimadoMin), nombreEnfoque(r.enfoque)), fontSize = 12.sp, color = Paleta.TextoSuave)
                                 }
                             }
                         }
@@ -102,9 +102,9 @@ fun NuevaSalidaScreen(navController: NavHostController, authVM: AuthViewModel, s
                     TextButton(onClick = { navController.navigate(AppScreens.CrearRuta.route) }) {
                         Icon(Icons.Default.AddLocationAlt, contentDescription = null)
                         Spacer(Modifier.width(4.dp))
-                        Text("Crear una ruta de aprendizaje propia")
+                        Text(stringResource(R.string.nueva_salida_crear_ruta))
                     }
-                    TituloSeccion("Objetivos pedagógicos")
+                    TituloSeccion(stringResource(R.string.nueva_salida_objetivos))
                     objetivos.forEach { o ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Checkbox(checked = o.idObjetivo in f.objetivos, onCheckedChange = { salidaVM.alternarObjetivo(o.idObjetivo) })
@@ -114,17 +114,17 @@ fun NuevaSalidaScreen(navController: NavHostController, authVM: AuthViewModel, s
                             }
                         }
                     }
-                    Text("Códigos curriculares de ejemplo para la simulación.", fontSize = 11.sp, color = Paleta.TextoSuave)
+                    Text(stringResource(R.string.nueva_salida_codigos), fontSize = 11.sp, color = Paleta.TextoSuave)
                 }
                 else -> {
                     val ruta = rutas.firstOrNull { it.idRuta == f.idRuta }
                     Tarjeta {
-                        Text("Resumen de la visita", fontWeight = FontWeight.Bold)
-                        FilaDato(Icons.Default.CalendarMonth, "${Formatos.fechaLarga(f.fecha)} · ${f.hora} hrs")
-                        FilaDato(Icons.Default.Groups, "${f.colegio} · ${f.curso} (${f.cantidadAlumnos} estudiantes)")
-                        FilaDato(Icons.Default.Explore, "${ruta?.nombreRuta ?: "-"} · ${Formatos.duracion(ruta?.tiempoEstimadoMin ?: 0)}")
+                        Text(stringResource(R.string.nueva_salida_resumen), fontWeight = FontWeight.Bold)
+                        FilaDato(Icons.Default.CalendarMonth, stringResource(R.string.salidas_fecha_hora, Formatos.fechaLarga(f.fecha), f.hora))
+                        FilaDato(Icons.Default.Groups, stringResource(R.string.nueva_salida_grupo, f.colegio, f.curso, f.cantidadAlumnos.toIntOrNull() ?: 0))
+                        FilaDato(Icons.Default.Explore, "${ruta?.nombreRuta ?: "-"} · ${textoDuracion(ruta?.tiempoEstimadoMin ?: 0)}")
                     }
-                    TituloSeccion("Guía sugerido por la red")
+                    TituloSeccion(stringResource(R.string.nueva_salida_guia))
                     guias.forEach { g ->
                         val elegido = f.idGuia == g.idGuia
                         OutlinedCard(
@@ -139,16 +139,16 @@ fun NuevaSalidaScreen(navController: NavHostController, authVM: AuthViewModel, s
                                     Text(g.nombre, fontWeight = FontWeight.Bold)
                                     Text("${g.especialidad} · ${g.calificacion} ★ · ${g.idiomas}", fontSize = 12.sp, color = Paleta.TextoSuave)
                                 }
-                                if (g.disponibleEnFecha) Etiqueta("Disponible", Paleta.VerdeSuave, Paleta.Verde)
+                                if (g.disponibleEnFecha) Etiqueta(stringResource(R.string.nueva_salida_disponible), Paleta.VerdeSuave, Paleta.Verde)
                             }
                         }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(selected = f.idGuia == null, onClick = { salidaVM.actualizar(f.copy(idGuia = null)) })
-                        Text("Sin guía (visita autónoma)")
+                        Text(stringResource(R.string.nueva_salida_sin_guia))
                     }
                     CampoFormulario(f.notasGuia, { salidaVM.actualizar(f.copy(notasGuia = it)) },
-                        "Notas especiales para el guía", ayuda = "Ej: requerimientos de accesibilidad", lineas = 3)
+                        stringResource(R.string.nueva_salida_notas), ayuda = stringResource(R.string.nueva_salida_notas_ayuda), lineas = 3)
                 }
             }
         }
@@ -161,17 +161,17 @@ fun NuevaSalidaScreen(navController: NavHostController, authVM: AuthViewModel, s
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             if (paso > 1) {
-                OutlinedButton(onClick = { salidaVM.pasoAnterior() }, modifier = Modifier.weight(1f).height(50.dp)) { Text("Atrás") }
+                OutlinedButton(onClick = { salidaVM.pasoAnterior() }, modifier = Modifier.weight(1f).height(50.dp)) { Text(stringResource(R.string.comun_atras)) }
             }
             if (paso < 3) {
                 BotonPrincipal(
-                    texto = if (paso == 1) "Siguiente: ruta" else "Siguiente: asignar guía",
+                    texto = if (paso == 1) stringResource(R.string.nueva_salida_sig_ruta) else stringResource(R.string.nueva_salida_sig_guia),
                     onClick = { salidaVM.siguientePaso() },
                     modifier = Modifier.weight(1f)
                 )
             } else {
                 BotonPrincipal(
-                    texto = "Enviar solicitud",
+                    texto = stringResource(R.string.nueva_salida_enviar),
                     icono = Icons.AutoMirrored.Filled.Send,
                     onClick = { usuario?.let { u -> salidaVM.enviar(u) { navController.popBackStack() } } },
                     modifier = Modifier.weight(1f)
@@ -179,15 +179,4 @@ fun NuevaSalidaScreen(navController: NavHostController, authVM: AuthViewModel, s
             }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Nueva salida (paso 1)", showBackground = true, showSystemUi = true)
-@Composable
-private fun NuevaSalidaScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.PROFESOR) {
-        salida.iniciarFormulario(); ruta.cargar(usuario?.idUsuario)
-    }
-    VistaPrevia { NuevaSalidaScreen(rememberNavController(), vm.auth, vm.salida, vm.ruta) }
 }

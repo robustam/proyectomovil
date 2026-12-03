@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -24,10 +26,6 @@ import com.arzobispado.redpatrimonial.util.Formatos
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.NodoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.RutaViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 
 /** Detalle de una ruta: paradas, tiempos y recorrido paso a paso (sin GPS). */
 @Composable
@@ -44,10 +42,10 @@ fun RutaDetalleScreen(
     val nodos by nodoVM.nodos.collectAsState()
     val usuario by authVM.usuario.collectAsState()
 
-    Pantalla(titulo = ruta?.nombreRuta ?: "Ruta", onVolver = { navController.popBackStack() }, viewModels = listOf(rutaVM)) {
+    Pantalla(titulo = ruta?.nombreRuta ?: stringResource(R.string.ruta_titulo), onVolver = { navController.popBackStack() }, viewModels = listOf(rutaVM)) {
         val r = ruta
         if (r == null || r.idRuta != rutaId) {
-            MensajeVacio("Cargando ruta…")
+            MensajeVacio(stringResource(R.string.ruta_cargando))
         } else {
             // Nodos de la ruta para el mapa (si no están cargados se arman desde la parada)
             val nodosRuta = r.paradas.map { p ->
@@ -72,9 +70,9 @@ fun RutaDetalleScreen(
                 )
                 Tarjeta {
                     Row(horizontalArrangement = Arrangement.SpaceEvenly, modifier = Modifier.fillMaxWidth()) {
-                        Dato("Distancia", "${r.distanciaKm} km")
-                        Dato("Tiempo total", Formatos.duracion(r.tiempoEstimadoMin))
-                        Dato("Dificultad", r.nivelDificultad)
+                        Dato(stringResource(R.string.ruta_distancia), stringResource(R.string.ruta_km, r.distanciaKm))
+                        Dato(stringResource(R.string.ruta_tiempo_total), textoDuracion(r.tiempoEstimadoMin))
+                        Dato(stringResource(R.string.ruta_dificultad), nombreDificultad(r.nivelDificultad))
                     }
                     if (r.descripcion.isNotBlank()) {
                         Spacer(Modifier.height(8.dp))
@@ -85,21 +83,21 @@ fun RutaDetalleScreen(
                 if (paradaEnCurso != null) {
                     Surface(color = Paleta.AzulSuave, shape = MaterialTheme.shapes.large) {
                         Column(Modifier.padding(16.dp)) {
-                            Text("Recorrido en curso · parada ${actual + 1} de ${r.paradas.size}", fontSize = 12.sp, color = Paleta.AzulTexto)
+                            Text(stringResource(R.string.ruta_en_curso, actual + 1, r.paradas.size), fontSize = 12.sp, color = Paleta.AzulTexto)
                             Text(paradaEnCurso.nombreNodo, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Paleta.Texto)
-                            Text("Tiempo sugerido: ${paradaEnCurso.tiempoSugeridoMin} min. ${paradaEnCurso.notasRecorrido}", fontSize = 13.sp, color = Paleta.TextoMedio)
+                            Text(stringResource(R.string.ruta_tiempo_sugerido, paradaEnCurso.tiempoSugeridoMin, paradaEnCurso.notasRecorrido), fontSize = 13.sp, color = Paleta.TextoMedio)
                             Spacer(Modifier.height(10.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Button(onClick = { rutaVM.siguienteParada() }, colors = ButtonDefaults.buttonColors(containerColor = Paleta.Azul)) {
-                                    Text(if (actual == r.paradas.lastIndex) "Finalizar recorrido" else "Siguiente parada")
+                                    Text(if (actual == r.paradas.lastIndex) stringResource(R.string.ruta_finalizar) else stringResource(R.string.ruta_siguiente))
                                 }
-                                OutlinedButton(onClick = { rutaVM.terminarRecorrido() }) { Text("Salir") }
+                                OutlinedButton(onClick = { rutaVM.terminarRecorrido() }) { Text(stringResource(R.string.ruta_salir)) }
                             }
                         }
                     }
                 }
 
-                TituloSeccion("Paradas")
+                TituloSeccion(stringResource(R.string.ruta_paradas))
                 r.paradas.forEachIndexed { i, p ->
                     val estado = when {
                         actual < 0 -> 0
@@ -117,29 +115,29 @@ fun RutaDetalleScreen(
                                 ),
                             contentAlignment = Alignment.Center
                         ) {
-                            if (estado == 1) Icon(Icons.Default.Check, contentDescription = "Visitada", tint = Color.White, modifier = Modifier.size(16.dp))
+                            if (estado == 1) Icon(Icons.Default.Check, contentDescription = stringResource(R.string.ruta_visitada), tint = Color.White, modifier = Modifier.size(16.dp))
                             else Text("${i + 1}", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(p.nombreNodo, fontWeight = FontWeight.Bold, color = Paleta.Texto)
-                            Text("${p.tiempoSugeridoMin} min de visita${if (p.notasRecorrido.isNotBlank()) " · ${p.notasRecorrido}" else ""}",
+                            Text(stringResource(R.string.ruta_min_visita, p.tiempoSugeridoMin) + if (p.notasRecorrido.isNotBlank()) " · ${p.notasRecorrido}" else "",
                                 fontSize = 12.sp, color = Paleta.TextoSuave)
                         }
-                        TextButton(onClick = { navController.navigate(AppScreens.Detail.createRoute(p.idNodo)) }) { Text("Ficha", fontSize = 12.sp) }
+                        TextButton(onClick = { navController.navigate(AppScreens.Detail.createRoute(p.idNodo)) }) { Text(stringResource(R.string.ruta_ficha), fontSize = 12.sp) }
                     }
                 }
 
                 if (actual < 0) {
-                    BotonPrincipal("Iniciar recorrido", onClick = { rutaVM.iniciarRecorrido() }, icono = Icons.Default.PlayArrow)
-                    Text("El recorrido avanza parada por parada. La navegación con GPS se agregará cuando se implementen los recursos del teléfono.",
+                    BotonPrincipal(stringResource(R.string.ruta_iniciar), onClick = { rutaVM.iniciarRecorrido() }, icono = Icons.Default.PlayArrow)
+                    Text(stringResource(R.string.ruta_nota_gps),
                         fontSize = 11.sp, color = Paleta.TextoSuave)
                 }
                 if (usuario?.rol == Roles.PROFESOR) {
                     OutlinedButton(onClick = { navController.navigate(AppScreens.NuevaSalida.route) }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Default.School, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
-                        Text("Planificar salida pedagógica con esta ruta")
+                        Text(stringResource(R.string.ruta_planificar_salida))
                     }
                 }
             }
@@ -153,15 +151,4 @@ private fun Dato(titulo: String, valor: String) {
         Text(valor, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Paleta.Texto)
         Text(titulo, fontSize = 11.sp, color = Paleta.TextoSuave)
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Detalle de ruta", showBackground = true, showSystemUi = true)
-@Composable
-private fun RutaDetalleScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.TURISTA) {
-        ruta.cargarDetalle(1)
-    }
-    VistaPrevia { RutaDetalleScreen(rememberNavController(), 1, vm.auth, vm.ruta, vm.nodo) }
 }

@@ -1,3 +1,572 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos en ESPAÑOL (idioma por defecto). Cada clave debe existir también en values-en/strings.xml -->
 <resources>
     <string name="app_name">Red Patrimonial</string>
+
+    <!-- admin -->
+    <string name="admin_asignar_templo">Asignar templo</string>
+    <string name="admin_avisos">Avisos activos</string>
+    <string name="admin_estado_ahora">Estado de apertura ahora</string>
+    <string name="admin_eventos">Eventos próximos</string>
+    <string name="admin_indicadores">Indicadores de la red</string>
+    <string name="admin_nodos">Nodos en la red</string>
+    <string name="admin_por_comuna">Nodos por comuna</string>
+    <string name="admin_por_comuna_ayuda">Ayuda a medir si la red llega más allá del centro de Santiago.</string>
+    <string name="admin_templo">Templo: %1$s</string>
+    <string name="admin_usuarios">Usuarios y permisos por nodo</string>
+
+    <!-- app -->
+    <string name="app_subtitulo">Arzobispado de Santiago</string>
+    <string name="app_titulo">Red Patrimonial</string>
+
+    <!-- aviso -->
+    <string name="aviso_apertura_especial">Apertura especial</string>
+    <string name="aviso_celebracion">Celebración</string>
+    <string name="aviso_cierre_temporal">Cierre temporal</string>
+    <string name="aviso_conservacion">Conservación</string>
+    <string name="aviso_horarios">Horarios</string>
+
+    <!-- avisos -->
+    <string name="avisos_en_vivo">En vivo</string>
+    <string name="avisos_enviar_reporte">Enviar reporte</string>
+    <string name="avisos_motivo_inapropiado">Contenido inapropiado</string>
+    <string name="avisos_motivo_incorrecta">Información incorrecta</string>
+    <string name="avisos_motivo_vencido">Aviso vencido</string>
+    <string name="avisos_publicar">Publicar aviso</string>
+    <string name="avisos_reportar">Reportar</string>
+    <string name="avisos_reportar_titulo">Reportar aviso</string>
+    <string name="avisos_retirar">Retirar</string>
+    <string name="avisos_titulo">Avisos de la red</string>
+    <string name="avisos_vacio">No hay avisos vigentes en esta categoría</string>
+    <string name="avisos_vigente_hasta">Vigente hasta %1$s</string>
+
+    <!-- bloque -->
+    <string name="bloque_disponible">disponible</string>
+    <string name="bloque_ocupado">ocupado (recorrido aceptado)</string>
+
+    <!-- campo -->
+    <string name="campo_clave">Contraseña</string>
+    <string name="campo_clave_minimo">Contraseña (mín. %1$d caracteres)</string>
+    <string name="campo_clave_mostrar">Mostrar u ocultar contraseña</string>
+    <string name="campo_confirmar_clave">Confirmar contraseña</string>
+    <string name="campo_correo">Correo electrónico</string>
+    <string name="campo_fecha">Fecha</string>
+    <string name="campo_fecha_no_valida">fecha no válida</string>
+    <string name="campo_formato_fecha">Formato AAAA-MM-DD</string>
+    <string name="campo_formato_fecha_ayuda">Formato AAAA-MM-DD · %1$s</string>
+    <string name="campo_formato_hora">Formato HH:MM</string>
+    <string name="campo_hora_inicio">Hora de inicio</string>
+    <string name="campo_nombre">Nombre completo</string>
+
+    <!-- comun -->
+    <string name="comun_actualizar">Actualizar</string>
+    <string name="comun_atras">Atrás</string>
+    <string name="comun_borrar">Borrar</string>
+    <string name="comun_cancelar">Cancelar</string>
+    <string name="comun_dialogo_invitado_titulo">Función para usuarios registrados</string>
+    <string name="comun_eliminar">Eliminar</string>
+    <string name="comun_enviar">Enviar</string>
+    <string name="comun_favorito">Favorito</string>
+    <string name="comun_guardar">Guardar</string>
+    <string name="comun_iniciar_sesion">Iniciar sesión</string>
+    <string name="comun_mas">Más</string>
+    <string name="comun_menos">Menos</string>
+    <string name="comun_quitar">Quitar</string>
+    <string name="comun_sin_conexion_banner">Sin conexión con el servidor. Revisa que los microservicios estén encendidos</string>
+    <string name="comun_sin_templo">No tienes un templo asignado</string>
+    <string name="comun_subir">Subir</string>
+    <string name="comun_todos">Todos</string>
+    <string name="comun_volver">Volver</string>
+
+    <!-- crear -->
+    <string name="crear_ruta_agregar">Agregar lugares</string>
+    <string name="crear_ruta_descripcion">Descripción (opcional)</string>
+    <string name="crear_ruta_guardar">Guardar ruta</string>
+    <string name="crear_ruta_invitado">Puedes armar la ruta como invitado, pero debes iniciar sesión para guardarla.</string>
+    <string name="crear_ruta_mas_tiempo">Más tiempo</string>
+    <string name="crear_ruta_menos_tiempo">Menos tiempo</string>
+    <string name="crear_ruta_nombre">Nombre de la ruta</string>
+    <string name="crear_ruta_orden">Orden del recorrido</string>
+    <string name="crear_ruta_resumen">Resumen de tu ruta</string>
+    <string name="crear_ruta_resumen_datos">📍 %1$d lugares · 📏 %2$.1f km · ⏱️ %3$s</string>
+    <string name="crear_ruta_tiempo_visita">Tiempo de visita:</string>
+    <string name="crear_ruta_titulo_profesor">Nueva ruta de aprendizaje</string>
+    <string name="crear_ruta_traslados">Traslados a pie: %1$s · Dificultad: %2$s</string>
+
+    <!-- dia -->
+    <string name="dia_domingo">Domingo</string>
+    <string name="dia_jueves">Jueves</string>
+    <string name="dia_lunes">Lunes</string>
+    <string name="dia_martes">Martes</string>
+    <string name="dia_miercoles">Miércoles</string>
+    <string name="dia_sabado">Sábado</string>
+    <string name="dia_viernes">Viernes</string>
+
+    <!-- dificultad -->
+    <string name="dificultad_alta">Alta (requiere transporte)</string>
+    <string name="dificultad_baja">Baja</string>
+    <string name="dificultad_media">Media</string>
+
+    <!-- disp -->
+    <string name="disp_agregar">Agregar bloque</string>
+    <string name="disp_desde">Desde (HH:MM)</string>
+    <string name="disp_hasta">Hasta (HH:MM)</string>
+    <string name="disp_nuevo">Nuevo bloque disponible</string>
+    <string name="disp_registrados">Bloques registrados (%1$d)</string>
+    <string name="disp_titulo">Mi disponibilidad</string>
+    <string name="disp_vacio">Aún no registras bloques disponibles</string>
+
+    <!-- duracion -->
+    <string name="duracion_h_min">%1$d h %2$d min</string>
+    <string name="duracion_min">%1$d min</string>
+
+    <!-- editar -->
+    <string name="editar_agregar_galeria">Agregar a la galería</string>
+    <string name="editar_agregar_recurso">Agregar recurso</string>
+    <string name="editar_anio">Año de construcción</string>
+    <string name="editar_datos">Datos de la ficha</string>
+    <string name="editar_direccion">Dirección</string>
+    <string name="editar_estilo">Estilo arquitectónico</string>
+    <string name="editar_galeria">Galería multimedia (%1$d)</string>
+    <string name="editar_guardar">Guardar cambios</string>
+    <string name="editar_nombre">Nombre oficial</string>
+    <string name="editar_principal">principal</string>
+    <string name="editar_resena">Reseña histórica</string>
+    <string name="editar_titulo">Editar ficha</string>
+    <string name="editar_titulo_recurso">Título (ej: Altar mayor)</string>
+    <string name="editar_url">URL del recurso (opcional)</string>
+    <string name="editar_url_ayuda">Dirección https:// de la imagen, audioguía o video</string>
+
+    <!-- encargado -->
+    <string name="encargado_aviso_det">Se ve de inmediato en el mapa y en Avisos</string>
+    <string name="encargado_cambiar_estado">Cambiar estado en tiempo real</string>
+    <string name="encargado_cargando">Cargando información del templo…</string>
+    <string name="encargado_editar_ficha">Editar ficha y galería</string>
+    <string name="encargado_editar_ficha_det">Reseña, datos y recursos multimedia</string>
+    <string name="encargado_estado_ahora">Estado ahora: </string>
+    <string name="encargado_gestion">Gestión del nodo</string>
+    <string name="encargado_horarios_det">Aperturas especiales, cierres o celebraciones</string>
+    <string name="encargado_horarios_especiales">Horarios especiales</string>
+    <string name="encargado_mis_avisos">Mis avisos activos</string>
+    <string name="encargado_publicar_evento">Publicar evento cultural o litúrgico</string>
+    <string name="encargado_publicar_evento_det">Conciertos, misas, exposiciones, talleres</string>
+    <string name="encargado_sin_templo">No tienes un templo asignado. Pide al administrador de la red que te asigne uno.</string>
+    <string name="encargado_solicitudes">Solicitudes de visitas guiadas</string>
+    <string name="encargado_solicitudes_pendientes">Solicitudes pendientes</string>
+    <string name="encargado_subtitulo">Encargado: %1$s</string>
+    <string name="encargado_titulo">Mi templo</string>
+    <string name="encargado_ver_ficha">Ver ficha pública</string>
+    <string name="encargado_ver_ficha_det">Así ven tu templo los visitantes</string>
+
+    <!-- enfoque -->
+    <string name="enfoque_aprendizaje">Ruta de aprendizaje</string>
+    <string name="enfoque_comunitario">Comunitario</string>
+    <string name="enfoque_historico">Histórico</string>
+    <string name="enfoque_pedagogico">Pedagógico / Escolar</string>
+    <string name="enfoque_personalizada">Personalizada</string>
+
+    <!-- error -->
+    <string name="error_inesperado">Ocurrió un error inesperado</string>
+    <string name="error_sesion_vencida">Tu sesión venció. Inicia sesión nuevamente</string>
+    <string name="error_sin_conexion">No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo</string>
+
+    <!-- escanear -->
+    <string name="escanear_abrir_camara">Abrir cámara</string>
+    <string name="escanear_codigo_manual">O escribe el código del ticket (PAS-…)</string>
+    <string name="escanear_detalle">Al leerlo, la entrada queda registrada como asistencia.</string>
+    <string name="escanear_instruccion">Escanea el código QR del visitante</string>
+    <string name="escanear_prompt">Apunta la cámara al código QR</string>
+    <string name="escanear_sin_permiso">Necesitas aceptar el permiso de cámara para escanear.</string>
+    <string name="escanear_titulo">Control de entrada</string>
+    <string name="escanear_ultimo">Último código leído: %1$s</string>
+    <string name="escanear_validar">Validar código</string>
+
+    <!-- estado -->
+    <string name="estado_abierto">Abierto</string>
+    <string name="estado_cerrado">Cerrado</string>
+    <string name="estado_en_celebracion">En celebración</string>
+
+    <!-- evento -->
+    <string name="evento_concierto">Concierto</string>
+    <string name="evento_exposicion">Exposición</string>
+    <string name="evento_misa">Misa</string>
+    <string name="evento_taller">Taller</string>
+    <string name="evento_visita_guiada">Visita guiada</string>
+
+    <!-- eventos -->
+    <string name="eventos_cancelado">Cancelado</string>
+    <string name="eventos_confirmar_reserva">Confirmar reserva</string>
+    <string name="eventos_cuantas_personas">¿Cuántas personas asistirán?</string>
+    <string name="eventos_cupos">%1$d de %2$d cupos disponibles</string>
+    <string name="eventos_entrada_libre">Entrada libre, sin reserva</string>
+    <string name="eventos_horario">%1$s - %2$s hrs</string>
+    <string name="eventos_login">Debes iniciar sesión para reservar cupos o inscribirte en eventos patrimoniales.</string>
+    <string name="eventos_requiere_inscripcion">Requiere inscripción</string>
+    <string name="eventos_reservar">Reservar cupo</string>
+    <string name="eventos_titulo">Oferta cultural y litúrgica</string>
+    <string name="eventos_vacio">No hay eventos programados</string>
+
+    <!-- explorar -->
+    <string name="explorar_abiertos">Abiertos ahora</string>
+    <string name="explorar_placeholder">Nombre, comuna o estilo…</string>
+    <string name="explorar_titulo">Explorar patrimonio</string>
+    <string name="explorar_todas_comunas">Todas las comunas</string>
+    <string name="explorar_vacio">No hay lugares que coincidan con los filtros</string>
+
+    <!-- ficha -->
+    <string name="ficha_agendar_visita">Agendar visita con mi curso</string>
+    <string name="ficha_agregar_ruta">Agregar a mi ruta</string>
+    <string name="ficha_cargando">Cargando ficha…</string>
+    <string name="ficha_construccion">Construcción: %1$d</string>
+    <string name="ficha_galeria_fotos">Galería de fotos</string>
+    <string name="ficha_horario_especial">Horario especial %1$s %2$s-%3$s: %4$s. %5$s</string>
+    <string name="ficha_horario_item">• %1$s, %2$s-%3$s: %4$s (%5$s)</string>
+    <string name="ficha_horarios_excepcionales">Horarios excepcionales</string>
+    <string name="ficha_ir_agenda">Ir a la agenda para inscribirme</string>
+    <string name="ficha_login_favoritos">Debes iniciar sesión para guardar favoritos.</string>
+    <string name="ficha_quitar_ruta">Quitar de mi ruta</string>
+    <string name="ficha_sin_eventos">No hay eventos próximos en este lugar</string>
+    <string name="ficha_sin_horario">Sin horario registrado</string>
+    <string name="ficha_sin_recursos">Sin recursos multimedia</string>
+    <string name="ficha_sin_resena">Sin reseña registrada.</string>
+    <string name="ficha_tab_eventos">Eventos (%1$d)</string>
+    <string name="ficha_tab_galeria">Galería</string>
+    <string name="ficha_tab_historia">Historia</string>
+    <string name="ficha_tab_horarios">Horarios</string>
+    <string name="ficha_titulo">Ficha patrimonial</string>
+    <string name="ficha_ver_mi_ruta">Ver mi ruta (%1$d lugares)</string>
+
+    <!-- guia -->
+    <string name="guia_aceptar">Aceptar</string>
+    <string name="guia_bloques">Bloques disponibles</string>
+    <string name="guia_calificacion">Calificación promedio</string>
+    <string name="guia_como_resulto">¿Cómo resultó el recorrido?</string>
+    <string name="guia_estado_disponible">Estado: disponible para guiados</string>
+    <string name="guia_estado_pausa">Estado: en pausa</string>
+    <string name="guia_generico">guía</string>
+    <string name="guia_motivo">Motivo / fecha alternativa</string>
+    <string name="guia_proximos">Próximos recorridos asignados (%1$d)</string>
+    <string name="guia_reagendar">Reagendar</string>
+    <string name="guia_realizados">Guiados realizados</string>
+    <string name="guia_realizados_titulo">Recorridos realizados (%1$d)</string>
+    <string name="guia_registrar_disponibilidad">Registrar mi disponibilidad horaria</string>
+    <string name="guia_registrar_finalizacion">Registrar finalización</string>
+    <string name="guia_sin_pendientes">No tienes recorridos pendientes</string>
+    <string name="guia_solicitar_reagendar">Solicitar reagendar</string>
+    <string name="guia_subtitulo">Panel de guía voluntario acreditado</string>
+
+    <!-- hace -->
+    <string name="hace_dias">Hace %1$d d</string>
+    <string name="hace_horas">Hace %1$d h</string>
+    <string name="hace_min">Hace %1$d min</string>
+    <string name="hace_recien">Recién</string>
+
+    <!-- horario -->
+    <string name="horario_estado">Estado durante el bloque</string>
+    <string name="horario_motivo">Motivo (ej: jornada patrimonial)</string>
+    <string name="horario_nuevo">Nuevo bloque especial</string>
+    <string name="horario_proximos">Próximos horarios especiales</string>
+    <string name="horario_publicar">Publicar horario</string>
+    <string name="horario_vacio">No hay horarios especiales programados</string>
+
+    <!-- idioma -->
+    <string name="idioma_cambiar">Cambiar idioma</string>
+    <string name="idioma_espanol">Español</string>
+    <string name="idioma_ingles">English (inglés)</string>
+
+    <!-- inscripcion -->
+    <string name="inscripcion_asistio">Asistió</string>
+    <string name="inscripcion_cancelada">Cancelada</string>
+    <string name="inscripcion_confirmada">Confirmada</string>
+
+    <!-- login -->
+    <string name="login_bienvenido">¡Bienvenido!</string>
+    <string name="login_invitado">Explorar como invitado</string>
+    <string name="login_logo">Logo Red Patrimonial</string>
+    <string name="login_o_continua">o continúa como</string>
+    <string name="login_olvido">¿Olvidaste tu contraseña?</string>
+    <string name="login_registrate">¿No tienes cuenta? Regístrate aquí</string>
+    <string name="login_subtitulo">Inicia sesión para gestionar tus rutas y pases</string>
+
+    <!-- mapa -->
+    <string name="mapa_agenda">Agenda cultural (%1$d)</string>
+    <string name="mapa_avisos">Avisos en vivo (%1$d)</string>
+    <string name="mapa_buscar">Buscar templo, museo o comuna…</string>
+    <string name="mapa_cargando">Cargando la red patrimonial…</string>
+    <string name="mapa_esquematico_pie">Mapa esquemático de la red</string>
+    <string name="mapa_hola">Hola, %1$s</string>
+    <string name="mapa_ingresar">Ingresar</string>
+    <string name="mapa_lugares">Lugares de la red (%1$d)</string>
+    <string name="mapa_modo_invitado">Modo invitado</string>
+    <string name="mapa_rutas">Rutas patrimoniales</string>
+    <string name="mapa_sin_lugares">No se encontraron lugares. Toca Actualizar para intentarlo de nuevo</string>
+    <string name="mapa_ver_agenda">Ver agenda</string>
+    <string name="mapa_ver_ficha">Ver ficha</string>
+
+    <!-- menu -->
+    <string name="menu_avisos">Avisos</string>
+    <string name="menu_buscar">Buscar</string>
+    <string name="menu_entrada">Entrada</string>
+    <string name="menu_mapa">Mapa</string>
+    <string name="menu_mi_panel">Mi panel</string>
+    <string name="menu_panel">Panel</string>
+    <string name="menu_perfil">Perfil</string>
+    <string name="menu_rutas">Rutas</string>
+    <string name="menu_salidas">Salidas</string>
+
+    <!-- msg -->
+    <string name="msg_asistencia_registrada">Asistencia registrada</string>
+    <string name="msg_aviso_publicado">Aviso publicado: ya es visible en toda la red</string>
+    <string name="msg_aviso_reportado">Gracias, revisaremos el aviso</string>
+    <string name="msg_aviso_retirado">Aviso retirado</string>
+    <string name="msg_bloque_eliminado">Bloque eliminado</string>
+    <string name="msg_cuenta_creada">¡Cuenta creada! Bienvenido/a a la Red Patrimonial</string>
+    <string name="msg_disponibilidad_registrada">Disponibilidad registrada</string>
+    <string name="msg_estado_actualizado">Estado actualizado</string>
+    <string name="msg_evento_cancelado">Evento cancelado</string>
+    <string name="msg_evento_publicado">Evento publicado en la red</string>
+    <string name="msg_ficha_actualizada">Ficha actualizada</string>
+    <string name="msg_gracias_evaluar">¡Gracias por evaluar la salida!</string>
+    <string name="msg_guia_disponible">Ahora apareces disponible para guiados</string>
+    <string name="msg_guia_pausa">Quedaste en pausa</string>
+    <string name="msg_horario_eliminado">Horario eliminado</string>
+    <string name="msg_horario_publicado">Horario excepcional publicado</string>
+    <string name="msg_inscripcion_cancelada">Inscripción cancelada</string>
+    <string name="msg_reagendar_informado">Se informó que necesitas reagendar</string>
+    <string name="msg_recorrido_aceptado">Recorrido aceptado</string>
+    <string name="msg_recorrido_completado">¡Recorrido completado! Gracias por visitar la red</string>
+    <string name="msg_recorrido_finalizado">Recorrido registrado como finalizado</string>
+    <string name="msg_recuperar_simulado">Si el correo existe, recibirás instrucciones (envío de correos aún no habilitado en el servidor)</string>
+    <string name="msg_recurso_agregado">Recurso agregado a la galería</string>
+    <string name="msg_recurso_eliminado">Recurso eliminado</string>
+    <string name="msg_ruta_eliminada">Ruta eliminada</string>
+    <string name="msg_ruta_guardada">Ruta guardada</string>
+    <string name="msg_solicitud_enviada">Solicitud enviada. El templo y el guía deben confirmarla</string>
+    <string name="msg_templo_asignado">Templo asignado. El encargado debe volver a iniciar sesión</string>
+    <string name="msg_visita_confirmada">Visita confirmada</string>
+    <string name="msg_visita_rechazada">Visita rechazada</string>
+
+    <!-- nueva -->
+    <string name="nueva_salida_cantidad">Cantidad de estudiantes</string>
+    <string name="nueva_salida_codigos">Códigos curriculares de ejemplo para la simulación.</string>
+    <string name="nueva_salida_colegio">Colegio o institución</string>
+    <string name="nueva_salida_crear_ruta">Crear una ruta de aprendizaje propia</string>
+    <string name="nueva_salida_curso">Curso (ej: 8° Básico A)</string>
+    <string name="nueva_salida_disponible">Disponible</string>
+    <string name="nueva_salida_enviar">Enviar solicitud</string>
+    <string name="nueva_salida_fecha_hora">Fecha y hora de la visita</string>
+    <string name="nueva_salida_grupo">%1$s · %2$s (%3$d estudiantes)</string>
+    <string name="nueva_salida_guia">Guía sugerido por la red</string>
+    <string name="nueva_salida_institucion">Institución y curso</string>
+    <string name="nueva_salida_notas">Notas especiales para el guía</string>
+    <string name="nueva_salida_notas_ayuda">Ej: requerimientos de accesibilidad</string>
+    <string name="nueva_salida_objetivos">Objetivos pedagógicos</string>
+    <string name="nueva_salida_paso1">Curso y fecha</string>
+    <string name="nueva_salida_paso2">Ruta y objetivos</string>
+    <string name="nueva_salida_paso3">Guía y confirmación</string>
+    <string name="nueva_salida_paso_de">Paso %1$d de %2$d: %3$s</string>
+    <string name="nueva_salida_resumen">Resumen de la visita</string>
+    <string name="nueva_salida_ruta">Ruta seleccionada</string>
+    <string name="nueva_salida_ruta_info">%1$d templos · %2$s · %3$s</string>
+    <string name="nueva_salida_sig_guia">Siguiente: asignar guía</string>
+    <string name="nueva_salida_sig_ruta">Siguiente: ruta</string>
+    <string name="nueva_salida_sin_guia">Sin guía (visita autónoma)</string>
+    <string name="nueva_salida_titulo">Nueva salida pedagógica</string>
+
+    <!-- perfil -->
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_conectado">Conectado a los microservicios</string>
+    <string name="perfil_configuracion">Configuración</string>
+    <string name="perfil_crear_cuenta">Crear una cuenta nueva</string>
+    <string name="perfil_gestionar_templo">Gestionar mi templo</string>
+    <string name="perfil_idioma">Idioma de la app</string>
+    <string name="perfil_invitado">Estás navegando como invitado</string>
+    <string name="perfil_invitado_detalle">Crea una cuenta para reservar cupos, guardar rutas y favoritos.</string>
+    <string name="perfil_mis_entradas">Mis entradas y códigos QR (%1$d)</string>
+    <string name="perfil_mis_favoritos">Mis favoritos (%1$d)</string>
+    <string name="perfil_mis_rutas">Mis rutas guardadas (%1$d)</string>
+    <string name="perfil_mis_salidas">Mis salidas pedagógicas</string>
+    <string name="perfil_panel_admin">Panel de administración</string>
+    <string name="perfil_panel_guia">Panel de guía y disponibilidad</string>
+    <string name="perfil_servidor">Servidor: %1$s (puertos 8081-8085)</string>
+    <string name="perfil_sin_conexion">Sin conexión con el servidor</string>
+    <string name="perfil_sin_entradas">Aún no reservas cupos en eventos.</string>
+    <string name="perfil_sin_favoritos">Toca el corazón en una ficha para guardarla aquí.</string>
+    <string name="perfil_titulo">Mi perfil</string>
+
+    <!-- publicar -->
+    <string name="publicar_aviso_campo_titulo">Título del aviso</string>
+    <string name="publicar_aviso_categoria">Categoría del aviso</string>
+    <string name="publicar_aviso_detalle">Detalle del evento o aviso público</string>
+    <string name="publicar_aviso_detalle_ejemplo">Detalle del aviso</string>
+    <string name="publicar_aviso_expiracion">Expiración del aviso</string>
+    <string name="publicar_aviso_horas">%1$d horas</string>
+    <string name="publicar_aviso_publicar">Publicar inmediatamente</string>
+    <string name="publicar_aviso_semana">1 semana</string>
+    <string name="publicar_aviso_titulo">Publicar aviso en la red</string>
+    <string name="publicar_aviso_vista_previa">Vista previa</string>
+    <string name="publicar_evento_campo_titulo">Título del evento</string>
+    <string name="publicar_evento_categoria">Categoría</string>
+    <string name="publicar_evento_cupo">Cupo máximo (0 = sin límite)</string>
+    <string name="publicar_evento_descripcion">Descripción</string>
+    <string name="publicar_evento_fin">Término (HH:MM)</string>
+    <string name="publicar_evento_inicio">Inicio (HH:MM)</string>
+    <string name="publicar_evento_proximos">Próximos eventos de tu templo (%1$d)</string>
+    <string name="publicar_evento_requiere">Requiere reserva de cupo (QR)</string>
+    <string name="publicar_evento_titulo">Publicar evento</string>
+
+    <!-- qr -->
+    <string name="qr_descripcion">Código QR %1$s</string>
+
+    <!-- recuperar -->
+    <string name="recuperar_enviado">Revisa tu bandeja de entrada. Si el correo está registrado, te llegarán las instrucciones.</string>
+    <string name="recuperar_enviar">Enviar enlace</string>
+    <string name="recuperar_instrucciones">Ingresa el correo con el que te registraste y te enviaremos un enlace para crear una nueva contraseña.</string>
+    <string name="recuperar_titulo">Recuperar contraseña</string>
+    <string name="recuperar_volver">Volver al inicio de sesión</string>
+
+    <!-- recurso -->
+    <string name="recurso_audio">Audioguía</string>
+    <string name="recurso_imagen">Imagen</string>
+    <string name="recurso_video">Video</string>
+
+    <!-- registro -->
+    <string name="registro_completar">Completar registro</string>
+    <string name="registro_datos">DATOS PERSONALES</string>
+    <string name="registro_nota_encargados">Los encargados de templo son habilitados por el administrador de la red.</string>
+    <string name="registro_perfil">SELECCIONA TU PERFIL</string>
+    <string name="registro_perfil_guia_det">Acompaña grupos y realiza recorridos</string>
+    <string name="registro_perfil_profesor_det">Organiza salidas pedagógicas con cursos</string>
+    <string name="registro_perfil_turista">Visitante / Turista</string>
+    <string name="registro_perfil_turista_det">Explora templos, audioguías y rutas</string>
+    <string name="registro_subtitulo">Únete a la Red Patrimonial</string>
+    <string name="registro_terminos">Acepto los Términos y Políticas de Privacidad</string>
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_ya_tienes">¿Ya tienes cuenta? Inicia sesión</string>
+
+    <!-- rol -->
+    <string name="rol_admin">Administrador</string>
+    <string name="rol_encargado">Encargado de templo</string>
+    <string name="rol_guia">Guía voluntario</string>
+    <string name="rol_profesor">Profesor / Encargado escolar</string>
+    <string name="rol_turista">Turista / Visitante</string>
+
+    <!-- ruta -->
+    <string name="ruta_cargando">Cargando ruta…</string>
+    <string name="ruta_dificultad">Dificultad</string>
+    <string name="ruta_distancia">Distancia</string>
+    <string name="ruta_en_curso">Recorrido en curso · parada %1$d de %2$d</string>
+    <string name="ruta_ficha">Ficha</string>
+    <string name="ruta_finalizar">Finalizar recorrido</string>
+    <string name="ruta_iniciar">Iniciar recorrido</string>
+    <string name="ruta_km">%1$.1f km</string>
+    <string name="ruta_min_visita">%1$d min de visita</string>
+    <string name="ruta_nota_gps">El recorrido avanza parada por parada. La navegación con GPS se agregará cuando se implementen los recursos del teléfono.</string>
+    <string name="ruta_paradas">Paradas</string>
+    <string name="ruta_planificar_salida">Planificar salida pedagógica con esta ruta</string>
+    <string name="ruta_salir">Salir</string>
+    <string name="ruta_siguiente">Siguiente parada</string>
+    <string name="ruta_tiempo_sugerido">Tiempo sugerido: %1$d min. %2$s</string>
+    <string name="ruta_tiempo_total">Tiempo total</string>
+    <string name="ruta_titulo">Ruta</string>
+    <string name="ruta_visitada">Visitada</string>
+
+    <!-- rutas -->
+    <string name="rutas_crear_mi_ruta">Crear mi ruta</string>
+    <string name="rutas_login">Inicia sesión para guardar tus propias rutas</string>
+    <string name="rutas_mias">Mis rutas personalizadas</string>
+    <string name="rutas_recomendadas">Rutas recomendadas</string>
+    <string name="rutas_resumen">📏 %1$.1f km · %2$d paradas · %3$s</string>
+    <string name="rutas_vacio">Aún no creas rutas. Toca \"Crear mi ruta\" y elige los templos que quieres visitar.</string>
+    <string name="rutas_ver_recorrido">Ver recorrido</string>
+
+    <!-- salida -->
+    <string name="salida_aceptada">Aceptada</string>
+    <string name="salida_confirmada">Confirmada</string>
+    <string name="salida_finalizada">Finalizada</string>
+    <string name="salida_pendiente">Pendiente</string>
+    <string name="salida_reagendar">Pide reagendar</string>
+    <string name="salida_rechazada">Rechazada</string>
+    <string name="salida_sin_guia">Sin guía</string>
+
+    <!-- salidas -->
+    <string name="salidas_cierre">Cierre del recorrido: %1$s</string>
+    <string name="salidas_comentario">Comentario pedagógico</string>
+    <string name="salidas_comentario_guia">Comentario del guía: %1$s</string>
+    <string name="salidas_curso_estudiantes">%1$s · %2$d estudiantes</string>
+    <string name="salidas_evaluar">Evaluar salida</string>
+    <string name="salidas_fecha_hora">%1$s · %2$s hrs</string>
+    <string name="salidas_guia">Guía: %1$s</string>
+    <string name="salidas_notas">Notas: %1$s</string>
+    <string name="salidas_nueva">Nueva salida</string>
+    <string name="salidas_sin_asignar">sin asignar</string>
+    <string name="salidas_titulo">Salidas pedagógicas</string>
+    <string name="salidas_tu_evaluacion">Tu evaluación: %1$s</string>
+    <string name="salidas_vacio">Aún no planificas salidas. Toca \"Nueva salida\" para organizar una visita con tu curso.</string>
+
+    <!-- solicitudes -->
+    <string name="solicitudes_confirmar">Confirmar visita</string>
+    <string name="solicitudes_rechazar">Rechazar</string>
+    <string name="solicitudes_titulo">Solicitudes de visita</string>
+    <string name="solicitudes_vacio">No hay solicitudes de visitas grupales para tu templo</string>
+
+    <!-- ticket -->
+    <string name="ticket_cancelada">Reserva cancelada</string>
+    <string name="ticket_cancelar">Cancelar reserva</string>
+    <string name="ticket_confirmada">¡Reserva confirmada!</string>
+    <string name="ticket_hora">%1$s hrs</string>
+    <string name="ticket_id">ID: %1$s</string>
+    <string name="ticket_mis_entradas">Ver mis entradas</string>
+    <string name="ticket_mostrar">Muestra este código al ingreso del recinto</string>
+    <string name="ticket_titulo">Confirmación de ticket</string>
+    <string name="ticket_vacio">No hay ticket para mostrar</string>
+
+    <!-- tipo -->
+    <string name="tipo_archivo">Archivo</string>
+    <string name="tipo_colegio">Colegio</string>
+    <string name="tipo_museo">Museo</string>
+    <string name="tipo_templo">Templo</string>
+
+    <!-- val -->
+    <string name="val_cantidad_estudiantes">La cantidad de estudiantes debe estar entre 1 y 200</string>
+    <string name="val_cantidad_personas">Indica cuántas personas asistirán</string>
+    <string name="val_categoria_evento">Selecciona una categoría</string>
+    <string name="val_clave_largo">La contraseña debe tener al menos 8 caracteres</string>
+    <string name="val_claves_distintas">Las contraseñas no coinciden</string>
+    <string name="val_colegio">Ingresa el nombre del colegio</string>
+    <string name="val_completa_correo_clave">Completa el correo y la contraseña</string>
+    <string name="val_correo_invalido">El correo no tiene un formato válido</string>
+    <string name="val_correo_valido">Ingresa un correo válido</string>
+    <string name="val_cupo_numero">El cupo debe ser un número</string>
+    <string name="val_curso">Ingresa el curso</string>
+    <string name="val_describe_aviso">Describe el aviso</string>
+    <string name="val_dos_lugares">Elige al menos 2 lugares para la ruta</string>
+    <string name="val_fecha_formato">La fecha debe tener formato AAAA-MM-DD</string>
+    <string name="val_fecha_no_pasada">La fecha no puede ser pasada</string>
+    <string name="val_fecha_pasada_horario">No se pueden registrar horarios en fechas pasadas</string>
+    <string name="val_fin_antes_inicio">La hora de término debe ser posterior a la de inicio</string>
+    <string name="val_hora_formato">La hora debe tener formato HH:MM</string>
+    <string name="val_horas_formato">Las horas deben tener formato HH:MM</string>
+    <string name="val_inicia_sesion_rutas">Inicia sesión para guardar tus rutas</string>
+    <string name="val_nombre_completo">Ingresa tu nombre completo</string>
+    <string name="val_nombre_ruta">Ponle un nombre a tu ruta</string>
+    <string name="val_selecciona_objetivo">Selecciona al menos un objetivo pedagógico</string>
+    <string name="val_selecciona_ruta">Selecciona una ruta</string>
+    <string name="val_titulo_aviso">Ingresa el título del aviso</string>
+    <string name="val_titulo_aviso_largo">El título no puede superar 100 caracteres</string>
+    <string name="val_titulo_evento">Ingresa el título del evento</string>
+
+    <!-- plurales -->
+    <plurals name="personas">
+        <item quantity="one">%1$d persona</item>
+        <item quantity="other">%1$d personas</item>
+    </plurals>
+    <plurals name="resultados">
+        <item quantity="one">%1$d resultado</item>
+        <item quantity="other">%1$d resultados</item>
+    </plurals>
+    <plurals name="pendientes_confirmar">
+        <item quantity="one">%1$d pendiente de confirmar</item>
+        <item quantity="other">%1$d pendientes de confirmar</item>
+    </plurals>
 </resources>

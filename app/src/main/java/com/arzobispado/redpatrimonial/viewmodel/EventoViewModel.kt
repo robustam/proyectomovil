@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.viewmodel
 
+import com.arzobispado.redpatrimonial.R
+import com.arzobispado.redpatrimonial.util.texto
 import com.arzobispado.redpatrimonial.data.model.*
 import com.arzobispado.redpatrimonial.data.repository.AppContainer
 import com.arzobispado.redpatrimonial.data.repository.EventoRepository
@@ -27,9 +29,15 @@ class EventoViewModel(
     private val _ticket = MutableStateFlow<Inscripcion?>(null)
     val ticket: StateFlow<Inscripcion?> = _ticket.asStateFlow()
 
+    /** Categorías de evento que ofrece ms-eventos (antes venían de los datos de prueba). */
+    private val _categorias = MutableStateFlow<List<String>>(emptyList())
+    val categorias: StateFlow<List<String>> = _categorias.asStateFlow()
+
     init {
         cargar()
     }
+
+    fun cargarCategorias() = ejecutar { _categorias.value = repo.categorias().map { it.nombre } }
 
     fun cargar() = ejecutar { _eventos.value = repo.listar() }
 
@@ -37,7 +45,7 @@ class EventoViewModel(
 
     fun inscribir(evento: Evento, usuario: Usuario, cantidad: Int, alConfirmar: () -> Unit) {
         if (cantidad < 1) {
-            _mensaje.value = "Indica cuántas personas asistirán"
+            avisar(R.string.val_cantidad_personas)
             return
         }
         ejecutar(alTerminar = alConfirmar) {
@@ -51,7 +59,7 @@ class EventoViewModel(
      * Control de entrada: envía el código leído con la cámara al backend (PUT .../validar).
      * Si el backend lo acepta, la inscripción pasa a ASISTIO. Mensaje de éxito en pantalla.
      */
-    fun validarEntrada(codigo: String) = ejecutar(mensajeExito = "Asistencia registrada") {
+    fun validarEntrada(codigo: String) = ejecutar(exito = texto(R.string.msg_asistencia_registrada)) {
         repo.validarEntrada(codigo)
     }
 
@@ -61,7 +69,7 @@ class EventoViewModel(
 
     fun cargarInscripciones(idUsuario: Long) = ejecutar { _misInscripciones.value = repo.inscripciones(idUsuario) }
 
-    fun cancelarInscripcion(inscripcion: Inscripcion) = ejecutar(mensajeExito = "Inscripción cancelada") {
+    fun cancelarInscripcion(inscripcion: Inscripcion) = ejecutar(exito = texto(R.string.msg_inscripcion_cancelada)) {
         repo.cancelarInscripcion(inscripcion.idInscripcion)
         _misInscripciones.value = repo.inscripciones(inscripcion.idUsuario)
         _eventos.value = repo.listar()
@@ -72,12 +80,12 @@ class EventoViewModel(
         nodo: NodoPatrimonial, usuario: Usuario, categoria: String, titulo: String, descripcion: String,
         fecha: String, horaInicio: String, horaFin: String, cupo: String, requiereInscripcion: Boolean, alPublicar: () -> Unit
     ) {
-        val error = validarEvento(titulo, fecha, horaInicio, horaFin, cupo)
+        val error = if (categoria.isBlank()) R.string.val_categoria_evento else validarEvento(titulo, fecha, horaInicio, horaFin, cupo)
         if (error != null) {
-            _mensaje.value = error
+            avisar(error)
             return
         }
-        ejecutar(mensajeExito = "Evento publicado en la red", alTerminar = alPublicar) {
+        ejecutar(exito = texto(R.string.msg_evento_publicado), alTerminar = alPublicar) {
             repo.crear(
                 EventoRequest(
                     idNodo = nodo.idNodo, nombreNodo = nodo.nombreOficial, latitud = nodo.latitud, longitud = nodo.longitud,
@@ -91,19 +99,19 @@ class EventoViewModel(
         }
     }
 
-    fun cancelarEvento(evento: Evento) = ejecutar(mensajeExito = "Evento cancelado") {
+    fun cancelarEvento(evento: Evento) = ejecutar(exito = texto(R.string.msg_evento_cancelado)) {
         repo.cancelar(evento.idEvento)
         _eventos.value = repo.listar()
         _eventosNodo.value = repo.listar(evento.idNodo)
     }
 
     companion object {
-        fun validarEvento(titulo: String, fecha: String, inicio: String, fin: String, cupo: String): String? = when {
-            titulo.isBlank() -> "Ingresa el título del evento"
-            !Formatos.esFechaValida(fecha) -> "La fecha debe tener formato AAAA-MM-DD"
-            !Formatos.esHoraValida(inicio) || !Formatos.esHoraValida(fin) -> "Las horas deben tener formato HH:MM"
-            fin <= inicio -> "La hora de término debe ser posterior al inicio"
-            cupo.isNotBlank() && (cupo.toIntOrNull() ?: -1) < 0 -> "El cupo debe ser un número"
+        fun validarEvento(titulo: String, fecha: String, inicio: String, fin: String, cupo: String): Int? = when {
+            titulo.isBlank() -> R.string.val_titulo_evento
+            !Formatos.esFechaValida(fecha) -> R.string.val_fecha_formato
+            !Formatos.esHoraValida(inicio) || !Formatos.esHoraValida(fin) -> R.string.val_horas_formato
+            fin <= inicio -> R.string.val_fin_antes_inicio
+            cupo.isNotBlank() && (cupo.toIntOrNull() ?: -1) < 0 -> R.string.val_cupo_numero
             else -> null
         }
     }

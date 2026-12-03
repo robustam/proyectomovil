@@ -1,5 +1,12 @@
 package com.arzobispado.redpatrimonial.navigation
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.annotation.StringRes
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -28,25 +35,25 @@ import com.arzobispado.redpatrimonial.ui.screens.*
 import com.arzobispado.redpatrimonial.viewmodel.*
 
 /** Ítem de la barra de navegación inferior. */
-data class ItemMenu(val ruta: String, val etiqueta: String, val icono: ImageVector)
+data class ItemMenu(val ruta: String, @StringRes val etiqueta: Int, val icono: ImageVector)
 
 /**
  * Menú inferior según el rol. Así cada actor del anexo (turista, colegio,
  * encargado de templo) y el guía ven primero lo que necesitan.
  */
 fun menuPara(rol: String): List<ItemMenu> {
-    val mapa = ItemMenu(AppScreens.Map.route, "Mapa", Icons.Default.Map)
-    val avisos = ItemMenu(AppScreens.CommunityAlerts.route, "Avisos", Icons.Default.Notifications)
-    val perfil = ItemMenu(AppScreens.Perfil.route, "Perfil", Icons.Default.Person)
-    val rutas = ItemMenu(AppScreens.RoutePlanner.route, "Rutas", Icons.Default.Explore)
+    val mapa = ItemMenu(AppScreens.Map.route, R.string.menu_mapa, Icons.Default.Map)
+    val avisos = ItemMenu(AppScreens.CommunityAlerts.route, R.string.menu_avisos, Icons.Default.Notifications)
+    val perfil = ItemMenu(AppScreens.Perfil.route, R.string.menu_perfil, Icons.Default.Person)
+    val rutas = ItemMenu(AppScreens.RoutePlanner.route, R.string.menu_rutas, Icons.Default.Explore)
     // Acceso a la pantalla de control de entrada con la cámara (solo guía y encargado)
-    val entrada = ItemMenu(AppScreens.EscanearEntrada.route, "Entrada", Icons.Default.QrCodeScanner)
+    val entrada = ItemMenu(AppScreens.EscanearEntrada.route, R.string.menu_entrada, Icons.Default.QrCodeScanner)
     return when (rol) {
-        Roles.PROFESOR -> listOf(mapa, ItemMenu(AppScreens.Salidas.route, "Salidas", Icons.Default.School), rutas, avisos, perfil)
-        Roles.GUIA -> listOf(ItemMenu(AppScreens.PanelGuia.route, "Mi panel", Icons.Default.Badge), mapa, entrada, avisos, perfil)
-        Roles.ENCARGADO -> listOf(ItemMenu(AppScreens.PanelEncargado.route, "Mi templo", Icons.Default.Church), mapa, entrada, avisos, perfil)
-        Roles.ADMIN -> listOf(ItemMenu(AppScreens.PanelAdmin.route, "Panel", Icons.Default.Dashboard), mapa, avisos, perfil)
-        else -> listOf(mapa, ItemMenu(AppScreens.Explorar.route, "Buscar", Icons.Default.Search), rutas, avisos, perfil)
+        Roles.PROFESOR -> listOf(mapa, ItemMenu(AppScreens.Salidas.route, R.string.menu_salidas, Icons.Default.School), rutas, avisos, perfil)
+        Roles.GUIA -> listOf(ItemMenu(AppScreens.PanelGuia.route, R.string.menu_mi_panel, Icons.Default.Badge), mapa, entrada, avisos, perfil)
+        Roles.ENCARGADO -> listOf(ItemMenu(AppScreens.PanelEncargado.route, R.string.encargado_titulo, Icons.Default.Church), mapa, entrada, avisos, perfil)
+        Roles.ADMIN -> listOf(ItemMenu(AppScreens.PanelAdmin.route, R.string.menu_panel, Icons.Default.Dashboard), mapa, avisos, perfil)
+        else -> listOf(mapa, ItemMenu(AppScreens.Explorar.route, R.string.menu_buscar, Icons.Default.Search), rutas, avisos, perfil)
     }
 }
 
@@ -63,8 +70,7 @@ fun NavHostController.irAlInicio(rol: String) {
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
-    // Crea la base Room antes de crear los ViewModels (necesitan los favoritos guardados).
-    AppContainer.iniciar(LocalContext.current.applicationContext)
+    // La base Room y la sesión guardada se preparan en RedPatrimonialApp.onCreate()
 
     // ViewModels compartidos por todas las pantallas (viven mientras la app está abierta)
     val authVM: AuthViewModel = viewModel()
@@ -76,10 +82,23 @@ fun AppNavigation() {
     val avisoVM: AvisoViewModel = viewModel()
 
     val usuario by authVM.usuario.collectAsState()
+
+    // Si hay una sesión guardada (token vigente) se entra directo al inicio del rol, sin pedir login
+    val inicio = remember { authVM.usuario.value?.let { inicioPara(it.rol) } ?: AppScreens.Login.route }
+
     val menu = menuPara(usuario?.rol ?: Roles.TURISTA)
     val entradaActual by navController.currentBackStackEntryAsState()
     val rutaActual = entradaActual?.destination?.route
     val mostrarMenu = menu.any { it.ruta == rutaActual }
+
+    // Si la sesión se pierde (token vencido o cuenta desactivada) se vuelve al login
+    var habiaSesion by remember { mutableStateOf(usuario != null) }
+    LaunchedEffect(usuario) {
+        if (habiaSesion && usuario == null && rutaActual != null && rutaActual != AppScreens.Login.route) {
+            navController.navigate(AppScreens.Login.route) { popUpTo(navController.graph.id) { inclusive = true } }
+        }
+        habiaSesion = usuario != null
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -96,8 +115,8 @@ fun AppNavigation() {
                                     restoreState = true
                                 }
                             },
-                            icon = { Icon(item.icono, contentDescription = item.etiqueta) },
-                            label = { Text(item.etiqueta) },
+                            icon = { Icon(item.icono, contentDescription = stringResource(item.etiqueta)) },
+                            label = { Text(stringResource(item.etiqueta)) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Paleta.Azul,
                                 selectedTextColor = Paleta.Azul,
@@ -111,7 +130,7 @@ fun AppNavigation() {
     ) { padding ->
         NavHost(
             navController = navController,
-            startDestination = AppScreens.Login.route,
+            startDestination = inicio,
             modifier = if (mostrarMenu) Modifier.padding(padding) else Modifier.navigationBarsPadding()
         ) {
             // ---------- Acceso ----------

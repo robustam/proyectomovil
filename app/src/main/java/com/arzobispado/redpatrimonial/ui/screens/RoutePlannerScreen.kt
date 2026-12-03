@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,10 +23,6 @@ import com.arzobispado.redpatrimonial.ui.components.*
 import com.arzobispado.redpatrimonial.util.Formatos
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.RutaViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 
 /** Rutas recomendadas por la red y rutas personalizadas del usuario (CU06). */
@@ -38,7 +36,7 @@ fun RoutePlannerScreen(navController: NavHostController, authVM: AuthViewModel, 
     val mias = rutas.filter { it.personalizada }
 
     Pantalla(
-        titulo = "Rutas patrimoniales",
+        titulo = stringResource(R.string.mapa_rutas),
         onVolver = if (navController.previousBackStackEntry != null) ({ navController.popBackStack() }) else null,
         viewModels = listOf(rutaVM),
         fab = {
@@ -47,7 +45,7 @@ fun RoutePlannerScreen(navController: NavHostController, authVM: AuthViewModel, 
                 containerColor = Paleta.Azul,
                 contentColor = Color.White,
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text("Crear mi ruta", fontWeight = FontWeight.Bold) }
+                text = { Text(stringResource(R.string.rutas_crear_mi_ruta), fontWeight = FontWeight.Bold) }
             )
         }
     ) {
@@ -55,15 +53,15 @@ fun RoutePlannerScreen(navController: NavHostController, authVM: AuthViewModel, 
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 88.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            item { TituloSeccion("Rutas recomendadas") }
+            item { TituloSeccion(stringResource(R.string.rutas_recomendadas)) }
             items(recomendadas, key = { it.idRuta }) { ruta ->
                 ItemRuta(ruta, onVer = { navController.navigate(AppScreens.RutaDetalle.createRoute(ruta.idRuta)) })
             }
-            item { TituloSeccion("Mis rutas personalizadas", Modifier.padding(top = 8.dp)) }
+            item { TituloSeccion(stringResource(R.string.rutas_mias), Modifier.padding(top = 8.dp)) }
             if (usuario == null) {
-                item { MensajeVacio("Inicia sesión para guardar tus propias rutas", Icons.Default.Lock) }
+                item { MensajeVacio(stringResource(R.string.rutas_login), Icons.Default.Lock) }
             } else if (mias.isEmpty()) {
-                item { MensajeVacio("Aún no creas rutas. Toca \"Crear mi ruta\" y elige los templos que quieres visitar.", Icons.Default.AddLocationAlt) }
+                item { MensajeVacio(stringResource(R.string.rutas_vacio), Icons.Default.AddLocationAlt) }
             }
             items(mias, key = { it.idRuta }) { ruta ->
                 ItemRuta(
@@ -80,14 +78,14 @@ fun RoutePlannerScreen(navController: NavHostController, authVM: AuthViewModel, 
 fun ItemRuta(ruta: Ruta, onVer: () -> Unit, onEliminar: (() -> Unit)? = null) {
     Tarjeta {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Etiqueta(ruta.enfoque)
+            Etiqueta(nombreEnfoque(ruta.enfoque))
             Spacer(Modifier.weight(1f))
             Icon(Icons.Default.Timer, contentDescription = null, tint = Paleta.TextoSuave, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(4.dp))
-            Text(Formatos.duracion(ruta.tiempoEstimadoMin), fontSize = 12.sp, color = Paleta.TextoSuave)
+            Text(textoDuracion(ruta.tiempoEstimadoMin), fontSize = 12.sp, color = Paleta.TextoSuave)
             if (onEliminar != null) {
                 IconButton(onClick = onEliminar, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Default.Delete, contentDescription = "Eliminar", tint = Paleta.TextoSuave, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.comun_eliminar), tint = Paleta.TextoSuave, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -98,24 +96,13 @@ fun ItemRuta(ruta: Ruta, onVer: () -> Unit, onEliminar: (() -> Unit)? = null) {
         Text(ruta.paradas.joinToString(" → ") { it.nombreNodo }, fontSize = 12.sp, color = Paleta.TextoSuave, maxLines = 2)
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("📏 ${ruta.distanciaKm} km · ${ruta.paradas.size} paradas · ${ruta.nivelDificultad}",
+            Text(stringResource(R.string.rutas_resumen, ruta.distanciaKm, ruta.paradas.size, nombreDificultad(ruta.nivelDificultad)),
                 fontSize = 12.sp, color = Paleta.TextoMedio, modifier = Modifier.weight(1f))
             OutlinedButton(onClick = onVer, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
                 Icon(Icons.AutoMirrored.Filled.DirectionsWalk, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("Ver recorrido", fontSize = 12.sp)
+                Text(stringResource(R.string.rutas_ver_recorrido), fontSize = 12.sp)
             }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Rutas", showBackground = true, showSystemUi = true)
-@Composable
-private fun RoutePlannerScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.TURISTA) {
-        ruta.cargar(1)
-    }
-    VistaPrevia { RoutePlannerScreen(rememberNavController(), vm.auth, vm.ruta) }
 }

@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,10 +23,6 @@ import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.AvisoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.EventoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.NodoViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 
 /** CU20 (permisos por nodo) y CU21 (indicadores de la red) para el administrador. */
 @Composable
@@ -41,23 +39,23 @@ fun PanelAdminScreen(
     val usuarios by authVM.usuarios.collectAsState()
     LaunchedEffect(Unit) { authVM.cargarUsuarios() }
 
-    Pantalla(titulo = "Panel de administración", subtitulo = "Indicadores de la red", viewModels = listOf(authVM, nodoVM)) {
+    Pantalla(titulo = stringResource(R.string.perfil_panel_admin), subtitulo = stringResource(R.string.admin_indicadores), viewModels = listOf(authVM, nodoVM)) {
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Indicador("${nodos.size}", "Nodos en la red", Modifier.weight(1f))
-                    Indicador("${eventos.size}", "Eventos próximos", Modifier.weight(1f))
-                    Indicador("${avisos.size}", "Avisos activos", Modifier.weight(1f))
+                    Indicador("${nodos.size}", stringResource(R.string.admin_nodos), Modifier.weight(1f))
+                    Indicador("${eventos.size}", stringResource(R.string.admin_eventos), Modifier.weight(1f))
+                    Indicador("${avisos.size}", stringResource(R.string.admin_avisos), Modifier.weight(1f))
                 }
             }
             item {
                 Tarjeta {
-                    Text("Estado de apertura ahora", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.admin_estado_ahora), fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(6.dp))
                     EstadosApertura.TODOS.forEach { e ->
                         val n = nodos.count { it.estadoActual == e }
                         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 2.dp)) {
-                            Text(EstadosApertura.nombreVisible(e), Modifier.width(110.dp), fontSize = 13.sp)
+                            Text(nombreEstadoApertura(e), Modifier.width(110.dp), fontSize = 13.sp)
                             LinearProgressIndicator(
                                 progress = { if (nodos.isEmpty()) 0f else n / nodos.size.toFloat() },
                                 color = colorEstado(e),
@@ -70,7 +68,7 @@ fun PanelAdminScreen(
             }
             item {
                 Tarjeta {
-                    Text("Nodos por comuna", fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.admin_por_comuna), fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(6.dp))
                     nodos.groupingBy { it.comuna }.eachCount().toList().sortedByDescending { it.second }.forEach { (comuna, n) ->
                         Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
@@ -78,19 +76,19 @@ fun PanelAdminScreen(
                             Text("$n", fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                     }
-                    Text("Ayuda a medir si la red llega más allá del centro de Santiago.", fontSize = 11.sp, color = Paleta.TextoSuave)
+                    Text(stringResource(R.string.admin_por_comuna_ayuda), fontSize = 11.sp, color = Paleta.TextoSuave)
                 }
             }
-            item { TituloSeccion("Usuarios y permisos por nodo") }
+            item { TituloSeccion(stringResource(R.string.admin_usuarios)) }
             items(usuarios, key = { it.idUsuario }) { u ->
                 var menu by remember { mutableStateOf(false) }
                 Tarjeta {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(u.nombreCompleto, fontWeight = FontWeight.Bold)
-                            Text("${u.email} · ${Roles.nombreVisible(u.rol)}", fontSize = 12.sp, color = Paleta.TextoSuave)
+                            Text("${u.email} · ${nombreRol(u.rol)}", fontSize = 12.sp, color = Paleta.TextoSuave)
                             if (u.rol == Roles.ENCARGADO) {
-                                Text("Templo: ${nodos.firstOrNull { it.idNodo == u.idNodoAsignado }?.nombreOficial ?: "sin asignar"}",
+                                Text(stringResource(R.string.admin_templo, nodos.firstOrNull { it.idNodo == u.idNodoAsignado }?.nombreOficial ?: stringResource(R.string.salidas_sin_asignar)),
                                     fontSize = 12.sp, color = Paleta.Azul)
                             }
                         }
@@ -99,13 +97,13 @@ fun PanelAdminScreen(
                     if (u.rol == Roles.ENCARGADO) {
                         Box {
                             TextButton(onClick = { menu = true }) {
-                                Text("Asignar templo")
+                                Text(stringResource(R.string.admin_asignar_templo))
                                 Icon(Icons.Default.ArrowDropDown, contentDescription = null)
                             }
                             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                                 nodos.forEach { n ->
                                     DropdownMenuItem(
-                                        text = { Text("${n.nombreOficial} (${Formatos.tipoNodo(n.tipoNodo)})") },
+                                        text = { Text("${n.nombreOficial} (${nombreTipoNodo(n.tipoNodo)})") },
                                         onClick = { authVM.asignarNodo(u.idUsuario, n.idNodo); menu = false }
                                     )
                                 }
@@ -116,15 +114,4 @@ fun PanelAdminScreen(
             }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Panel de administración", showBackground = true, showSystemUi = true)
-@Composable
-private fun PanelAdminScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.ADMIN) {
-        auth.cargarUsuarios()
-    }
-    VistaPrevia { PanelAdminScreen(rememberNavController(), vm.auth, vm.nodo, vm.evento, vm.aviso) }
 }

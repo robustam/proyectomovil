@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -31,10 +33,6 @@ import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.AvisoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.EventoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.NodoViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 
 /** CU01 + CU04: mapa interactivo de la red con el estado de apertura en tiempo real. */
 @Composable
@@ -49,22 +47,23 @@ fun MapScreen(
     val nodos by nodoVM.nodos.collectAsState()
     val avisos by avisoVM.avisos.collectAsState()
     val eventos by eventoVM.eventos.collectAsState()
+    val cargandoNodos by nodoVM.cargando.collectAsState()
     var seleccionadoId by rememberSaveable { mutableStateOf<Long?>(null) }
     val seleccionado = nodos.firstOrNull { it.idNodo == seleccionadoId } ?: nodos.firstOrNull()
 
     Pantalla(
-        titulo = "Red Patrimonial",
-        subtitulo = usuario?.let { "Hola, ${it.nombreCompleto.substringBefore(' ')}" } ?: "Modo invitado",
+        titulo = stringResource(R.string.app_titulo),
+        subtitulo = usuario?.let { stringResource(R.string.mapa_hola, it.nombreCompleto.substringBefore(' ')) } ?: stringResource(R.string.mapa_modo_invitado),
         viewModels = listOf(authVM, nodoVM, avisoVM),
         acciones = {
             IconButton(onClick = { nodoVM.cargar(); avisoVM.cargar(); eventoVM.cargar() }) {
-                Icon(Icons.Default.Refresh, contentDescription = "Actualizar", tint = Color.White)
+                Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.comun_actualizar), tint = Color.White)
             }
             if (usuario == null) {
                 TextButton(onClick = { navController.navigate(AppScreens.Login.route) }) {
                     Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Ingresar", color = Color.White, fontSize = 12.sp)
+                    Text(stringResource(R.string.mapa_ingresar), color = Color.White, fontSize = 12.sp)
                 }
             }
         }
@@ -86,7 +85,7 @@ fun MapScreen(
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.Search, contentDescription = null, tint = Paleta.TextoSuave)
                         Spacer(Modifier.width(8.dp))
-                        Text("Buscar templo, museo o comuna…", color = Paleta.TextoSuave)
+                        Text(stringResource(R.string.mapa_buscar), color = Paleta.TextoSuave)
                     }
                 }
             }
@@ -94,9 +93,9 @@ fun MapScreen(
             // Accesos rápidos
             item {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item { Acceso("Agenda cultural (${eventos.size})", Icons.Default.Event) { navController.navigate(AppScreens.EventList.route) } }
-                    item { Acceso("Rutas patrimoniales", Icons.Default.Explore) { navController.navigate(AppScreens.RoutePlanner.route) } }
-                    item { Acceso("Avisos en vivo (${avisos.size})", Icons.Default.Notifications) { navController.navigate(AppScreens.CommunityAlerts.route) } }
+                    item { Acceso(stringResource(R.string.mapa_agenda, eventos.size), Icons.Default.Event) { navController.navigate(AppScreens.EventList.route) } }
+                    item { Acceso(stringResource(R.string.mapa_rutas), Icons.Default.Explore) { navController.navigate(AppScreens.RoutePlanner.route) } }
+                    item { Acceso(stringResource(R.string.mapa_avisos, avisos.size), Icons.Default.Notifications) { navController.navigate(AppScreens.CommunityAlerts.route) } }
                 }
             }
 
@@ -115,7 +114,7 @@ fun MapScreen(
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text("${aviso.nombreNodo}: ${aviso.titulo}", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Paleta.Ambar, maxLines = 1)
-                                Text(Formatos.hace(aviso.haceMinutos), fontSize = 11.sp, color = Paleta.Ambar)
+                                Text(textoHace(aviso.haceMinutos), fontSize = 11.sp, color = Paleta.Ambar)
                             }
                         }
                     }
@@ -141,7 +140,7 @@ fun MapScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.size(10.dp).background(colorEstado(e), CircleShape))
                             Spacer(Modifier.width(4.dp))
-                            Text(EstadosApertura.nombreVisible(e), fontSize = 11.sp, color = Paleta.TextoMedio)
+                            Text(nombreEstadoApertura(e), fontSize = 11.sp, color = Paleta.TextoMedio)
                         }
                     }
                 }
@@ -164,21 +163,21 @@ fun MapScreen(
                                 onClick = { navController.navigate(AppScreens.Detail.createRoute(nodo.idNodo)) },
                                 colors = ButtonDefaults.buttonColors(containerColor = Paleta.Azul),
                                 modifier = Modifier.weight(1f)
-                            ) { Text("Ver ficha") }
+                            ) { Text(stringResource(R.string.mapa_ver_ficha)) }
                             OutlinedButton(
                                 onClick = { navController.navigate(AppScreens.EventList.route) },
                                 modifier = Modifier.weight(1f)
-                            ) { Text("Ver agenda") }
+                            ) { Text(stringResource(R.string.mapa_ver_agenda)) }
                         }
                     }
                 }
             }
 
-            item { TituloSeccion("Lugares de la red (${nodos.size})", Modifier.padding(top = 4.dp)) }
+            item { TituloSeccion(stringResource(R.string.mapa_lugares, nodos.size), Modifier.padding(top = 4.dp)) }
             items(nodos, key = { it.idNodo }) { nodo ->
                 TarjetaNodo(nodo = nodo, onClick = { navController.navigate(AppScreens.Detail.createRoute(nodo.idNodo)) })
             }
-            if (nodos.isEmpty()) item { MensajeVacio("Cargando la red patrimonial…") }
+            if (nodos.isEmpty()) item { MensajeVacio(stringResource(if (cargandoNodos) R.string.mapa_cargando else R.string.mapa_sin_lugares)) }
         }
     }
 }
@@ -191,13 +190,4 @@ private fun Acceso(texto: String, icono: ImageVector, onClick: () -> Unit) {
         leadingIcon = { Icon(icono, contentDescription = null, modifier = Modifier.size(18.dp), tint = Paleta.Azul) },
         colors = AssistChipDefaults.assistChipColors(containerColor = Color.White)
     )
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Mapa (invitado)", showBackground = true, showSystemUi = true)
-@Composable
-private fun MapScreenPreview() {
-    val vm = rememberViewModelsPrueba()
-    VistaPrevia { MapScreen(rememberNavController(), vm.auth, vm.nodo, vm.evento, vm.aviso) }
 }
