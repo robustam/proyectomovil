@@ -1,8 +1,8 @@
 package com.arzobispado.redpatrimonial
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -11,7 +11,11 @@ import androidx.compose.ui.Modifier
 import com.arzobispado.redpatrimonial.navigation.AppNavigation
 import com.arzobispado.redpatrimonial.ui.theme.RedPatrimonialAppTheme
 
-class MainActivity : ComponentActivity() {
+/**
+ * AppCompatActivity (en vez de ComponentActivity) permite cambiar el idioma dentro de la app
+ * con AppCompatDelegate.setApplicationLocales también en Android 12 o anterior.
+ */
+class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

@@ -1,5 +1,8 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import androidx.compose.ui.res.pluralStringResource
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -19,10 +22,6 @@ import com.arzobispado.redpatrimonial.navigation.AppScreens
 import com.arzobispado.redpatrimonial.ui.components.*
 import com.arzobispado.redpatrimonial.util.Formatos
 import com.arzobispado.redpatrimonial.viewmodel.NodoViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 
 /** CU02: buscar templos por texto, tipo, comuna y "abiertos ahora". */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,7 +35,7 @@ fun ExplorarScreen(navController: NavHostController, nodoVM: NodoViewModel) {
     val tipos = listOf("TEMPLO", "MUSEO", "COLEGIO", "ARCHIVO")
 
     Pantalla(
-        titulo = "Explorar patrimonio",
+        titulo = stringResource(R.string.explorar_titulo),
         onVolver = if (navController.previousBackStackEntry != null) ({ navController.popBackStack() }) else null,
         viewModels = listOf(nodoVM)
     ) {
@@ -44,12 +43,12 @@ fun ExplorarScreen(navController: NavHostController, nodoVM: NodoViewModel) {
             OutlinedTextField(
                 value = filtros.texto,
                 onValueChange = { nodoVM.actualizarFiltros(filtros.copy(texto = it)) },
-                placeholder = { Text("Nombre, comuna o estilo…") },
+                placeholder = { Text(stringResource(R.string.explorar_placeholder)) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = {
                     if (filtros.texto.isNotEmpty()) {
                         IconButton(onClick = { nodoVM.actualizarFiltros(filtros.copy(texto = "")) }) {
-                            Icon(Icons.Default.Close, contentDescription = "Borrar")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.comun_borrar))
                         }
                     }
                 },
@@ -64,13 +63,13 @@ fun ExplorarScreen(navController: NavHostController, nodoVM: NodoViewModel) {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 item {
                     FilterChip(selected = filtros.tipo == null, onClick = { nodoVM.actualizarFiltros(filtros.copy(tipo = null)) },
-                        label = { Text("Todos") })
+                        label = { Text(stringResource(R.string.comun_todos)) })
                 }
                 items(tipos) { t ->
                     FilterChip(
                         selected = filtros.tipo == t,
                         onClick = { nodoVM.actualizarFiltros(filtros.copy(tipo = if (filtros.tipo == t) null else t)) },
-                        label = { Text(Formatos.tipoNodo(t)) },
+                        label = { Text(nombreTipoNodo(t)) },
                         leadingIcon = { Icon(iconoTipo(t), contentDescription = null, modifier = Modifier.size(16.dp)) }
                     )
                 }
@@ -81,12 +80,12 @@ fun ExplorarScreen(navController: NavHostController, nodoVM: NodoViewModel) {
                 Box {
                     AssistChip(
                         onClick = { menuComuna = true },
-                        label = { Text(filtros.comuna ?: "Todas las comunas") },
+                        label = { Text(filtros.comuna ?: stringResource(R.string.explorar_todas_comunas)) },
                         leadingIcon = { Icon(Icons.Default.LocationOn, contentDescription = null, modifier = Modifier.size(16.dp)) },
                         trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null) }
                     )
                     DropdownMenu(expanded = menuComuna, onDismissRequest = { menuComuna = false }) {
-                        DropdownMenuItem(text = { Text("Todas las comunas") }, onClick = {
+                        DropdownMenuItem(text = { Text(stringResource(R.string.explorar_todas_comunas)) }, onClick = {
                             nodoVM.actualizarFiltros(filtros.copy(comuna = null)); menuComuna = false
                         })
                         comunas.forEach { c ->
@@ -97,11 +96,11 @@ fun ExplorarScreen(navController: NavHostController, nodoVM: NodoViewModel) {
                     }
                 }
                 Spacer(Modifier.weight(1f))
-                Text("Abiertos ahora", fontSize = 13.sp, color = Paleta.TextoMedio)
+                Text(stringResource(R.string.explorar_abiertos), fontSize = 13.sp, color = Paleta.TextoMedio)
                 Spacer(Modifier.width(6.dp))
                 Switch(checked = filtros.soloAbiertos, onCheckedChange = { nodoVM.actualizarFiltros(filtros.copy(soloAbiertos = it)) })
             }
-            Text("${resultados.size} resultado(s)", fontSize = 12.sp, color = Paleta.TextoSuave)
+            Text(pluralStringResource(R.plurals.resultados, resultados.size, resultados.size), fontSize = 12.sp, color = Paleta.TextoSuave)
         }
 
         LazyColumn(
@@ -113,20 +112,11 @@ fun ExplorarScreen(navController: NavHostController, nodoVM: NodoViewModel) {
                     nodo = nodo,
                     onClick = { navController.navigate(AppScreens.Detail.createRoute(nodo.idNodo)) },
                     extremoDerecho = {
-                        if (nodo.idNodo in favoritos) Icon(Icons.Default.Favorite, contentDescription = "Favorito", tint = Paleta.Rojo)
+                        if (nodo.idNodo in favoritos) Icon(Icons.Default.Favorite, contentDescription = stringResource(R.string.comun_favorito), tint = Paleta.Rojo)
                     }
                 )
             }
-            if (resultados.isEmpty()) item { MensajeVacio("No hay lugares que coincidan con los filtros", Icons.Default.SearchOff) }
+            if (resultados.isEmpty()) item { MensajeVacio(stringResource(R.string.explorar_vacio), Icons.Default.SearchOff) }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Explorar", showBackground = true, showSystemUi = true)
-@Composable
-private fun ExplorarScreenPreview() {
-    val vm = rememberViewModelsPrueba()
-    VistaPrevia { ExplorarScreen(rememberNavController(), vm.nodo) }
 }

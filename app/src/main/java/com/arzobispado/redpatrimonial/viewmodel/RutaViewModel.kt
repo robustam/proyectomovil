@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.viewmodel
 
+import com.arzobispado.redpatrimonial.R
+import com.arzobispado.redpatrimonial.util.texto
 import com.arzobispado.redpatrimonial.data.model.*
 import com.arzobispado.redpatrimonial.data.repository.AppContainer
 import com.arzobispado.redpatrimonial.data.repository.RutaRepository
@@ -76,11 +78,11 @@ class RutaViewModel(
 
     fun guardarRuta(nombre: String, descripcion: String, enfoque: String, usuario: Usuario?, alGuardar: (Ruta) -> Unit) {
         when {
-            usuario == null -> { _mensaje.value = "Inicia sesión para guardar tus rutas"; return }
-            nombre.isBlank() -> { _mensaje.value = "Ponle un nombre a tu ruta"; return }
-            _borrador.value.size < 2 -> { _mensaje.value = "Elige al menos 2 lugares para la ruta"; return }
+            usuario == null -> { avisar(R.string.val_inicia_sesion_rutas); return }
+            nombre.isBlank() -> { avisar(R.string.val_nombre_ruta); return }
+            _borrador.value.size < 2 -> { avisar(R.string.val_dos_lugares); return }
         }
-        ejecutar(mensajeExito = "Ruta guardada") {
+        ejecutar(exito = texto(R.string.msg_ruta_guardada)) {
             val ruta = repo.crearRuta(RutaRequest(usuario!!.idUsuario, nombre.trim(), descripcion.trim(), enfoque, _borrador.value))
             _rutas.value = repo.rutas(usuario.idUsuario)
             limpiarBorrador()
@@ -88,7 +90,7 @@ class RutaViewModel(
         }
     }
 
-    fun eliminarRuta(ruta: Ruta, idUsuario: Long?) = ejecutar(mensajeExito = "Ruta eliminada") {
+    fun eliminarRuta(ruta: Ruta, idUsuario: Long?) = ejecutar(exito = texto(R.string.msg_ruta_eliminada)) {
         repo.eliminarRuta(ruta.idRuta)
         _rutas.value = repo.rutas(idUsuario)
     }
@@ -102,7 +104,7 @@ class RutaViewModel(
     fun siguienteParada() {
         val total = _seleccionada.value?.paradas?.size ?: 0
         if (_paradaActual.value < total) _paradaActual.value = _paradaActual.value + 1
-        if (_paradaActual.value >= total) _mensaje.value = "¡Recorrido completado! Gracias por visitar la red"
+        if (_paradaActual.value >= total) avisar(R.string.msg_recorrido_completado)
     }
 
     fun terminarRecorrido() {

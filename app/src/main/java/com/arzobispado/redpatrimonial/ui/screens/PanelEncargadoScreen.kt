@@ -1,5 +1,8 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import androidx.compose.ui.res.pluralStringResource
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -26,10 +29,6 @@ import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.AvisoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.NodoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.SalidaViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 
 /**
@@ -55,11 +54,11 @@ fun PanelEncargadoScreen(
     val pendientes = solicitudes.count { it.estadoSalida == EstadosSalida.PENDIENTE }
     val misAvisos = avisos.filter { it.idNodo == idNodo }
 
-    Pantalla(titulo = "Mi templo", subtitulo = "Encargado: ${usuario?.nombreCompleto ?: ""}", viewModels = listOf(nodoVM, salidaVM, avisoVM, authVM)) {
+    Pantalla(titulo = stringResource(R.string.encargado_titulo), subtitulo = stringResource(R.string.encargado_subtitulo, usuario?.nombreCompleto.orEmpty()), viewModels = listOf(nodoVM, salidaVM, avisoVM, authVM)) {
         if (nodo == null) {
             MensajeVacio(
-                if (idNodo == null) "No tienes un templo asignado. Pide al administrador de la red que te asigne uno."
-                else "Cargando información del templo…",
+                if (idNodo == null) stringResource(R.string.encargado_sin_templo)
+                else stringResource(R.string.encargado_cargando),
                 Icons.Default.Church
             )
         } else {
@@ -67,24 +66,24 @@ fun PanelEncargadoScreen(
                 item { TarjetaEstado(nodo) { nodoVM.cambiarEstado(nodo.idNodo, it) } }
                 item {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Indicador("$pendientes", "Solicitudes pendientes", Modifier.weight(1f))
-                        Indicador("${misAvisos.size}", "Avisos activos", Modifier.weight(1f))
-                        Indicador("${nodo.horariosExcepcionales.size}", "Horarios especiales", Modifier.weight(1f))
+                        Indicador("$pendientes", stringResource(R.string.encargado_solicitudes_pendientes), Modifier.weight(1f))
+                        Indicador("${misAvisos.size}", stringResource(R.string.admin_avisos), Modifier.weight(1f))
+                        Indicador("${nodo.horariosExcepcionales.size}", stringResource(R.string.encargado_horarios_especiales), Modifier.weight(1f))
                     }
                 }
-                item { TituloSeccion("Gestión del nodo") }
-                item { Accion(Icons.Default.Schedule, "Horarios excepcionales", "Aperturas especiales, cierres o celebraciones") { navController.navigate(AppScreens.HorarioExcepcional.route) } }
-                item { Accion(Icons.Default.Event, "Publicar evento cultural o litúrgico", "Conciertos, misas, exposiciones, talleres") { navController.navigate(AppScreens.PublicarEvento.route) } }
-                item { Accion(Icons.Default.Campaign, "Publicar aviso en la red", "Se ve de inmediato en el mapa y en Avisos") { navController.navigate(AppScreens.PublicarAviso.route) } }
-                item { Accion(Icons.Default.Groups, "Solicitudes de visitas guiadas", "$pendientes pendiente(s) de confirmar") { navController.navigate(AppScreens.Solicitudes.route) } }
-                item { Accion(Icons.Default.Edit, "Editar ficha y galería", "Reseña, datos y recursos multimedia") { navController.navigate(AppScreens.EditarFicha.route) } }
-                item { Accion(Icons.Default.Visibility, "Ver ficha pública", "Así ven tu templo los visitantes") { navController.navigate(AppScreens.Detail.createRoute(nodo.idNodo)) } }
+                item { TituloSeccion(stringResource(R.string.encargado_gestion)) }
+                item { Accion(Icons.Default.Schedule, stringResource(R.string.ficha_horarios_excepcionales), stringResource(R.string.encargado_horarios_det)) { navController.navigate(AppScreens.HorarioExcepcional.route) } }
+                item { Accion(Icons.Default.Event, stringResource(R.string.encargado_publicar_evento), stringResource(R.string.encargado_publicar_evento_det)) { navController.navigate(AppScreens.PublicarEvento.route) } }
+                item { Accion(Icons.Default.Campaign, stringResource(R.string.publicar_aviso_titulo), stringResource(R.string.encargado_aviso_det)) { navController.navigate(AppScreens.PublicarAviso.route) } }
+                item { Accion(Icons.Default.Groups, stringResource(R.string.encargado_solicitudes), pluralStringResource(R.plurals.pendientes_confirmar, pendientes, pendientes)) { navController.navigate(AppScreens.Solicitudes.route) } }
+                item { Accion(Icons.Default.Edit, stringResource(R.string.encargado_editar_ficha), stringResource(R.string.encargado_editar_ficha_det)) { navController.navigate(AppScreens.EditarFicha.route) } }
+                item { Accion(Icons.Default.Visibility, stringResource(R.string.encargado_ver_ficha), stringResource(R.string.encargado_ver_ficha_det)) { navController.navigate(AppScreens.Detail.createRoute(nodo.idNodo)) } }
 
                 if (misAvisos.isNotEmpty()) {
-                    item { TituloSeccion("Mis avisos activos") }
+                    item { TituloSeccion(stringResource(R.string.encargado_mis_avisos)) }
                     items(misAvisos, key = { it.idAviso }) { a ->
                         TarjetaAviso(a, onTemplo = {}) {
-                            TextButton(onClick = { avisoVM.retirar(a) }) { Text("Retirar", color = Paleta.Rojo) }
+                            TextButton(onClick = { avisoVM.retirar(a) }) { Text(stringResource(R.string.avisos_retirar), color = Paleta.Rojo) }
                         }
                     }
                 }
@@ -101,11 +100,11 @@ private fun TarjetaEstado(nodo: NodoPatrimonial, onCambiar: (String) -> Unit) {
         Text("${nodo.direccion}, ${nodo.comuna}", fontSize = 12.sp, color = Paleta.TextoSuave)
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Estado ahora: ", fontSize = 13.sp, color = Paleta.TextoMedio)
+            Text(stringResource(R.string.encargado_estado_ahora), fontSize = 13.sp, color = Paleta.TextoMedio)
             EtiquetaEstado(nodo.estadoActual)
         }
         Spacer(Modifier.height(10.dp))
-        Text("Cambiar estado en tiempo real", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Paleta.TextoSuave)
+        Text(stringResource(R.string.encargado_cambiar_estado), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Paleta.TextoSuave)
         Spacer(Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             EstadosApertura.TODOS.forEach { e ->
@@ -119,7 +118,7 @@ private fun TarjetaEstado(nodo: NodoPatrimonial, onCambiar: (String) -> Unit) {
                     border = androidx.compose.foundation.BorderStroke(1.dp, colorEstado(e)),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     modifier = Modifier.weight(1f)
-                ) { Text(EstadosApertura.nombreVisible(e), fontSize = 11.sp) }
+                ) { Text(nombreEstadoApertura(e), fontSize = 11.sp) }
             }
         }
     }
@@ -138,15 +137,4 @@ private fun Accion(icono: ImageVector, titulo: String, detalle: String, onClick:
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Paleta.TextoSuave)
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Panel del encargado", showBackground = true, showSystemUi = true)
-@Composable
-private fun PanelEncargadoScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.ENCARGADO) {
-        usuario?.idNodoAsignado?.let { salida.cargarDeNodo(it) }
-    }
-    VistaPrevia { PanelEncargadoScreen(rememberNavController(), vm.auth, vm.nodo, vm.salida, vm.aviso) }
 }

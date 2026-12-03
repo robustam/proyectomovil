@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.ui.components
 
+import androidx.compose.ui.res.stringResource
+import com.arzobispado.redpatrimonial.R
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -157,7 +159,7 @@ fun MapaEsquematico(
             }
         }
         Text(
-            "Mapa esquemático · coordenadas de prueba",
+            stringResource(R.string.mapa_esquematico_pie),
             fontSize = 10.sp,
             color = Paleta.TextoSuave,
             modifier = Modifier
@@ -197,7 +199,7 @@ fun QrSimulado(codigo: String, modifier: Modifier = Modifier) {
     }
 }
 
-/** Imagen de galería simulada (los recursos multimedia son URLs de prueba). */
+/** Vista de un recurso de la galería (imagen, audioguía o video) con su título. */
 @Composable
 fun RecursoSimulado(titulo: String, tipo: String, modifier: Modifier = Modifier) {
     val icono = when (tipo) {

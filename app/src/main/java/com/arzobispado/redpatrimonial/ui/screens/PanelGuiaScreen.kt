@@ -1,5 +1,8 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,10 +23,6 @@ import com.arzobispado.redpatrimonial.navigation.AppScreens
 import com.arzobispado.redpatrimonial.ui.components.*
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.GuiaViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 
 /** Panel del guía voluntario: aceptar, reagendar y finalizar recorridos (CU17, CU18). */
@@ -41,8 +40,8 @@ fun PanelGuiaScreen(navController: NavHostController, authVM: AuthViewModel, gui
     val realizadas = asignaciones.filter { it.estadoAsignacion == EstadosSalida.FINALIZADA }
 
     Pantalla(
-        titulo = "Hola, ${usuario?.nombreCompleto ?: "guía"}",
-        subtitulo = "Panel de guía voluntario acreditado",
+        titulo = stringResource(R.string.mapa_hola, usuario?.nombreCompleto ?: stringResource(R.string.guia_generico)),
+        subtitulo = stringResource(R.string.guia_subtitulo),
         viewModels = listOf(guiaVM, authVM)
     ) {
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -50,7 +49,7 @@ fun PanelGuiaScreen(navController: NavHostController, authVM: AuthViewModel, gui
                 Tarjeta {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text(if (guia?.estadoActivo == true) "Estado: disponible para guiados" else "Estado: en pausa",
+                            Text(if (guia?.estadoActivo == true) stringResource(R.string.guia_estado_disponible) else stringResource(R.string.guia_estado_pausa),
                                 fontWeight = FontWeight.Bold, color = if (guia?.estadoActivo == true) Paleta.Verde else Paleta.TextoSuave)
                             Text(guia?.especialidad ?: "", fontSize = 12.sp, color = Paleta.TextoSuave)
                         }
@@ -60,19 +59,19 @@ fun PanelGuiaScreen(navController: NavHostController, authVM: AuthViewModel, gui
             }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Indicador("${guia?.guiadosRealizados ?: 0}", "Guiados realizados", Modifier.weight(1f))
-                    Indicador("${guia?.calificacion ?: "-"} ★", "Calificación promedio", Modifier.weight(1f))
-                    Indicador("${disponibilidad.size}", "Bloques disponibles", Modifier.weight(1f))
+                    Indicador("${guia?.guiadosRealizados ?: 0}", stringResource(R.string.guia_realizados), Modifier.weight(1f))
+                    Indicador("${guia?.calificacion ?: "-"} ★", stringResource(R.string.guia_calificacion), Modifier.weight(1f))
+                    Indicador("${disponibilidad.count { it.estadoBloque == "DISPONIBLE" }}", stringResource(R.string.guia_bloques), Modifier.weight(1f))
                 }
             }
             item {
                 OutlinedButton(onClick = { navController.navigate(AppScreens.Disponibilidad.route) }, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Default.EventAvailable, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Registrar mi disponibilidad horaria")
+                    Text(stringResource(R.string.guia_registrar_disponibilidad))
                 }
             }
-            item { TituloSeccion("Próximos recorridos asignados (${proximas.size})") }
+            item { TituloSeccion(stringResource(R.string.guia_proximos, proximas.size)) }
             items(proximas, key = { it.idSalida }) { s ->
                 TarjetaSalida(s) {
                     when (s.estadoAsignacion) {
@@ -80,48 +79,48 @@ fun PanelGuiaScreen(navController: NavHostController, authVM: AuthViewModel, gui
                             Button(onClick = { guiaVM.responder(s, aceptar = true) }, colors = ButtonDefaults.buttonColors(containerColor = Paleta.Verde)) {
                                 Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(4.dp))
-                                Text("Aceptar")
+                                Text(stringResource(R.string.guia_aceptar))
                             }
                             if (s.estadoAsignacion == EstadosSalida.PENDIENTE) {
-                                OutlinedButton(onClick = { dialogo = s to false }) { Text("Reagendar") }
+                                OutlinedButton(onClick = { dialogo = s to false }) { Text(stringResource(R.string.guia_reagendar)) }
                             }
                         }
                         EstadosSalida.ACEPTADA -> Button(onClick = { dialogo = s to true }, colors = ButtonDefaults.buttonColors(containerColor = Paleta.Azul)) {
                             Icon(Icons.Default.Flag, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Registrar finalización")
+                            Text(stringResource(R.string.guia_registrar_finalizacion))
                         }
                     }
                 }
             }
-            if (proximas.isEmpty()) item { MensajeVacio("No tienes recorridos pendientes", Icons.Default.EventAvailable) }
+            if (proximas.isEmpty()) item { MensajeVacio(stringResource(R.string.guia_sin_pendientes), Icons.Default.EventAvailable) }
             if (realizadas.isNotEmpty()) {
-                item { TituloSeccion("Recorridos realizados (${realizadas.size})") }
+                item { TituloSeccion(stringResource(R.string.guia_realizados_titulo, realizadas.size)) }
                 items(realizadas, key = { "r${it.idSalida}" }) { s -> TarjetaSalida(s) }
             }
         }
     }
 
     dialogo?.let { (salida, finalizar) ->
-        var comentario by remember { mutableStateOf("") }
+        var comentario by rememberSaveable { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { dialogo = null },
-            title = { Text(if (finalizar) "Registrar finalización" else "Solicitar reagendar") },
+            title = { Text(if (finalizar) stringResource(R.string.guia_registrar_finalizacion) else stringResource(R.string.guia_solicitar_reagendar)) },
             text = {
                 Column {
                     Text("${salida.curso} · ${salida.nombreRuta}", fontSize = 13.sp, color = Paleta.TextoSuave)
                     Spacer(Modifier.height(8.dp))
                     CampoFormulario(comentario, { comentario = it },
-                        if (finalizar) "¿Cómo resultó el recorrido?" else "Motivo / fecha alternativa", lineas = 3)
+                        if (finalizar) stringResource(R.string.guia_como_resulto) else stringResource(R.string.guia_motivo), lineas = 3)
                 }
             },
             confirmButton = {
                 TextButton(onClick = {
                     if (finalizar) guiaVM.finalizar(salida, comentario) else guiaVM.responder(salida, aceptar = false, comentario = comentario)
                     dialogo = null
-                }) { Text("Guardar") }
+                }) { Text(stringResource(R.string.comun_guardar)) }
             },
-            dismissButton = { TextButton(onClick = { dialogo = null }) { Text("Cancelar") } }
+            dismissButton = { TextButton(onClick = { dialogo = null }) { Text(stringResource(R.string.comun_cancelar)) } }
         )
     }
 }
@@ -134,15 +133,4 @@ fun Indicador(valor: String, titulo: String, modifier: Modifier = Modifier) {
             Text(titulo, fontSize = 11.sp, color = Paleta.TextoSuave, lineHeight = 13.sp)
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Panel del guía", showBackground = true, showSystemUi = true)
-@Composable
-private fun PanelGuiaScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.GUIA) {
-        usuario?.let { guia.cargar(it) }
-    }
-    VistaPrevia { PanelGuiaScreen(rememberNavController(), vm.auth, vm.guia) }
 }

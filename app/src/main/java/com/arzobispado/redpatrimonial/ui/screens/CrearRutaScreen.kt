@@ -1,5 +1,8 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,10 +23,6 @@ import com.arzobispado.redpatrimonial.util.Formatos
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.NodoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.RutaViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 
 /**
  * CU06 / CU09: trazar una ruta personalizada (o ruta de aprendizaje para profesores)
@@ -36,40 +35,40 @@ fun CrearRutaScreen(navController: NavHostController, authVM: AuthViewModel, rut
     val calculo by rutaVM.calculo.collectAsState()
     val nodos by nodoVM.nodos.collectAsState()
     val esProfesor = usuario?.rol == Roles.PROFESOR
-    var nombre by remember { mutableStateOf("") }
-    var descripcion by remember { mutableStateOf("") }
-    var enfoque by remember { mutableStateOf(if (esProfesor) "Ruta de aprendizaje" else "Personalizada") }
-    val enfoques = listOf("Personalizada", "Ruta de aprendizaje", "Histórico", "Comunitario")
+    var nombre by rememberSaveable { mutableStateOf("") }
+    var descripcion by rememberSaveable { mutableStateOf("") }
+    var enfoque by rememberSaveable { mutableStateOf(if (esProfesor) Enfoques.APRENDIZAJE else Enfoques.PERSONALIZADA) }
+    val enfoques = Enfoques.PARA_CREAR
 
     Pantalla(
-        titulo = if (esProfesor) "Nueva ruta de aprendizaje" else "Crear mi ruta",
+        titulo = if (esProfesor) stringResource(R.string.crear_ruta_titulo_profesor) else stringResource(R.string.rutas_crear_mi_ruta),
         onVolver = { navController.popBackStack() },
         viewModels = listOf(rutaVM)
     ) {
         LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
-                CampoFormulario(nombre, { nombre = it }, "Nombre de la ruta", icono = Icons.Default.Flag)
+                CampoFormulario(nombre, { nombre = it }, stringResource(R.string.crear_ruta_nombre), icono = Icons.Default.Flag)
             }
             item {
-                CampoFormulario(descripcion, { descripcion = it }, "Descripción (opcional)", lineas = 2)
+                CampoFormulario(descripcion, { descripcion = it }, stringResource(R.string.crear_ruta_descripcion), lineas = 2)
             }
             item {
-                SelectorOpciones(enfoques, enfoque, { it }, { enfoque = it })
+                SelectorOpciones(enfoques, enfoque, { nombreEnfoque(it) }, { enfoque = it })
             }
 
             // Resumen calculado en vivo
             item {
                 Tarjeta {
-                    Text("Resumen de tu ruta", fontWeight = FontWeight.Bold, color = Paleta.Texto)
+                    Text(stringResource(R.string.crear_ruta_resumen), fontWeight = FontWeight.Bold, color = Paleta.Texto)
                     Spacer(Modifier.height(6.dp))
-                    Text("📍 ${borrador.size} lugares · 📏 ${calculo.distanciaKm} km · ⏱️ ${Formatos.duracion(calculo.minutosTotal)}",
+                    Text(stringResource(R.string.crear_ruta_resumen_datos, borrador.size, calculo.distanciaKm, textoDuracion(calculo.minutosTotal)),
                         fontSize = 14.sp, color = Paleta.TextoMedio)
-                    Text("Traslados a pie: ${Formatos.duracion(calculo.minutosTraslado)} · Dificultad: ${calculo.dificultad}",
+                    Text(stringResource(R.string.crear_ruta_traslados, textoDuracion(calculo.minutosTraslado), nombreDificultad(calculo.dificultad)),
                         fontSize = 12.sp, color = Paleta.TextoSuave)
                 }
             }
 
-            if (borrador.isNotEmpty()) item { TituloSeccion("Orden del recorrido") }
+            if (borrador.isNotEmpty()) item { TituloSeccion(stringResource(R.string.crear_ruta_orden)) }
             items(borrador.size) { i ->
                 val p = borrador[i]
                 Tarjeta {
@@ -78,20 +77,20 @@ fun CrearRutaScreen(navController: NavHostController, authVM: AuthViewModel, rut
                         Spacer(Modifier.width(8.dp))
                         Text(p.nombreNodo, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), fontSize = 14.sp)
                         IconButton(onClick = { rutaVM.moverArriba(i) }, enabled = i > 0) {
-                            Icon(Icons.Default.ArrowUpward, contentDescription = "Subir")
+                            Icon(Icons.Default.ArrowUpward, contentDescription = stringResource(R.string.comun_subir))
                         }
                         IconButton(onClick = { nodoVM.nodoPorId(p.idNodo)?.let { rutaVM.alternarParada(it) } }) {
-                            Icon(Icons.Default.Close, contentDescription = "Quitar")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.comun_quitar))
                         }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Tiempo de visita:", fontSize = 12.sp, color = Paleta.TextoSuave)
+                        Text(stringResource(R.string.crear_ruta_tiempo_visita), fontSize = 12.sp, color = Paleta.TextoSuave)
                         IconButton(onClick = { rutaVM.cambiarTiempo(p.idNodo, p.tiempoSugeridoMin - 5) }) {
-                            Icon(Icons.Default.RemoveCircleOutline, contentDescription = "Menos tiempo")
+                            Icon(Icons.Default.RemoveCircleOutline, contentDescription = stringResource(R.string.crear_ruta_menos_tiempo))
                         }
-                        Text("${p.tiempoSugeridoMin} min", fontWeight = FontWeight.Bold)
+                        Text(textoDuracion(p.tiempoSugeridoMin), fontWeight = FontWeight.Bold)
                         IconButton(onClick = { rutaVM.cambiarTiempo(p.idNodo, p.tiempoSugeridoMin + 5) }) {
-                            Icon(Icons.Default.AddCircleOutline, contentDescription = "Más tiempo")
+                            Icon(Icons.Default.AddCircleOutline, contentDescription = stringResource(R.string.crear_ruta_mas_tiempo))
                         }
                     }
                 }
@@ -99,7 +98,7 @@ fun CrearRutaScreen(navController: NavHostController, authVM: AuthViewModel, rut
 
             item {
                 BotonPrincipal(
-                    texto = "Guardar ruta",
+                    texto = stringResource(R.string.crear_ruta_guardar),
                     icono = Icons.Default.Save,
                     onClick = {
                         rutaVM.guardarRuta(nombre, descripcion, enfoque, usuario) { ruta ->
@@ -109,11 +108,11 @@ fun CrearRutaScreen(navController: NavHostController, authVM: AuthViewModel, rut
                         }
                     }
                 )
-                if (usuario == null) Text("Puedes armar la ruta como invitado, pero debes iniciar sesión para guardarla.",
+                if (usuario == null) Text(stringResource(R.string.crear_ruta_invitado),
                     fontSize = 11.sp, color = Paleta.TextoSuave)
             }
 
-            item { TituloSeccion("Agregar lugares", Modifier.padding(top = 8.dp)) }
+            item { TituloSeccion(stringResource(R.string.crear_ruta_agregar), Modifier.padding(top = 8.dp)) }
             items(nodos, key = { it.idNodo }) { nodo ->
                 val elegido = borrador.any { it.idNodo == nodo.idNodo }
                 TarjetaNodo(
@@ -124,16 +123,4 @@ fun CrearRutaScreen(navController: NavHostController, authVM: AuthViewModel, rut
             }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Crear ruta", showBackground = true, showSystemUi = true)
-@Composable
-private fun CrearRutaScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.TURISTA) {
-        nodo.nodoPorId(1)?.let { ruta.alternarParada(it) }
-        nodo.nodoPorId(4)?.let { ruta.alternarParada(it) }
-    }
-    VistaPrevia { CrearRutaScreen(rememberNavController(), vm.auth, vm.ruta, vm.nodo) }
 }

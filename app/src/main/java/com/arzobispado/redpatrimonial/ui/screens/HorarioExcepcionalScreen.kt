@@ -1,5 +1,8 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -19,10 +22,6 @@ import com.arzobispado.redpatrimonial.util.Formatos
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.NodoViewModel
 import java.time.LocalDate
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 
 /** CU11: bloques horarios especiales (un templo cerrado que abre, un cierre por celebración…). */
@@ -31,64 +30,55 @@ fun HorarioExcepcionalScreen(navController: NavHostController, authVM: AuthViewM
     val usuario by authVM.usuario.collectAsState()
     val nodos by nodoVM.nodos.collectAsState()
     val nodo = nodos.firstOrNull { it.idNodo == usuario?.idNodoAsignado }
-    var fecha by remember { mutableStateOf(LocalDate.now().plusDays(1).toString()) }
-    var inicio by remember { mutableStateOf("10:00") }
-    var fin by remember { mutableStateOf("13:00") }
-    var estado by remember { mutableStateOf(EstadosApertura.ABIERTO) }
-    var motivo by remember { mutableStateOf("") }
+    var fecha by rememberSaveable { mutableStateOf(LocalDate.now().plusDays(1).toString()) }
+    var inicio by rememberSaveable { mutableStateOf("10:00") }
+    var fin by rememberSaveable { mutableStateOf("13:00") }
+    var estado by rememberSaveable { mutableStateOf(EstadosApertura.ABIERTO) }
+    var motivo by rememberSaveable { mutableStateOf("") }
 
-    Pantalla(titulo = "Horarios excepcionales", subtitulo = nodo?.nombreOficial, onVolver = { navController.popBackStack() }, viewModels = listOf(nodoVM)) {
+    Pantalla(titulo = stringResource(R.string.ficha_horarios_excepcionales), subtitulo = nodo?.nombreOficial, onVolver = { navController.popBackStack() }, viewModels = listOf(nodoVM)) {
         if (nodo == null) {
-            MensajeVacio("No tienes un templo asignado")
+            MensajeVacio(stringResource(R.string.comun_sin_templo))
         } else {
             LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 item {
                     Tarjeta {
-                        TituloSeccion("Nuevo bloque especial")
+                        TituloSeccion(stringResource(R.string.horario_nuevo))
                         Spacer(Modifier.height(8.dp))
-                        CampoFormulario(fecha, { fecha = it }, "Fecha", icono = Icons.Default.CalendarMonth,
-                            ayuda = if (Formatos.esFechaValida(fecha)) Formatos.fechaLarga(fecha) else "Formato AAAA-MM-DD")
+                        CampoFormulario(fecha, { fecha = it }, stringResource(R.string.campo_fecha), icono = Icons.Default.CalendarMonth,
+                            ayuda = if (Formatos.esFechaValida(fecha)) Formatos.fechaLarga(fecha) else stringResource(R.string.campo_formato_fecha))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            CampoFormulario(inicio, { inicio = it }, "Desde (HH:MM)", Modifier.weight(1f))
-                            CampoFormulario(fin, { fin = it }, "Hasta (HH:MM)", Modifier.weight(1f))
+                            CampoFormulario(inicio, { inicio = it }, stringResource(R.string.disp_desde), Modifier.weight(1f))
+                            CampoFormulario(fin, { fin = it }, stringResource(R.string.disp_hasta), Modifier.weight(1f))
                         }
                         Spacer(Modifier.height(6.dp))
-                        Text("Estado durante el bloque", fontSize = 12.sp, color = Paleta.TextoSuave)
-                        SelectorOpciones(EstadosApertura.TODOS, estado, EstadosApertura::nombreVisible, { estado = it })
+                        Text(stringResource(R.string.horario_estado), fontSize = 12.sp, color = Paleta.TextoSuave)
+                        SelectorOpciones(EstadosApertura.TODOS, estado, { nombreEstadoApertura(it) }, { estado = it })
                         Spacer(Modifier.height(6.dp))
-                        CampoFormulario(motivo, { motivo = it }, "Motivo (ej: jornada patrimonial)")
+                        CampoFormulario(motivo, { motivo = it }, stringResource(R.string.horario_motivo))
                         Spacer(Modifier.height(10.dp))
-                        BotonPrincipal("Publicar horario", icono = Icons.Default.Save, onClick = {
+                        BotonPrincipal(stringResource(R.string.horario_publicar), icono = Icons.Default.Save, onClick = {
                             nodoVM.agregarHorario(nodo.idNodo, fecha, inicio, fin, estado, motivo) { motivo = "" }
                         })
                     }
                 }
-                item { TituloSeccion("Próximos horarios especiales") }
+                item { TituloSeccion(stringResource(R.string.horario_proximos)) }
                 items(nodo.horariosExcepcionales, key = { it.idHorarioExc }) { h ->
                     Tarjeta {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f)) {
                                 Text(Formatos.fechaLarga(h.fecha), fontWeight = FontWeight.Bold)
-                                Text("${h.horaInicio} - ${h.horaFin} · ${EstadosApertura.nombreVisible(h.estadoApertura)}", fontSize = 13.sp, color = Paleta.TextoMedio)
+                                Text("${Formatos.hora(h.horaInicio)} - ${Formatos.hora(h.horaFin)} · ${nombreEstadoApertura(h.estadoApertura)}", fontSize = 13.sp, color = Paleta.TextoMedio)
                                 if (h.motivo.isNotBlank()) Text(h.motivo, fontSize = 12.sp, color = Paleta.TextoSuave)
                             }
                             IconButton(onClick = { nodoVM.eliminarHorario(nodo.idNodo, h.idHorarioExc) }) {
-                                Icon(Icons.Default.Delete, contentDescription = "Eliminar", tint = Paleta.TextoSuave)
+                                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.comun_eliminar), tint = Paleta.TextoSuave)
                             }
                         }
                     }
                 }
-                if (nodo.horariosExcepcionales.isEmpty()) item { MensajeVacio("No hay horarios especiales programados") }
+                if (nodo.horariosExcepcionales.isEmpty()) item { MensajeVacio(stringResource(R.string.horario_vacio)) }
             }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Horarios excepcionales", showBackground = true, showSystemUi = true)
-@Composable
-private fun HorarioExcepcionalScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.ENCARGADO)
-    VistaPrevia { HorarioExcepcionalScreen(rememberNavController(), vm.auth, vm.nodo) }
 }

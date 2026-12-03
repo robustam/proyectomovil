@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -18,10 +20,6 @@ import com.arzobispado.redpatrimonial.navigation.AppScreens
 import com.arzobispado.redpatrimonial.ui.components.*
 import com.arzobispado.redpatrimonial.util.Formatos
 import com.arzobispado.redpatrimonial.viewmodel.EventoViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 import com.arzobispado.redpatrimonial.data.model.Inscripcion
 import java.time.LocalDate
@@ -32,10 +30,10 @@ import java.time.LocalDateTime
 fun TicketScreen(navController: NavHostController, eventoVM: EventoViewModel) {
     val ticket by eventoVM.ticket.collectAsState()
 
-    Pantalla(titulo = "Confirmación de ticket", onVolver = { navController.popBackStack() }, viewModels = listOf(eventoVM)) {
+    Pantalla(titulo = stringResource(R.string.ticket_titulo), onVolver = { navController.popBackStack() }, viewModels = listOf(eventoVM)) {
         val t = ticket
         if (t == null) {
-            MensajeVacio("No hay ticket para mostrar")
+            MensajeVacio(stringResource(R.string.ticket_vacio))
         } else {
             Column(
                 Modifier
@@ -45,7 +43,7 @@ fun TicketScreen(navController: NavHostController, eventoVM: EventoViewModel) {
             ) {
                 Icon(Icons.Default.CheckCircle, contentDescription = null, tint = Paleta.Verde, modifier = Modifier.size(48.dp))
                 Text(
-                    if (t.estadoAsistencia == "CANCELADA") "Reserva cancelada" else "¡Reserva confirmada!",
+                    if (t.estadoAsistencia == "CANCELADA") stringResource(R.string.ticket_cancelada) else stringResource(R.string.ticket_confirmada),
                     fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Paleta.Texto
                 )
                 Spacer(Modifier.height(12.dp))
@@ -54,41 +52,28 @@ fun TicketScreen(navController: NavHostController, eventoVM: EventoViewModel) {
                     Text(t.nombreNodo, color = Paleta.TextoSuave)
                     Spacer(Modifier.height(8.dp))
                     FilaDato(Icons.Default.CalendarMonth, Formatos.fechaLarga(t.fechaEvento))
-                    FilaDato(Icons.Default.Schedule, "${Formatos.soloHora(t.fechaEvento)} hrs")
-                    FilaDato(Icons.Default.Groups, "${t.cantidadPersonas} persona(s)")
+                    FilaDato(Icons.Default.Schedule, stringResource(R.string.ticket_hora, Formatos.soloHora(t.fechaEvento)))
+                    FilaDato(Icons.Default.Groups, textoPersonas(t.cantidadPersonas))
                     Spacer(Modifier.height(16.dp))
-                    QrSimulado(t.codigoQr, Modifier.size(200.dp).align(Alignment.CenterHorizontally))
+                    // QR real generado con ZXing a partir del código del ticket (antes era un dibujo simulado)
+                    QrImagen(t.codigoQr, Modifier.size(200.dp).align(Alignment.CenterHorizontally))
                     Spacer(Modifier.height(8.dp))
-                    Text("ID: ${t.codigoQr}", fontWeight = FontWeight.Bold, fontSize = 16.sp,
+                    Text(stringResource(R.string.ticket_id, t.codigoQr), fontWeight = FontWeight.Bold, fontSize = 16.sp,
                         modifier = Modifier.align(Alignment.CenterHorizontally))
-                    Text("Muestra este código al ingreso del recinto", fontSize = 12.sp, color = Paleta.TextoSuave,
+                    Text(stringResource(R.string.ticket_mostrar), fontSize = 12.sp, color = Paleta.TextoSuave,
                         textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 }
                 Spacer(Modifier.height(16.dp))
-                BotonPrincipal("Ver mis entradas", onClick = {
+                BotonPrincipal(stringResource(R.string.ticket_mis_entradas), onClick = {
                     navController.navigate(AppScreens.Perfil.route) { launchSingleTop = true }
                 }, icono = Icons.Default.ConfirmationNumber)
                 Spacer(Modifier.height(8.dp))
                 if (t.estadoAsistencia == "CONFIRMADA") {
                     OutlinedButton(onClick = { eventoVM.cancelarInscripcion(t); navController.popBackStack() }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Cancelar reserva", color = Paleta.Rojo)
+                        Text(stringResource(R.string.ticket_cancelar), color = Paleta.Rojo)
                     }
                 }
             }
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Ticket QR", showBackground = true, showSystemUi = true)
-@Composable
-private fun TicketScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.TURISTA) {
-        evento.verTicket(
-            Inscripcion(1, 2, 1, "Concierto de órgano barroco", "Iglesia de Santo Domingo",
-                LocalDate.now().plusDays(1).atTime(19, 0).toString(), 2, LocalDateTime.now().toString(), "CONFIRMADA", "PAS-2026-48213")
-        )
-    }
-    VistaPrevia { TicketScreen(rememberNavController(), vm.evento) }
 }

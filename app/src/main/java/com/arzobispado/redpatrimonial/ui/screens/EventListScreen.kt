@@ -1,5 +1,8 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,10 +25,6 @@ import com.arzobispado.redpatrimonial.ui.components.*
 import com.arzobispado.redpatrimonial.util.Formatos
 import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.EventoViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 import com.arzobispado.redpatrimonial.data.model.Roles
 
 /** CU05: oferta cultural y litúrgica con reserva de cupo y ticket QR. */
@@ -34,7 +33,7 @@ import com.arzobispado.redpatrimonial.data.model.Roles
 fun EventListScreen(navController: NavHostController, authVM: AuthViewModel, eventoVM: EventoViewModel) {
     val eventos by eventoVM.eventos.collectAsState()
     val usuario by authVM.usuario.collectAsState()
-    var diaFiltro by remember { mutableStateOf<String?>(null) }
+    var diaFiltro by rememberSaveable { mutableStateOf<String?>(null) }
     var eventoReserva by remember { mutableStateOf<Evento?>(null) }
     var mostrarInvitado by remember { mutableStateOf(false) }
 
@@ -42,7 +41,7 @@ fun EventListScreen(navController: NavHostController, authVM: AuthViewModel, eve
     val visibles = eventos.filter { diaFiltro == null || it.fechaInicio.startsWith(diaFiltro!!) }
 
     Pantalla(
-        titulo = "Oferta cultural y litúrgica",
+        titulo = stringResource(R.string.eventos_titulo),
         onVolver = { navController.popBackStack() },
         viewModels = listOf(eventoVM)
     ) {
@@ -50,7 +49,7 @@ fun EventListScreen(navController: NavHostController, authVM: AuthViewModel, eve
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            item { FilterChip(selected = diaFiltro == null, onClick = { diaFiltro = null }, label = { Text("Todos") }) }
+            item { FilterChip(selected = diaFiltro == null, onClick = { diaFiltro = null }, label = { Text(stringResource(R.string.comun_todos)) }) }
             items(dias) { d ->
                 FilterChip(selected = diaFiltro == d, onClick = { diaFiltro = d }, label = { Text(Formatos.fechaCorta(d)) })
             }
@@ -66,7 +65,7 @@ fun EventListScreen(navController: NavHostController, authVM: AuthViewModel, eve
                     onReservar = { if (usuario == null) mostrarInvitado = true else eventoReserva = e }
                 )
             }
-            if (visibles.isEmpty()) item { MensajeVacio("No hay eventos programados", Icons.Default.EventBusy) }
+            if (visibles.isEmpty()) item { MensajeVacio(stringResource(R.string.eventos_vacio), Icons.Default.EventBusy) }
         }
     }
 
@@ -86,7 +85,7 @@ fun EventListScreen(navController: NavHostController, authVM: AuthViewModel, eve
     }
     if (mostrarInvitado) {
         DialogoInvitado(
-            "Debes iniciar sesión para reservar cupos o inscribirte en eventos patrimoniales.",
+            stringResource(R.string.eventos_login),
             onIniciarSesion = { mostrarInvitado = false; navController.navigate(AppScreens.Login.route) },
             onCerrar = { mostrarInvitado = false }
         )
@@ -111,8 +110,8 @@ private fun TarjetaEvento(evento: Evento, onTemplo: () -> Unit, onReservar: () -
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Etiqueta(Formatos.categoriaEvento(evento.categoria))
-                    if (cancelado) Etiqueta("Cancelado", Paleta.RojoSuave, Paleta.RojoOscuro)
+                    Etiqueta(nombreCategoriaEvento(evento.categoria))
+                    if (cancelado) Etiqueta(stringResource(R.string.eventos_cancelado), Paleta.RojoSuave, Paleta.RojoOscuro)
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(evento.titulo, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Paleta.Texto)
@@ -121,7 +120,7 @@ private fun TarjetaEvento(evento: Evento, onTemplo: () -> Unit, onReservar: () -
                     Spacer(Modifier.width(4.dp))
                     Text(evento.nombreNodo, fontSize = 12.sp)
                 }
-                FilaDato(Icons.Default.Schedule, "${Formatos.soloHora(evento.fechaInicio)} - ${Formatos.soloHora(evento.fechaFin)} hrs", tinte = Paleta.Verde)
+                FilaDato(Icons.Default.Schedule, stringResource(R.string.eventos_horario, Formatos.soloHora(evento.fechaInicio), Formatos.soloHora(evento.fechaFin)), tinte = Paleta.Verde)
                 if (evento.descripcion.isNotBlank()) Text(evento.descripcion, fontSize = 12.sp, color = Paleta.TextoSuave)
             }
         }
@@ -129,9 +128,9 @@ private fun TarjetaEvento(evento: Evento, onTemplo: () -> Unit, onReservar: () -
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 when {
-                    !evento.requiereInscripcion -> "Entrada libre, sin reserva"
-                    evento.cupoMaximo > 0 -> "${evento.cuposDisponibles} de ${evento.cupoMaximo} cupos disponibles"
-                    else -> "Requiere inscripción"
+                    !evento.requiereInscripcion -> stringResource(R.string.eventos_entrada_libre)
+                    evento.cupoMaximo > 0 -> stringResource(R.string.eventos_cupos, evento.cuposDisponibles, evento.cupoMaximo)
+                    else -> stringResource(R.string.eventos_requiere_inscripcion)
                 },
                 fontSize = 12.sp, color = Paleta.TextoMedio, modifier = Modifier.weight(1f)
             )
@@ -144,7 +143,7 @@ private fun TarjetaEvento(evento: Evento, onTemplo: () -> Unit, onReservar: () -
                 ) {
                     Icon(Icons.Default.QrCode, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Reservar cupo", fontSize = 12.sp)
+                    Text(stringResource(R.string.eventos_reservar), fontSize = 12.sp)
                 }
             }
         }
@@ -153,33 +152,24 @@ private fun TarjetaEvento(evento: Evento, onTemplo: () -> Unit, onReservar: () -
 
 @Composable
 private fun DialogoReserva(evento: Evento, onConfirmar: (Int) -> Unit, onCerrar: () -> Unit) {
-    var cantidad by remember { mutableIntStateOf(1) }
+    var cantidad by rememberSaveable { mutableIntStateOf(1) }
     AlertDialog(
         onDismissRequest = onCerrar,
-        title = { Text("Reservar cupo") },
+        title = { Text(stringResource(R.string.eventos_reservar)) },
         text = {
             Column {
                 Text(evento.titulo, fontWeight = FontWeight.Bold)
                 Text("${evento.nombreNodo} · ${Formatos.fechaHora(evento.fechaInicio)}", fontSize = 13.sp, color = Paleta.TextoSuave)
                 Spacer(Modifier.height(16.dp))
-                Text("¿Cuántas personas asistirán?")
+                Text(stringResource(R.string.eventos_cuantas_personas))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { if (cantidad > 1) cantidad-- }) { Icon(Icons.Default.RemoveCircleOutline, contentDescription = "Menos") }
+                    IconButton(onClick = { if (cantidad > 1) cantidad-- }) { Icon(Icons.Default.RemoveCircleOutline, contentDescription = stringResource(R.string.comun_menos)) }
                     Text("$cantidad", fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    IconButton(onClick = { if (cantidad < 10) cantidad++ }) { Icon(Icons.Default.AddCircleOutline, contentDescription = "Más") }
+                    IconButton(onClick = { if (cantidad < 10) cantidad++ }) { Icon(Icons.Default.AddCircleOutline, contentDescription = stringResource(R.string.comun_mas)) }
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { onConfirmar(cantidad) }) { Text("Confirmar reserva") } },
-        dismissButton = { TextButton(onClick = onCerrar) { Text("Cancelar") } }
+        confirmButton = { TextButton(onClick = { onConfirmar(cantidad) }) { Text(stringResource(R.string.eventos_confirmar_reserva)) } },
+        dismissButton = { TextButton(onClick = onCerrar) { Text(stringResource(R.string.comun_cancelar)) } }
     )
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Agenda cultural", showBackground = true, showSystemUi = true)
-@Composable
-private fun EventListScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.TURISTA)
-    VistaPrevia { EventListScreen(rememberNavController(), vm.auth, vm.evento) }
 }

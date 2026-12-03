@@ -29,14 +29,15 @@ class ValidacionesTest {
 
     @Test
     fun registro_exige_claves_iguales_y_largo_minimo() {
-        assertNotNull(AuthViewModel.validarRegistro("Ana Silva", "ana@demo.cl", "123", "123"))
-        assertNotNull(AuthViewModel.validarRegistro("Ana Silva", "ana@demo.cl", "123456", "654321"))
-        assertNull(AuthViewModel.validarRegistro("Ana Silva", "ana@demo.cl", "123456", "123456"))
+        // Mínimo 8 caracteres, igual que ms-usuarios
+        assertEquals(R.string.val_clave_largo, AuthViewModel.validarRegistro("Ana Silva", "ana@demo.cl", "1234567", "1234567"))
+        assertEquals(R.string.val_claves_distintas, AuthViewModel.validarRegistro("Ana Silva", "ana@demo.cl", "12345678", "87654321"))
+        assertNull(AuthViewModel.validarRegistro("Ana Silva", "ana@demo.cl", "12345678", "12345678"))
     }
 
     @Test
     fun evento_valida_horas() {
-        assertNotNull(EventoViewModel.validarEvento("Concierto", "2030-01-10", "20:00", "19:00", "10"))
+        assertEquals(R.string.val_fin_antes_inicio, EventoViewModel.validarEvento("Concierto", "2030-01-10", "20:00", "19:00", "10"))
         assertNull(EventoViewModel.validarEvento("Concierto", "2030-01-10", "19:00", "20:30", "10"))
     }
 
@@ -80,9 +81,10 @@ class ValidacionesTest {
     }
 
     @Test
-    fun formatos_de_tiempo() {
-        assertEquals("Hace 12 min", Formatos.hace(12))
-        assertEquals("1 h 45 min", Formatos.duracion(105))
+    fun formatos_de_fecha_y_hora() {
+        assertEquals("10:00", Formatos.hora("10:00:00"))
+        assertTrue(Formatos.esFechaValida("2026-10-24"))
+        assertTrue(!Formatos.esFechaValida("24-10-2026"))
         assertTrue(Formatos.esHoraValida("09:30"))
         assertTrue(!Formatos.esHoraValida("25:00"))
     }

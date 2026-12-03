@@ -10,6 +10,9 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.arzobispado.redpatrimonial.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -67,6 +70,7 @@ fun Pantalla(
     contenido: @Composable ColumnScope.() -> Unit
 ) {
     val snackbar = remember { SnackbarHostState() }
+    val contexto = LocalContext.current
     var cargando = false
     viewModels.forEach { vm ->
         val mensaje by vm.mensaje.collectAsState()
@@ -74,7 +78,7 @@ fun Pantalla(
         cargando = cargando || c
         LaunchedEffect(mensaje) {
             mensaje?.let {
-                snackbar.showSnackbar(it)
+                snackbar.showSnackbar(it.resolver(contexto))
                 vm.limpiarMensaje()
             }
         }
@@ -96,7 +100,7 @@ fun Pantalla(
                 navigationIcon = {
                     if (onVolver != null) {
                         IconButton(onClick = onVolver) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver", tint = Color.White)
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.comun_volver), tint = Color.White)
                         }
                     }
                 },
@@ -118,7 +122,7 @@ fun Pantalla(
     }
 }
 
-/** Avisa cuando los microservicios no responden y se están usando datos de prueba. */
+/** Avisa cuando los microservicios no responden. */
 @Composable
 fun BannerSinConexion() {
     val enLinea by EstadoConexion.enLinea.collectAsState()
@@ -132,7 +136,7 @@ fun BannerSinConexion() {
         ) {
             Icon(Icons.Default.CloudOff, contentDescription = null, tint = Paleta.Ambar, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Sin conexión al servidor: mostrando datos de prueba", fontSize = 12.sp, color = Paleta.Ambar)
+            Text(stringResource(R.string.comun_sin_conexion_banner), fontSize = 12.sp, color = Paleta.Ambar)
         }
     }
 }
@@ -153,7 +157,7 @@ fun EtiquetaEstado(estado: String) {
         EstadosApertura.EN_CELEBRACION -> Paleta.MoradoSuave to Paleta.Morado
         else -> Paleta.RojoSuave to Paleta.RojoOscuro
     }
-    Etiqueta("● ${EstadosApertura.nombreVisible(estado)}", fondo, color)
+    Etiqueta("● ${nombreEstadoApertura(estado)}", fondo, color)
 }
 
 /** Etiqueta para estados de salidas y asignaciones de guía. */
@@ -166,7 +170,7 @@ fun EtiquetaSalida(estado: String) {
         EstadosSalida.SIN_GUIA -> Paleta.Borde to Paleta.TextoMedio
         else -> Paleta.AmbarSuave to Paleta.Ambar
     }
-    Etiqueta(EstadosSalida.nombreVisible(estado), fondo, color)
+    Etiqueta(nombreEstadoSalida(estado), fondo, color)
 }
 
 fun colorEstado(estado: String): Color = when (estado) {
@@ -218,7 +222,7 @@ fun TarjetaNodo(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.LocationOn, contentDescription = null, tint = Paleta.TextoSuave, modifier = Modifier.size(13.dp))
                     Spacer(Modifier.width(2.dp))
-                    Text("${nodo.comuna} · ${Formatos.tipoNodo(nodo.tipoNodo)}", fontSize = 12.sp, color = Paleta.TextoSuave,
+                    Text("${nodo.comuna} · ${nombreTipoNodo(nodo.tipoNodo)}", fontSize = 12.sp, color = Paleta.TextoSuave,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Spacer(Modifier.height(6.dp))
@@ -249,10 +253,10 @@ fun DialogoInvitado(texto: String, onIniciarSesion: () -> Unit, onCerrar: () -> 
     AlertDialog(
         onDismissRequest = onCerrar,
         icon = { Icon(Icons.Default.Lock, contentDescription = null) },
-        title = { Text("Función para usuarios registrados") },
+        title = { Text(stringResource(R.string.comun_dialogo_invitado_titulo)) },
         text = { Text(texto) },
-        confirmButton = { TextButton(onClick = onIniciarSesion) { Text("Iniciar sesión") } },
-        dismissButton = { TextButton(onClick = onCerrar) { Text("Cancelar") } }
+        confirmButton = { TextButton(onClick = onIniciarSesion) { Text(stringResource(R.string.comun_iniciar_sesion)) } },
+        dismissButton = { TextButton(onClick = onCerrar) { Text(stringResource(R.string.comun_cancelar)) } }
     )
 }
 
@@ -288,7 +292,7 @@ fun CampoFormulario(
 fun SelectorOpciones(
     opciones: List<String>,
     seleccionada: String?,
-    texto: (String) -> String,
+    texto: @Composable (String) -> String,
     onSeleccionar: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {

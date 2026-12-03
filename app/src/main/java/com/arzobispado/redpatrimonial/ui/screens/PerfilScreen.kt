@@ -1,5 +1,11 @@
 package com.arzobispado.redpatrimonial.ui.screens
 
+import com.arzobispado.redpatrimonial.ui.components.nombreEstadoInscripcion
+import com.arzobispado.redpatrimonial.ui.components.nombreRol
+import com.arzobispado.redpatrimonial.ui.components.SelectorIdioma
+import android.net.Uri
+import com.arzobispado.redpatrimonial.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -30,10 +36,6 @@ import com.arzobispado.redpatrimonial.viewmodel.AuthViewModel
 import com.arzobispado.redpatrimonial.viewmodel.EventoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.NodoViewModel
 import com.arzobispado.redpatrimonial.viewmodel.RutaViewModel
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.compose.rememberNavController
-import com.arzobispado.redpatrimonial.ui.preview.VistaPrevia
-import com.arzobispado.redpatrimonial.ui.preview.rememberViewModelsPrueba
 
 /** Perfil: entradas QR, rutas guardadas, favoritos y cierre de sesión. */
 @Composable
@@ -58,7 +60,7 @@ fun PerfilScreen(
         }
     }
 
-    Pantalla(titulo = "Mi perfil", viewModels = listOf(eventoVM, authVM)) {
+    Pantalla(titulo = stringResource(R.string.perfil_titulo), viewModels = listOf(eventoVM, authVM)) {
         Column(
             Modifier
                 .verticalScroll(rememberScrollState())
@@ -69,11 +71,11 @@ fun PerfilScreen(
             if (u == null) {
                 Tarjeta {
                     Icon(Icons.Default.AccountCircle, contentDescription = null, tint = Paleta.TextoSuave, modifier = Modifier.size(56.dp))
-                    Text("Estás navegando como invitado", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                    Text("Crea una cuenta para reservar cupos, guardar rutas y favoritos.", fontSize = 13.sp, color = Paleta.TextoSuave)
+                    Text(stringResource(R.string.perfil_invitado), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(stringResource(R.string.perfil_invitado_detalle), fontSize = 13.sp, color = Paleta.TextoSuave)
                     Spacer(Modifier.height(12.dp))
-                    BotonPrincipal("Iniciar sesión", onClick = { navController.navigate(AppScreens.Login.route) })
-                    TextButton(onClick = { navController.navigate(AppScreens.Register.route) }) { Text("Crear una cuenta nueva") }
+                    BotonPrincipal(stringResource(R.string.comun_iniciar_sesion), onClick = { navController.navigate(AppScreens.Login.route) })
+                    TextButton(onClick = { navController.navigate(AppScreens.Register.route) }) { Text(stringResource(R.string.perfil_crear_cuenta)) }
                 }
             } else {
                 Tarjeta {
@@ -91,25 +93,25 @@ fun PerfilScreen(
                             Text(u.nombreCompleto, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = Paleta.Texto)
                             Text(u.email, fontSize = 13.sp, color = Paleta.TextoSuave)
                             Spacer(Modifier.height(4.dp))
-                            Etiqueta(Roles.nombreVisible(u.rol))
+                            Etiqueta(nombreRol(u.rol))
                         }
                     }
                 }
 
                 // Accesos según el rol
                 when (u.rol) {
-                    Roles.PROFESOR -> OpcionPerfil(Icons.Default.School, "Mis salidas pedagógicas") { navController.navigate(AppScreens.Salidas.route) }
-                    Roles.GUIA -> OpcionPerfil(Icons.Default.Badge, "Panel de guía y disponibilidad") { navController.navigate(AppScreens.PanelGuia.route) }
-                    Roles.ENCARGADO -> OpcionPerfil(Icons.Default.Church, "Gestionar mi templo") { navController.navigate(AppScreens.PanelEncargado.route) }
-                    Roles.ADMIN -> OpcionPerfil(Icons.Default.Dashboard, "Panel de administración") { navController.navigate(AppScreens.PanelAdmin.route) }
+                    Roles.PROFESOR -> OpcionPerfil(Icons.Default.School, stringResource(R.string.perfil_mis_salidas)) { navController.navigate(AppScreens.Salidas.route) }
+                    Roles.GUIA -> OpcionPerfil(Icons.Default.Badge, stringResource(R.string.perfil_panel_guia)) { navController.navigate(AppScreens.PanelGuia.route) }
+                    Roles.ENCARGADO -> OpcionPerfil(Icons.Default.Church, stringResource(R.string.perfil_gestionar_templo)) { navController.navigate(AppScreens.PanelEncargado.route) }
+                    Roles.ADMIN -> OpcionPerfil(Icons.Default.Dashboard, stringResource(R.string.perfil_panel_admin)) { navController.navigate(AppScreens.PanelAdmin.route) }
                 }
 
-                OpcionPerfil(Icons.Default.Explore, "Mis rutas guardadas (${rutas.count { it.personalizada }})") {
+                OpcionPerfil(Icons.Default.Explore, stringResource(R.string.perfil_mis_rutas, rutas.count { it.personalizada })) {
                     navController.navigate(AppScreens.RoutePlanner.route)
                 }
 
-                TituloSeccion("Mis entradas y códigos QR (${entradas.count { it.estadoAsistencia == "CONFIRMADA" }})")
-                if (entradas.isEmpty()) Text("Aún no reservas cupos en eventos.", fontSize = 13.sp, color = Paleta.TextoSuave)
+                TituloSeccion(stringResource(R.string.perfil_mis_entradas, entradas.count { it.estadoAsistencia == "CONFIRMADA" }))
+                if (entradas.isEmpty()) Text(stringResource(R.string.perfil_sin_entradas), fontSize = 13.sp, color = Paleta.TextoSuave)
                 entradas.forEach { e ->
                     Tarjeta(Modifier.clickable {
                         eventoVM.verTicket(e)
@@ -122,26 +124,32 @@ fun PerfilScreen(
                                 Text(e.tituloEvento, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                 Text("${Formatos.fechaHora(e.fechaEvento)} · ${e.codigoQr}", fontSize = 12.sp, color = Paleta.TextoSuave)
                             }
-                            Etiqueta(e.estadoAsistencia.lowercase().replaceFirstChar { it.uppercase() },
+                            Etiqueta(nombreEstadoInscripcion(e.estadoAsistencia),
                                 if (e.estadoAsistencia == "CONFIRMADA") Paleta.VerdeSuave else Paleta.Borde,
                                 if (e.estadoAsistencia == "CONFIRMADA") Paleta.Verde else Paleta.TextoMedio)
                         }
                     }
                 }
 
-                TituloSeccion("Mis favoritos (${favoritos.size})")
-                if (favoritos.isEmpty()) Text("Toca el corazón en una ficha para guardarla aquí.", fontSize = 13.sp, color = Paleta.TextoSuave)
+                TituloSeccion(stringResource(R.string.perfil_mis_favoritos, favoritos.size))
+                if (favoritos.isEmpty()) Text(stringResource(R.string.perfil_sin_favoritos), fontSize = 13.sp, color = Paleta.TextoSuave)
                 nodos.filter { it.idNodo in favoritos }.forEach { n ->
                     TarjetaNodo(n, onClick = { navController.navigate(AppScreens.Detail.createRoute(n.idNodo)) })
                 }
             }
 
-            TituloSeccion("Configuración")
+            TituloSeccion(stringResource(R.string.perfil_configuracion))
             Tarjeta {
-                FilaDato(Icons.Default.Dns, "Servidor: ${ApiConfig.HOST} (puertos 8081-8085)")
+                FilaDato(Icons.Default.Dns, stringResource(R.string.perfil_servidor, Uri.parse(ApiConfig.URL_USUARIOS).host.orEmpty()))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Language, contentDescription = null, tint = Paleta.Azul, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.perfil_idioma), fontSize = 13.sp, color = Paleta.TextoMedio, modifier = Modifier.weight(1f))
+                    SelectorIdioma(color = Paleta.Azul)
+                }
                 FilaDato(
                     if (enLinea) Icons.Default.CloudDone else Icons.Default.CloudOff,
-                    if (enLinea) "Conectado a los microservicios" else "Sin conexión: usando datos de prueba",
+                    if (enLinea) stringResource(R.string.perfil_conectado) else stringResource(R.string.perfil_sin_conexion),
                     tinte = if (enLinea) Paleta.Verde else Paleta.Ambar
                 )
             }
@@ -157,7 +165,7 @@ fun PerfilScreen(
                 ) {
                     Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = Paleta.Rojo)
                     Spacer(Modifier.width(6.dp))
-                    Text("Cerrar sesión", color = Paleta.Rojo)
+                    Text(stringResource(R.string.perfil_cerrar_sesion), color = Paleta.Rojo)
                 }
             }
         }
@@ -174,16 +182,4 @@ private fun OpcionPerfil(icono: ImageVector, texto: String, onClick: () -> Unit)
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Paleta.TextoSuave)
         }
     }
-}
-
-
-// ---------- Vista previa para el panel Split de Android Studio (usa datos de prueba) ----------
-@Preview(name = "Perfil", showBackground = true, showSystemUi = true)
-@Composable
-private fun PerfilScreenPreview() {
-    val vm = rememberViewModelsPrueba(rol = Roles.TURISTA) {
-        usuario?.let { evento.cargarInscripciones(it.idUsuario); ruta.cargar(it.idUsuario) }
-        nodo.alternarFavorito(1)
-    }
-    VistaPrevia { PerfilScreen(rememberNavController(), vm.auth, vm.evento, vm.ruta, vm.nodo) }
 }

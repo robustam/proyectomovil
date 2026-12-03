@@ -1,5 +1,7 @@
 package com.arzobispado.redpatrimonial.viewmodel
 
+import com.arzobispado.redpatrimonial.R
+import com.arzobispado.redpatrimonial.util.texto
 import com.arzobispado.redpatrimonial.data.model.*
 import com.arzobispado.redpatrimonial.data.repository.AppContainer
 import com.arzobispado.redpatrimonial.data.repository.RutaRepository
@@ -32,7 +34,7 @@ class GuiaViewModel(
 
     fun cambiarActivo(activo: Boolean) {
         val g = _guia.value ?: return
-        ejecutar(mensajeExito = if (activo) "Ahora apareces disponible para guiados" else "Quedaste en pausa") {
+        ejecutar(exito = texto(if (activo) R.string.msg_guia_disponible else R.string.msg_guia_pausa)) {
             _guia.value = repo.cambiarActivo(g.idGuia, activo)
         }
     }
@@ -40,7 +42,7 @@ class GuiaViewModel(
     /** CU17: aceptar la asignación o pedir reagendar. */
     fun responder(salida: SalidaPedagogica, aceptar: Boolean, comentario: String = "") {
         val g = _guia.value ?: return
-        ejecutar(mensajeExito = if (aceptar) "Recorrido aceptado" else "Se informó que necesitas reagendar") {
+        ejecutar(exito = texto(if (aceptar) R.string.msg_recorrido_aceptado else R.string.msg_reagendar_informado)) {
             repo.responderGuia(salida.idSalida, if (aceptar) EstadosSalida.ACEPTADA else EstadosSalida.REAGENDAR, comentario)
             _asignaciones.value = repo.salidas(idGuia = g.idGuia)
         }
@@ -49,7 +51,7 @@ class GuiaViewModel(
     /** CU18: registrar la finalización del recorrido. */
     fun finalizar(salida: SalidaPedagogica, comentario: String) {
         val g = _guia.value ?: return
-        ejecutar(mensajeExito = "Recorrido registrado como finalizado") {
+        ejecutar(exito = texto(R.string.msg_recorrido_finalizado)) {
             repo.finalizar(salida.idSalida, comentario)
             _asignaciones.value = repo.salidas(idGuia = g.idGuia)
             _guia.value = _guia.value?.copy(guiadosRealizados = (_guia.value?.guiadosRealizados ?: 0) + 1)
@@ -60,23 +62,23 @@ class GuiaViewModel(
     fun agregarDisponibilidad(fecha: String, inicio: String, fin: String, alGuardar: () -> Unit) {
         val g = _guia.value ?: return
         val error = when {
-            !Formatos.esFechaValida(fecha) -> "La fecha debe tener formato AAAA-MM-DD"
-            LocalDate.parse(fecha).isBefore(LocalDate.now()) -> "La fecha no puede ser pasada"
-            !Formatos.esHoraValida(inicio) || !Formatos.esHoraValida(fin) -> "Las horas deben tener formato HH:MM"
-            fin <= inicio -> "La hora de término debe ser posterior al inicio"
+            !Formatos.esFechaValida(fecha) -> R.string.val_fecha_formato
+            LocalDate.parse(fecha).isBefore(LocalDate.now()) -> R.string.val_fecha_no_pasada
+            !Formatos.esHoraValida(inicio) || !Formatos.esHoraValida(fin) -> R.string.val_horas_formato
+            fin <= inicio -> R.string.val_fin_antes_inicio
             else -> null
         }
         if (error != null) {
-            _mensaje.value = error
+            avisar(error)
             return
         }
-        ejecutar(mensajeExito = "Disponibilidad registrada", alTerminar = alGuardar) {
+        ejecutar(exito = texto(R.string.msg_disponibilidad_registrada), alTerminar = alGuardar) {
             repo.agregarDisponibilidad(g.idGuia, DisponibilidadRequest(fecha, inicio, fin))
             _disponibilidad.value = repo.disponibilidad(g.idGuia)
         }
     }
 
-    fun eliminarDisponibilidad(d: Disponibilidad) = ejecutar(mensajeExito = "Bloque eliminado") {
+    fun eliminarDisponibilidad(d: Disponibilidad) = ejecutar(exito = texto(R.string.msg_bloque_eliminado)) {
         repo.eliminarDisponibilidad(d.idDisponibilidad)
         _disponibilidad.value = repo.disponibilidad(d.idGuia)
     }
